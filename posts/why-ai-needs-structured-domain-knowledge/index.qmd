@@ -1,0 +1,149 @@
+---
+title: "Why Does AI Need Structured Domain Knowledge?"
+subtitle: "What Palantir and NVIDIA Tell Us About the Role of Expertise in the Age of Generative AI"
+author: "Goangseup Zi"
+date: "2026-11-27"
+lang: en
+categories: ["Research & Innovation", "Digital Transformation & AI"]
+description: "Language models can process vast amounts of unstructured data. Why do Palantir and NVIDIA still emphasize ontologies, and what does this mean for statistical reasoning and engineering decisions?"
+keywords: ["domain knowledge in AI", "enterprise AI ontology", "semantic layer for AI agents", "Palantir Ontology", "NVIDIA Auto Ontology", "Sentence-BERT semantic similarity", "engineering knowledge representation", "AI decision support", "statistical validity", "machine-executable construction standards"]
+---
+
+::: {.language-switch}
+English | [한글](index-ko.qmd)
+:::
+
+Give AI thousands of pages of technical documents and ask it to compare them. It can identify similar clauses, extract terminology, and produce a reasonably organized report in a remarkably short time. A task that once required weeks of manual work can, in some cases, be reduced to a much shorter exercise.
+
+I find this development exciting. What concerns me is the conclusion sometimes drawn from such a demonstration: if AI can handle so much unstructured data, why spend time organizing the data or building an ontology? Perhaps one no longer needs much knowledge of statistics or engineering to perform a technical analysis.
+
+The question matters particularly to those deciding what kind of AI system their organization should invest in. We should distinguish the cost of producing a result from the cost of establishing that the result is valid.
+
+Two developments in 2026 are worth considering in this context: Alex Karp's July interview on CNBC and NVIDIA's Auto Ontology project.
+
+## Similar in language, different in engineering
+
+BERT, introduced by Devlin et al. (2019), learns contextual representations of language using a bidirectional Transformer encoder. It is not a generative chatbot in the usual sense. Sentence-BERT, developed by Reimers and Gurevych (2019), adapts this approach to produce sentence embeddings that can be compared efficiently. These methods and more recent language models are useful for searching, classifying, and comparing large collections of documents.
+
+Suppose we represent two sentences by vectors $\mathbf a$ and $\mathbf b$. A commonly used measure of similarity is
+
+$$
+s(\mathbf a,\mathbf b)=\frac{\mathbf a\cdot\mathbf b}{\|\mathbf a\|\,\|\mathbf b\|}.
+$$
+
+A high score indicates that the representations are close in direction. It does not establish that the two statements have the same engineering meaning or can be substituted for one another.
+
+Consider several terms related to concrete compressive strength.
+
+| Concept | What distinguishes it |
+|---|---|
+| Measured compressive strength | Result of a particular test, under specified conditions |
+| Mean compressive strength | Average strength of a defined population, or an estimate from a sample |
+| Characteristic compressive strength | Strength associated with a specified statistical definition under the applicable standard |
+| Design compressive strength | Strength used in design after applying the relevant code provisions |
+
+These concepts are closely related in language. Some even have the same physical units. Yet they play different roles in design. A test result cannot automatically be substituted for a characteristic value, nor can a mean value be used as a design value simply because both describe compressive strength.
+
+There is a similar problem with sentences. An obligation and an exception to that obligation may contain almost identical words. A requirement applicable to a beam may look very similar to one applicable to a column. A search system that returns both has done something useful. A compliance system that treats them as interchangeable has not.
+
+This is not to say that a language model cannot distinguish these concepts. It often can. The issue is how we establish that the distinction is applied correctly, consistently, and under the appropriate version of a standard.
+
+**Semantic similarity is evidence of relevance, not proof of engineering equivalence.**
+
+## A statistical calculation is not yet a statistical conclusion
+
+Imagine that an AI system is asked to identify the factors associated with accidents on construction sites. It can write a regression program, generate plots, and report statistical significance.
+
+Before interpreting the result, however, we need to ask what the data represent. Is accident frequency measured per site, per worker, or per worker-hour? Do several observations belong to the same project? Are minor accidents reported consistently? Are construction methods, exposure, and project complexity accounted for?
+
+Even a perfectly executed regression can answer the wrong question. If the association between a construction method and accident counts is partly explained by project size, treating it as the causal effect of the method may lead to a poor safety decision.
+
+AI can help identify such problems. It can also help implement better statistical models. But someone must establish whether the assumptions, measurement definitions, and conclusions are appropriate. A polished report is not evidence that those requirements have been met.
+
+Engineers have encountered this situation before. A finite element program can solve a large system of equations with excellent numerical accuracy. That does not tell us whether the boundary conditions represent the actual structure. The validity of the model is a different question from the accuracy of its solution.
+
+## Alex Karp: a language model needs an application layer
+
+On July 1, 2026, Alex Karp, CEO of Palantir, appeared on CNBC's *Squawk Box* to discuss frontier AI models and the company's collaboration with NVIDIA ([interview](https://www.youtube.com/watch?v=0A3sGymV6kY); [third-party transcript](https://github.com/lhl/realitycheck-data/blob/main/reference/primary/karp-2026-cnbc-squawk-box-tokenmaxxing-transcript.md)).
+
+Karp argued that large language models are an important resource, but that an application layer is necessary to make them valuable in manufacturing and other regulated or operational environments. He described the purpose of Palantir's Ontology as making an LLM “safe and useful and precise.” He also raised concerns about the cost of using models, the value obtained by customers, and control over proprietary data and knowledge.
+
+Karp is selling an enterprise AI platform, so his claims about its performance and security should not be treated as independent evidence. What I find interesting is the distinction he makes between a model's capabilities and the system in which it is used.
+
+Palantir's [technical documentation](https://www.palantir.com/docs/foundry/ontology/why-ontology) explains its approach through four elements: data, logic, action, and security. The company's Ontology connects information about real-world objects with computational procedures and authorized operations. Existing statistical methods, simulations, and deterministic algorithms can be made available to agents alongside LLM-based reasoning.
+
+The significance for engineering is that AI does not have to rediscover an established calculation procedure every time a question is asked. It can select and invoke a suitable existing procedure, provided its inputs, applicability, and outputs have been properly defined.
+
+## NVIDIA: using AI to build the ontology
+
+NVIDIA approaches a related problem from the data side. Its open-source [Auto Ontology](https://github.com/NVIDIA/auto-ontology) project builds a semantic context layer from enterprise metadata for use by AI agents. NVIDIA's official [NGC catalog](https://catalog.ngc.nvidia.com/orgs/nvidia/-/helm-charts/auto-ontology/-/version-history) records a version dated October 13, 2026, with further versions in November.
+
+The project's documentation identifies six components:
+
+| Component | Function |
+|---|---|
+| Concept | Defines the meaning of a term |
+| Mapping | Connects the term to its stored data |
+| Relationship | Describes connections across data sources |
+| Metric | Specifies how a quantity is calculated |
+| Lineage | Records where information and calculations originate |
+| Certification | Indicates review of definitions and attributes |
+
+The workflow is particularly interesting. AI and database-processing routines generate an initial ontology. People refine it, test it against actual questions, and certify reviewed elements. Agents then use the resulting semantic layer to retrieve definitions and query data.
+
+In other words, NVIDIA is not proposing that AI makes structured knowledge unnecessary. It is using AI to reduce the effort of creating that knowledge structure.
+
+Nor is certification a proof of universal correctness. It is a mechanism for recording review. Incorrect source data, inappropriate definitions, or insufficient validation can still produce incorrect results.
+
+## What is common to the two approaches?
+
+Palantir and NVIDIA are not doing exactly the same thing. Palantir's product models enterprise operations and decisions, including their execution and control. NVIDIA's current open-source project focuses more narrowly on the semantic infrastructure for data analytics. Neither is, by itself, a complete engineering knowledge system.
+
+Their common direction is nevertheless instructive: the language model is connected to an external representation of domain knowledge rather than being expected to supply every definition and rule from its internal parameters.
+
+An ontology, in its general sense, describes the concepts of a domain and their relationships. It need not take the form of either company's particular software architecture. Nor does it have to contain all calculation logic within the ontology itself. Definitions can be connected to rule engines, numerical libraries, databases, and other tools.
+
+There is no reason to build an elaborate ontology for every AI application. Summarizing a meeting or exploring unfamiliar documents may not justify the cost. But if a calculation will be reused thousands of times or if its result affects a safety-critical decision, the balance changes. A mistake in a shared ontology can also propagate widely, which is precisely why it needs testing and maintenance.
+
+## What does this mean for engineering standards?
+
+In our We Go Digital (WGD) work, we distinguish three complementary components: Ontology, RuleUnit, and Library. I have discussed this architecture in [an earlier article](../why-wgd-needs-more-than-llm/index.qmd). Here, the point is not to equate WGD with either commercial platform but to explain why the distinction remains useful as AI improves.
+
+Consider a simplified strength check written as
+
+$$
+E_d \leq R_d,
+$$
+
+where $E_d$ is a design action effect and $R_d$ is its corresponding design resistance. This is only a schematic check, not a complete design-code procedure.
+
+The ontology helps identify the member, the relevant limit state, material properties, and the meaning and units of the quantities involved. A RuleUnit identifies the applicable provision and its conditions. The Library supplies the relevant calculation procedure. The AI can help retrieve the rule, obtain the inputs, call the calculation, and explain the result. The system must also preserve the applicable code edition, input provenance, and any unresolved assumptions.
+
+If the necessary information is missing or the check falls outside the implemented scope, the system should report that the check cannot yet be established rather than invent a value or imply compliance.
+
+A language model may well be able to perform this particular check directly. The reason to maintain a separate, tested knowledge structure is to make the procedure reusable, auditable, and less dependent on the behavior of a particular model. It also makes a later change of AI model less likely to require rebuilding the entire engineering knowledge base.
+
+## Where does expertise go in the age of AI?
+
+The ability to execute a calculation, retrieve a document, or write a program is becoming much more widely accessible. I welcome that change. It means that experts can spend less time on repetitive work, and that people outside a discipline can explore problems that used to be difficult to approach.
+
+But for those making decisions about AI adoption, I would ask a different set of questions. What does the system do when an input is ambiguous? Can it distinguish a rule from its exception? Can a second engineer reproduce the calculation? What happens when the governing standard changes? And who checks whether the system is answering the right question?
+
+These questions are not arguments against AI. They are questions about how to turn its capabilities into dependable engineering tools.
+
+**AI is changing where we use expertise. It is not eliminating the need for it.** More of our effort can move from manually producing individual results to defining problems, representing knowledge, and verifying the systems that produce those results.
+
+The increasingly capable AI engine and well-structured domain knowledge should reinforce each other. I think this is a more useful direction for engineering investment than treating them as alternatives.
+
+## References and further reading
+
+- Devlin, J., Chang, M.-W., Lee, K., and Toutanova, K. (2019). [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](https://aclanthology.org/N19-1423/). NAACL-HLT.
+- Reimers, N., and Gurevych, I. (2019). [Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks](https://aclanthology.org/D19-1410/). EMNLP-IJCNLP.
+- CNBC Television (July 1, 2026). [Palantir CEO Alex Karp says 'something has gone completely wrong' with how AI is sold](https://www.youtube.com/watch?v=0A3sGymV6kY). [Third-party transcript](https://github.com/lhl/realitycheck-data/blob/main/reference/primary/karp-2026-cnbc-squawk-box-tokenmaxxing-transcript.md).
+- Palantir. [Why create an Ontology?](https://www.palantir.com/docs/foundry/ontology/why-ontology); [The Ontology system](https://www.palantir.com/docs/foundry/architecture-center/ontology-system).
+- NVIDIA. [Auto Ontology (source code and documentation)](https://github.com/NVIDIA/auto-ontology); [NGC version history](https://catalog.ngc.nvidia.com/orgs/nvidia/-/helm-charts/auto-ontology/-/version-history). Product documentation consulted November 27, 2026.
+
+Related Zi-SEM articles:
+
+- [What Does It Mean to Digitalize Engineering Standards in the Age of AI?](../why-wgd-needs-more-than-llm/index.qmd)
+- [Three Domains of Human Knowledge in the Age of AI](../three-domains-human-knowledge-ai/index.qmd)
