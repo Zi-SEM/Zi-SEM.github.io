@@ -5,6 +5,7 @@ author: "Goangseup Zi"
 date: "2026-09-13"
 categories:
   - Beyond Engineering
+  - LaTeX & Writing
 description: "Why do Hangul and LaTeX work so well for technical writing in the AI era? A Korean engineering textbook experience shows how structured LaTeX source can support AI-assisted scientific writing, reproducible documents, and a stronger Korean LaTeX ecosystem."
 keywords:
   - Hangul LaTeX
@@ -26,8 +27,10 @@ keywords:
   - ko.TeX
 toc: true
 toc-depth: 2
+image: "Fig01.png"
 ---
 
+<div class="language-switch">**English** | [한글](index-ko.qmd)</div>
 
 I recently published a Korean engineering textbook using LaTeX.
 

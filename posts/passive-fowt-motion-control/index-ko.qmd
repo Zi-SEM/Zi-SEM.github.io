@@ -5,6 +5,8 @@ author: "지광습"
 date: "2026-09-21"
 categories:
   - 연구와 기술
+  - 해상풍력
+  - 해양구조물과 해상풍력
 description: "부유식 해상풍력터빈의 운동을 능동제어장치 없이 줄일 수 있는 이유를 동조액체감쇠기, 수평 스커트, 부유체 형상 최적화와 유탄성 응답을 통해 설명한다."
 keywords:
   - 부유식 해상풍력
@@ -26,6 +28,7 @@ keywords:
 lang: ko
 toc: true
 toc-depth: 2
+image: "Fig01.png"
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

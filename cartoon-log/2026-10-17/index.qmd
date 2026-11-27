@@ -1,6 +1,6 @@
 ---
 title: "A Trip to Shanghai — AI, Old Friends, and a Pleasant Surprise"
-author: "Gwangseup Zi"
+author: "Goangseup Zi"
 date: 2026-10-17
 categories:
   - Cartoon Logs
@@ -9,6 +9,7 @@ description: "A ten-panel cartoon diary of DACOMA 2026 in Shanghai, an engineeri
 keywords: ["DACOMA 2026", "Shanghai conference", "AI in civil engineering", "construction code digitalization", "engineering research friendships", "cartoon diary"]
 toc: false
 page-layout: article
+image: "Fig01.png"
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

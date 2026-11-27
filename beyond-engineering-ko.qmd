@@ -5,7 +5,8 @@ toc: false
 listing:
   contents:
     - "posts/*/index-ko.qmd"
-  type: table
+  type: default
+  fields: [image, title, subtitle, description, author]
   sort: "date desc"
   include:
     categories: "공학 밖의 이야기"
@@ -15,7 +16,7 @@ listing:
 
 <div class="language-switch">[English](beyond-engineering.qmd) | **한글**</div>
 
-테니스, 사람과 인연, LaTeX와 연구 글쓰기 등 공학자의 일상과 도구를 기록한다.
+사람과 인연, 테니스, 연구 글쓰기와 LaTeX 등 공학을 둘러싼 일상의 경험과 실용적인 도구를 기록한다.
 
 ### LaTeX와 글쓰기
 

@@ -28,6 +28,7 @@ keywords:
   - "engineering knowledge structure"
   - "digital transformation"
 image: Fig02.png
+description: "Why reliable use of AI for construction standards depends on structured engineering knowledge, RuleUnits, and ontology rather than prompting alone."
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

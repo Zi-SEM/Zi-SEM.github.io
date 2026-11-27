@@ -28,6 +28,7 @@ keywords:
   - JONSWAP wave spectrum
 toc: true
 toc-depth: 2
+image: "Fig01.png"
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

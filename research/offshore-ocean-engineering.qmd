@@ -14,8 +14,10 @@ toc: false
 
 <div class="language-switch">**English** | [한글](offshore-ocean-engineering-ko.qmd)</div>
 
-Research on offshore and ocean structures explained through physical response, structural mechanics, hydrodynamics, and design implications.
+The behavior of offshore and ocean structures depends on more than structural mechanics alone. Waves and fluid motion, structural dynamics, mooring systems, substructure flexibility, and actual design conditions interact.
 
-[← Back to **Research Explained**](../research.qmd)
+This research area explains why offshore and ocean structures respond as they do, connecting physical mechanisms, structural mechanics, hydrodynamics, and design implications. The aim is to understand the mechanisms behind the computed response and what they change in design.
+
+[← Back to **Research & Innovation**](../research.qmd)
 
 ## Articles

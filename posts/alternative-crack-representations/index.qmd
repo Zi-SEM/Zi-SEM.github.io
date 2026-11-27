@@ -27,6 +27,7 @@ keywords:
 description: "A mechanics-oriented comparison of alternative ways to represent fracture, asking where the information that a material has lost continuity should live in a numerical formulation."
 toc: true
 toc-depth: 2
+image: "Fig01.png"
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

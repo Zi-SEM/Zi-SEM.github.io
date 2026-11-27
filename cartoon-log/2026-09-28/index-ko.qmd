@@ -6,6 +6,8 @@ lang: ko
 page-layout: article
 categories:
   - 카툰 일기
+image: "20260928.png"
+description: "어깨 통증에 관한 카툰 일기."
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

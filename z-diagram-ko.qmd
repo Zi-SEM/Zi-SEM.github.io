@@ -2,8 +2,19 @@
 title: Z Diagram
 lang: ko
 toc: false
+listing:
+  contents:
+    - "posts/*/index-ko.qmd"
+  type: default
+  fields: [image, title, subtitle, description, author]
+  sort: "date desc"
+  include:
+    categories: "Z-Diagram"
+  sort-ui: false
+  filter-ui: false
 ---
-> 이 시리즈는 이제 [공학역학](mechanics-ko.qmd).
+
+> 이 시리즈는 이제 [공학역학](mechanics-ko.qmd)에 포함되어 있다.
 
 
 <div class="language-switch">[English](z-diagram.qmd) | **한글**</div>
@@ -13,7 +24,3 @@ toc: false
 구조물 수준의 힘과 변위, 재료점 수준의 응력과 변형률을 서로 연결하면서 각각의 관계가 어떤 물리 법칙에서 나오는지를 구분한다.
 
 ## 글 목록
-
-### [힘·응력·변형률·변위는 어떻게 연결되는가? — Z 다이어그램](posts/z-diagram-introduction/index-ko.qmd)
-
-평형, 적합조건, 구성관계, 가상일과 에너지 공액을 통해 힘, 응력, 변형률, 변위를 하나의 역학적 흐름으로 연결한다.

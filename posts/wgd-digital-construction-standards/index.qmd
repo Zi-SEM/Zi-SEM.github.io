@@ -1,7 +1,7 @@
 ---
 title: "From CATIA and BIM to Machine-Executable Construction Standards: Where Does WGD Fit?"
 subtitle: "Why digitizing engineering rules is different from digitizing geometry and facility information"
-author: "Zi"
+author: "Goangseup Zi"
 date: "2026-10-24"
 categories:
   - Digital Transformation & AI
@@ -24,7 +24,7 @@ keywords:
   - CATIA BIM PLM
 ---
 
-[**한국어로 읽기**](index-ko.html) | **English**
+<div class="language-switch">**English** | [한글](index-ko.qmd)</div>
 
 ## What is missing from a digital building model?
 

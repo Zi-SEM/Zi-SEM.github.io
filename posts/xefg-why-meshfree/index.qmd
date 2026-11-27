@@ -34,6 +34,7 @@ keywords:
 description: "Why the enrichment idea behind XFEM was extended to the element-free Galerkin method, and what particle supports, crack-tip closure, cohesive fracture, and three-dimensional crack growth reveal about XEFG."
 toc: true
 toc-depth: 2
+image: "Fig01.png"
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

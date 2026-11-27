@@ -32,6 +32,7 @@ keywords:
 description: "A mechanics-oriented explanation of XFEM: partition-of-unity enrichment, displacement jumps, cohesive crack-tip treatment, evolving crack geometry, and dynamic fracture without remeshing."
 toc: true
 toc-depth: 2
+image: "Fig01.png"
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

@@ -4,6 +4,7 @@ subtitle: "Why the surrounding water becomes part of the dynamic system once the
 author: "Goangseup Zi"
 date: "2026-09-04"
 categories:
+  - Offshore & Ocean Engineering
   - Engineering Mechanics
   - Fluid-Structure Interaction
   - Offshore Engineering
@@ -24,6 +25,7 @@ keywords:
   - RAO
   - floating wind turbine dynamics
   - mooring stiffness
+description: "A mechanics-based explanation of flexible floating structures in waves, including how hydrodynamic forces change their frequency-domain response."
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

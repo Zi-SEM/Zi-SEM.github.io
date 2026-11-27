@@ -31,6 +31,7 @@ keywords:
 description: "An engineering-mechanics view of why crack growth is numerically difficult, and how enrichment methods such as XFEM and XEFG separate the crack geometry from the background discretization."
 toc: true
 toc-depth: 2
+image: "Fig01.png"
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

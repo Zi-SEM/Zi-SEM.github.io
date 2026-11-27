@@ -4,7 +4,9 @@ subtitle: "Why correlated criteria can distort engineering decisions—and how f
 author: "Goangseup Zi"
 date: "2026-08-30"
 categories:
+  - Offshore & Ocean Engineering
   - Research & Innovation
+  - Offshore Wind Energy
   - Decision Making
   - EFA
   - AHP
@@ -27,6 +29,7 @@ keywords:
   - offshore wind decision making
 toc: true
 toc-depth: 2
+image: "Fig03.png"
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

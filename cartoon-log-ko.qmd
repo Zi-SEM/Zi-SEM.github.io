@@ -1,19 +1,22 @@
 ---
-title: "카툰로그"
+title: "카툰 일기"
 subtitle: "강의, 연구 그리고 일상의 장면들"
 author: "지광습"
 lang: ko
 toc: false
 page-layout: article
+listing:
+  contents:
+    - "cartoon-log/*/index-ko.qmd"
+  type: default
+  fields: [image, title, subtitle, description, author]
+  sort: "date desc"
+  include:
+    categories: "카툰 일기"
+  sort-ui: false
+  filter-ui: false
 ---
 
 <div class="language-switch">[English](cartoon-log.qmd) | **한글**</div>
 
-## 카툰로그
-
-- [어깨 아픈 거는 아픈 거고...](cartoon-log/2026-09-28/index-ko.qmd)
-- [토목공학이 건설공학인가?](cartoon-log/2026-09-29/index-ko.qmd)
-- [기술도, 사람도, 결국 연결이다](cartoon-log/2026-09-30/index-ko.qmd)
-- [지난 5년, 토목학회 테니스동호회와 함께 한 시간](cartoon-log/2026-09-30/index-ko.qmd)
-
-- [상하이에 다녀왔다 — AI도 보고, 친구도 만나고](cartoon-log/2026-10-17/index-ko.qmd)
+## 글 목록

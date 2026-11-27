@@ -5,7 +5,8 @@ author: "지광습"
 date: "2026-09-02"
 categories:
   - 연구와 기술
-  - Offshore & Ocean Engineering
+  - 해상풍력
+  - 해양구조물과 해상풍력
   - Structural Engineering
   - Structural Dynamics
 keywords:
@@ -27,6 +28,8 @@ keywords:
 description: "재킷지지 해상풍력터빈의 전체 강성은 부재의 EA와 EI만으로 결정되지 않는다. 트랜지션 피스의 하중 전달, 강관 접합부의 국부 변형, 말뚝-지반 상호작용이 고유진동수와 변위, 응력에 어떻게 영향을 주는지 살펴본다."
 toc: true
 toc-depth: 2
+lang: ko
+image: "Fig01.png"
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

@@ -5,7 +5,8 @@ toc: false
 listing:
   contents:
     - "posts/*/index-ko.qmd"
-  type: table
+  type: default
+  fields: [image, title, subtitle, description, author]
   sort: "date desc"
   include:
     categories: "공학 이야기"
@@ -15,7 +16,7 @@ listing:
 
 <div class="language-switch">[English](perspectives.qmd) | **한글**</div>
 
-공학교육, 기술정책, 디지털 전환과 공학자의 관점을 다룬다.
+공학교육, 기술정책, 디지털 전환 그리고 공학 실무가 어떻게 변화하는지에 대한 공학자의 관점을 담는다.
 
 
 

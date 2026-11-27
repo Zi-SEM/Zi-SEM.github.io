@@ -4,6 +4,7 @@ subtitle: "A mechanics-based introduction to mooring-line dynamics in the time d
 author: "Goangseup Zi"
 date: "2026-09-04"
 categories:
+  - Offshore & Ocean Engineering
   - Engineering Mechanics
   - Mooring
   - Offshore Engineering
@@ -22,6 +23,7 @@ keywords:
   - Newmark-beta method
   - mooring line finite element
   - offshore engineering
+description: "Why a mooring line cannot always be reduced to a nonlinear spring, and how its distributed dynamics enter a time-domain model."
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

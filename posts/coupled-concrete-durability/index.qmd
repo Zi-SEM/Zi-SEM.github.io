@@ -28,7 +28,10 @@ keywords:
 description: "A mechanics-oriented view of concrete durability as a coupled multiphysics problem involving moisture, ions, gases, chemical reactions, evolving solids, corrosion, and cracking."
 toc: true
 toc-depth: 2
+image: "Fig01.png"
 ---
+
+<div class="language-switch">**English** | [한글](index-ko.qmd)</div>
 
 Concrete durability is often taught as a collection of separate problems.
 

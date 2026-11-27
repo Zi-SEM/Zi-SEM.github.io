@@ -23,9 +23,10 @@ format:
   html:
     toc: true
     toc-depth: 3
+lang: ko
 ---
 
-[Read in English](index.qmd){.btn .btn-outline-primary}
+<div class="language-switch">[English](index.qmd) | **한글**</div>
 
 ## AI라고 모두 같은 문제를 푸는 것은 아니다
 

@@ -5,6 +5,7 @@ author: "Goangseup Zi"
 date: "2026-09-03"
 categories:
   - Beyond Engineering
+  - LaTeX & Writing
   - Scientific Writing
   - LaTeX
   - BibTeX
@@ -27,6 +28,7 @@ keywords:
   - LaTeX Beamer workflow
   - research knowledge management
   - AI research workflow
+image: "Fig01.png"
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

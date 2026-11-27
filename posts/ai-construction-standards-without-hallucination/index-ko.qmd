@@ -1,11 +1,11 @@
 ---
-title: "건설 엔니지어링 실무에서 AI를 환각 없이 믿고 사용할 수 있을까?"
+title: "건설 엔지니어링 실무에서 AI를 환각 없이 믿고 사용할 수 있을까?"
 subtitle: "더 좋은 프롬프트보다, 더 필요한 것은 건설기준 지식의 구조화다"
 author: "지광습"
 date: "2026-06-26"
 categories:
   - 연구와 기술
-  - Digital Transformation & AI
+  - 디지털전환과 AI
   - Digital Construction Standards
 lang: ko
 keywords:
@@ -32,6 +32,7 @@ keywords:
   - "온톨로지"
   - "디지털 전환"
 image: Fig02.png
+description: "건설기준을 AI로 신뢰성 있게 적용하려면 왜 프롬프트보다 기준 지식의 구조화, RuleUnit과 온톨로지가 중요한지 설명한다."
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

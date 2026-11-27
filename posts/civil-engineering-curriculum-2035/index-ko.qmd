@@ -36,6 +36,7 @@ keywords:
 description: "토목공학 교육과정은 AI 시대에 어떻게 바뀌어야 할까? Civil Engineering의 역사, Engineering Science와 전문화의 발전, 토목공학과 건설공학의 차이, 그리고 AI·에너지·기후변화를 통합하는 미래 토목공학 커리큘럼을 살펴본다."
 toc: true
 toc-depth: 2
+lang: ko
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

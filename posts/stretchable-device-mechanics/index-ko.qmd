@@ -33,11 +33,11 @@ keywords:
   - 변형장 설계
 toc: true
 toc-depth: 2
+lang: ko
+image: "Fig01.png"
 ---
 
-<div class="language-switch">
-  <a href="index.html">English</a> | <strong>한글</strong>
-</div>
+<div class="language-switch">[English](index.qmd) | **한글**</div>
 
 내가 이 연구를 시작한 것은 반도체나 배터리, 웨어러블 전자소자를 연구하고 있었기 때문이 아니다.
 

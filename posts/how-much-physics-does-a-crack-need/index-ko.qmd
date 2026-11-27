@@ -5,7 +5,7 @@ author: "지광습"
 date: 2026-09-04
 categories:
   - 연구와 기술
-  - Computational Mechanics & Fracture
+  - 계산역학과 파괴
   - Computational Fracture
   - Multiscale Mechanics
 keywords:

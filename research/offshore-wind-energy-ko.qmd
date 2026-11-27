@@ -2,6 +2,16 @@
 title: 해상풍력
 lang: ko
 toc: false
+listing:
+  contents:
+    - "../posts/*/index-ko.qmd"
+  type: default
+  fields: [image, title, subtitle, description, author]
+  sort: "date desc"
+  include:
+    categories: "해상풍력"
+  sort-ui: false
+  filter-ui: false
 ---
 
 <div class="language-switch">[English](offshore-wind-energy.qmd) | **한글**</div>
@@ -10,12 +20,6 @@ toc: false
 
 중요한 질문은 단지 시스템이 작동하는가가 아니다. **왜 그 구조적·물리적 거동이 공학적으로 말이 되는가?**
 
-## 글 목록
+관련 분야: [해양구조물과 해상풍력](offshore-ocean-engineering-ko.qmd) — 파력발전 연구도 포함한다.
 
-### [여러 평가기준이 서로 얽혀 있으면 의사결정은 왜 편향되는가?](../posts/biased-decision-making/index-ko.qmd)
-
-해상풍력 지지구조 선정처럼 여러 기준을 동시에 비교해야 하는 문제에서, 기준 간 상관관계와 중복이 의사결정을 어떻게 왜곡할 수 있는지 설명한다.
-
-### [해상풍력 재킷 구조에서 왜 접합부 유연성을 따로 보아야 하는가?](../posts/jacket-flexibility/index-ko.qmd)
-
-일반 프레임 모델이 놓치는 국부 접합부 유연성이 전체 구조응답과 응력평가에 어떤 영향을 주는지 설명한다.
+## 이 분야의 글

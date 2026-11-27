@@ -26,7 +26,10 @@ keywords:
   - "computational homogenization"
   - "adaptive multiscale method"  
 image: Fig01.png
+description: "Why multiscale fracture models concentrate detailed physics near a crack while retaining a simpler representation elsewhere."
 ---
+
+<div class="language-switch">**English** | [한글](index-ko.qmd)</div>
 
 A crack creates a peculiar computational problem.
 

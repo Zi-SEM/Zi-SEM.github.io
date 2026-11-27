@@ -6,6 +6,7 @@ author: "Goangseup Zi"
 date: "2026-09-02"
 categories:
   - Research & Innovation
+  - Offshore Wind Energy
   - Offshore & Ocean Engineering
   - Floating Offshore Wind
   - Structural Dynamics
@@ -30,6 +31,7 @@ keywords:
   - FOWT motion control
 toc: true
 toc-depth: 2
+image: "Fig01.png"
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

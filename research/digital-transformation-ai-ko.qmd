@@ -2,6 +2,16 @@
 title: 디지털전환과 AI
 lang: ko
 toc: false
+listing:
+  contents:
+    - "../posts/*/index-ko.qmd"
+  type: default
+  fields: [image, title, subtitle, description, author]
+  sort: "date desc"
+  include:
+    categories: "디지털전환과 AI"
+  sort-ui: false
+  filter-ui: false
 ---
 
 <div class="language-switch">[English](digital-transformation-ai.qmd) | **한글**</div>
@@ -12,8 +22,4 @@ toc: false
 
 > **AI에게 추론시키기 전에 공학 지식부터 구조화하자.**
 
-## 글 목록
-
-### [건설 엔지니어링 실무에서 AI를 환각 없이 믿고 사용할 수 있을까?](../posts/ai-construction-standards-without-hallucination/index-ko.qmd)
-
-디지털 건설기준, RuleUnit, 온톨로지와 기계가독형 지식구조를 이용해 AI가 공학 기준을 더 신뢰성 있게 다루도록 만드는 방법을 설명한다.
+## 이 분야의 글

@@ -29,11 +29,10 @@ keywords:
   - Z Diagram
 toc: true
 toc-depth: 2
+lang: ko
 ---
 
-<div class="language-switch">
-  <a href="index.html">English</a> | <strong>한글</strong>
-</div>
+<div class="language-switch">[English](index.qmd) | **한글**</div>
 
 ## 응력에서 변형률로
 

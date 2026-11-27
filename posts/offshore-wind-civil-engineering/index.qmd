@@ -5,6 +5,7 @@ author: "Goangseup Zi"
 date: "2026-09-13"
 categories:
   - Research & Innovation
+  - Offshore Wind Energy
 description: "Offshore wind is usually introduced as an energy technology. From an engineering perspective, however, it is also a marine infrastructure system in which geotechnical engineering, structures, construction, ports, regulation, and O&M must work together."
 keywords:
   - offshore wind civil engineering
@@ -23,6 +24,7 @@ keywords:
   - offshore wind engineering
 toc: true
 toc-depth: 2
+image: "Fig01.png"
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

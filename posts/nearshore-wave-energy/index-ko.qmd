@@ -5,7 +5,7 @@ author: "지광습"
 date: "2026-09-02"
 categories:
   - 연구와 기술
-  - Offshore & Ocean Engineering
+  - 해양구조물과 해상풍력
   - Wave Energy
   - Offshore Engineering
   - Structural Dynamics
@@ -28,6 +28,7 @@ keywords:
 lang: ko
 toc: true
 toc-depth: 2
+image: "Fig01.png"
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

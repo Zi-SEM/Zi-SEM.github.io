@@ -5,6 +5,8 @@ date: 2026-10-03
 page-layout: article
 categories:
   - Cartoon Logs
+image: "Fig20261003.png"
+description: "Looking back on five years with the KSCE Tennis Club."
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

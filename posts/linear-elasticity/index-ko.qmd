@@ -27,11 +27,10 @@ keywords:
   - 평면변형률
 description: "등방성 선형탄성체에는 왜 독립적인 재료상수가 두 개만 필요한가? 체적변형과 형상변형에서 출발해 후크의 법칙, 4차 탄성 텐서, 보이트 표기법, 평면응력과 평면변형률 강성행렬까지 물리적으로 유도한다."
 toc: true
+lang: ko
 ---
 
-<div class="language-switch">
-  <a href="index.html">English</a> | <strong>한글</strong>
-</div>
+<div class="language-switch">[English](index.qmd) | **한글**</div>
 
 앞의 글에서 응력 텐서와 변형률 텐서를 살펴보았다. 응력은 재료 내부에서 힘이 어떻게 전달되는지를 나타내고, 변형률은 한 점 주변이 어떻게 변형되는지를 나타낸다.
 

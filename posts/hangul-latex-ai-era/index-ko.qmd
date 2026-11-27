@@ -4,6 +4,7 @@ subtitle: "체계적인 문자, 구조화된 문서, 그리고 우리가 만들�
 author: "지광습"
 date: "2026-09-13"
 categories:
+  - LaTeX와 글쓰기
   - 공학 밖의 이야기
 keywords:
   - 한글 LaTeX
@@ -30,6 +31,8 @@ keywords:
 description: "AI 시대에 한글과 LaTeX는 왜 더 잘 어울릴까? 실제 한글로 공학 교재 출판 경험을 바탕으로 한글 LaTeX, AI 기반 논문·기술문서 작성, 구조화된 문서와 한국어 LaTeX 생태계의 가능성을 살펴본다."
 toc: true
 toc-depth: 2
+lang: ko
+image: "Fig01.png"
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

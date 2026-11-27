@@ -31,11 +31,10 @@ keywords:
   - inverse structural design
 toc: true
 toc-depth: 2
+image: "Fig01.png"
 ---
 
-<div class="language-switch">
-  <strong>English</strong> | <a href="index-ko.html">한글</a>
-</div>
+<div class="language-switch">**English** | [한글](index-ko.qmd)</div>
 
 I did not start this research because I was working on semiconductors, batteries, or wearable electronics.
 

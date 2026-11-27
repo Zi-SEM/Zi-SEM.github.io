@@ -5,7 +5,7 @@ author: "지광습"
 date: "2026-09-22"
 categories:
   - 공학역학
-  - Concrete & Materials
+  - 콘크리트와 재료
   - Concrete
   - Creep
   - Bridge Engineering
@@ -27,6 +27,7 @@ keywords:
 description: "콘크리트 교량의 장기처짐을 계산할 때 왜 단순 유효탄성계수만으로는 부족할까? 크리프와 응력이완에서 출발해 재령보정 유효탄성계수법(AAEM)의 물리적 의미와 박스거더 교량 해석에서의 역할을 설명한다."
 toc: true
 toc-depth: 2
+lang: ko
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

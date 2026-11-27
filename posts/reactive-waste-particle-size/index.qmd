@@ -31,6 +31,7 @@ description: "A mechanics-based story connecting waste-glass research beginning 
 the particle-size-controlled use of BOF slag in concrete."
 toc: true
 toc-depth: 2
+image: "Fig01.png"
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

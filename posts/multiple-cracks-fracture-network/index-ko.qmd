@@ -5,7 +5,7 @@ author: "지광습"
 date: "2026-09-04"
 categories:
   - 연구와 기술
-  - Computational Mechanics & Fracture
+  - 계산역학과 파괴
   - Computational Fracture
   - XFEM
   - XEFG
@@ -35,6 +35,7 @@ description: "다중균열의 성장, 피로, 균열 상호작용, 합체, 분�
 lang: ko
 toc: true
 toc-depth: 2
+image: "Fig01.png"
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

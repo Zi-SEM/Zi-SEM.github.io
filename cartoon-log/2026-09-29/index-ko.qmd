@@ -6,6 +6,8 @@ lang: ko
 page-layout: article
 categories:
   - 카툰 일기
+image: "Fig20260929.png"
+description: "토목공학과 건설공학은 같은 분야인지 묻는 카툰."
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

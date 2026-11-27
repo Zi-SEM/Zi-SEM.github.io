@@ -5,7 +5,7 @@ author: "지광습"
 date: "2026-09-03"
 categories:
   - 연구와 기술
-  - Concrete & Materials
+  - 콘크리트와 재료
   - 콘크리트 내구성
   - 다중물리
   - 철근부식
@@ -28,6 +28,8 @@ keywords:
 description: "염화물 침투, 탄산화, 철근부식, 알칼리-실리카 반응을 각각 따로 해석하면 왜 실제 콘크리트의 내구성을 놓칠 수 있는가? 물질이동, 화학반응, 미세구조 변화, 균열이 서로 되먹임하는 다중물리 문제로 콘크리트 내구성을 설명한다."
 toc: true
 toc-depth: 2
+lang: ko
+image: "Fig01.png"
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

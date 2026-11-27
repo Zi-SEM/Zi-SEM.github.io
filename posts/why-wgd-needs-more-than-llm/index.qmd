@@ -32,6 +32,7 @@ keywords:
   - "construction codes"
   - "WGD"
   - "We Go Digital"
+description: "Why digital engineering standards need structured rules and ontology alongside language models, with WGD as an engineering example."
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

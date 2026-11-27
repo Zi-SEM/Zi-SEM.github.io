@@ -5,6 +5,7 @@ author: "Goangseup Zi"
 date: "2026-09-13"
 categories:
   - Beyond Engineering
+  - LaTeX & Writing
 keywords:
   - engineering research paper writing
   - how to write a research paper

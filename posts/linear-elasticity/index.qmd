@@ -1,5 +1,5 @@
 ---
-title: "Why Does Linear Elasticity Need Only Two Material Constants?"
+title: "Why Does Isotropic Linear Elasticity Need Only Two Material Constants?"
 subtitle: "From volumetric and distortional deformation to the elasticity tensor"
 author: "Goangseup Zi"
 date: "2026-10-07"
@@ -26,9 +26,7 @@ description: "Why does isotropic linear elasticity require only two independent 
 toc: true
 ---
 
-<div class="language-switch">
-  <strong>English</strong> | <a href="index-ko.html">한글</a>
-</div>
+<div class="language-switch">**English** | [한글](index-ko.qmd)</div>
 
 We have already introduced two objects that are central to continuum mechanics: the **stress tensor** and the **strain tensor**. Stress tells us about internal force, while strain tells us about local deformation.
 

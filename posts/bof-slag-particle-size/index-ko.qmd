@@ -5,7 +5,7 @@ author: "지광습"
 date: "2026-09-01"
 categories:
   - 연구와 기술
-  - Concrete & Materials
+  - 콘크리트와 재료
   - Concrete
   - Steel Slag
   - Sustainable Construction
@@ -30,6 +30,8 @@ keywords:
 description: "BOF 슬래그(전로슬래그·제강슬래그)의 입자크기는 콘크리트와 시멘트계 재료의 팽창과 균열을 좌우한다. 유리 CaO, 임계 입자크기, 슬래그 혼입률과 분쇄에너지의 관계를 통해 BOF 슬래그를 어느 정도까지 분쇄해야 하는지 설명한다."
 toc: true
 toc-depth: 2
+lang: ko
+image: "Fig01.png"
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

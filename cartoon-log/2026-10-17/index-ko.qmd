@@ -4,12 +4,13 @@ author: "지광습"
 lang: ko
 date: 2026-10-17
 categories:
-  - 카툰로그
+  - 카툰 일기
   - 디지털전환과 AI
-description: "상하이 DACOMA 2026 학회 발표와 오랜 친구들과의 재회를 담은 10컷 카툰로그."
+description: "상하이 DACOMA 2026 학회 발표와 오랜 친구들과의 재회를 담은 10컷 카툰 일기."
 keywords: ["상하이 학회", "DACOMA 2026", "건설기준 디지털화", "건설 AI", "토목공학 인공지능", "학회 친구", "상하이 여행 만화"]
 toc: false
 page-layout: article
+image: "Fig01-ko.png"
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

@@ -4,7 +4,7 @@ subtitle: "WGD(We Go Digital)와 국가 건설 설계·시공기준 디지털화
 author: "지광습"
 date: "2026-10-24"
 categories:
-  - Digital Transformation & AI
+  - 디지털전환과 AI
 description: "CATIA와 BIM의 역사적 관계부터 국가건설기준 KDS·KCS 디지털화, AI 건설기준 검색, BIM 설계기준 자동검토, WGD의 기술 구조와 발전 전망까지 공학적으로 설명합니다."
 keywords:
   - 건설기준 디지털화
@@ -23,9 +23,10 @@ keywords:
   - 건설 디지털트윈
   - CATIA BIM 차이
   - WGD We Go Digital
+lang: ko
 ---
 
-[**English**](index.html) | **한국어로 읽기**
+<div class="language-switch">[English](index.qmd) | **한글**</div>
 
 ## BIM 모델이 있는데, 설계기준은 왜 사람이 다시 확인할까?
 

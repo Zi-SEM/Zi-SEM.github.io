@@ -5,7 +5,7 @@ author: "지광습"
 date: "2026-09-02"
 categories:
   - 연구와 기술
-  - Concrete & Materials
+  - 콘크리트와 재료
   - Concrete
   - Waste Materials
   - Fracture Mechanics
@@ -33,6 +33,8 @@ keywords:
 description: "폐유리와 BOF 슬래그 같은 반응성 폐기물은 왜 입자크기에 따라 콘크리트를 손상시키기도 하고 유용한 시멘트계 재료가 되기도 할까? ASR의 pessimum size, 파괴역학, 폐유리 분말과 BOF 슬래그의 입자크기 제어를 25년에 걸친 연구 흐름으로 설명한다."
 toc: true
 toc-depth: 2
+lang: ko
+image: "Fig01.png"
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

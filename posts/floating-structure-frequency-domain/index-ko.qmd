@@ -4,6 +4,7 @@ subtitle: "주파수영역에서 보면 구조물이 움직이는 순간, 주변
 author: "지광습"
 date: "2026-09-04"
 categories:
+  - 해양구조물과 해상풍력
   - 공학역학
   - Fluid-Structure Interaction
   - Offshore Engineering
@@ -25,6 +26,8 @@ keywords:
   - RAO
   - 부유체 동역학
   - 계류 강성
+lang: ko
+description: "연성 부유식 구조물의 파랑 응답을 주파수영역에서 살펴보고 유체력이 구조물의 동적 거동에 미치는 영향을 설명한다."
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

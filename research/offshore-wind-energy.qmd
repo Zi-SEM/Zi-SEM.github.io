@@ -18,4 +18,6 @@ Fixed and floating offshore wind energy substructures are studied through struct
 
 The common question is not only whether an offshore system works, but **why its structural and physical behavior makes engineering sense**.
 
+Related: [Offshore & Ocean Engineering](offshore-ocean-engineering.qmd), including wave-energy research.
+
 ## Articles in this category

@@ -34,6 +34,7 @@ keywords:
 description: "A mechanics-oriented explanation of multiple-crack growth, fatigue, crack interaction, coalescence, branching, junctions, and three-dimensional fracture-network evolution."
 toc: true
 toc-depth: 2
+image: "Fig01.png"
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

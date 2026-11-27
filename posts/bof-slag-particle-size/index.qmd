@@ -30,6 +30,7 @@ keywords:
 description: "How fine should BOF slag be for use in concrete? This article explains how BOF slag particle size, free CaO, slag content, expansion, cracking, and grinding energy interact, and why ultrafine grinding is not always necessary."
 toc: true
 toc-depth: 2
+image: "Fig01.png"
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

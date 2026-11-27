@@ -6,6 +6,7 @@ date: "2026-08-30"
 lang: en
 categories:
   - Engineering Mechanics
+  - Z-Diagram
   - Z Diagram mechanics
   - mechanics navigation map
   - Structural Mechanics
@@ -25,11 +26,10 @@ keywords:
   - force displacement relationship
 toc: true
 toc-depth: 2
+image: "z-diagram-standard.png"
 ---
 
-<div class="language-switch">
-  <strong>English</strong> | <a href="index-ko.html">한글</a>
-</div>
+<div class="language-switch">**English** | [한글](index-ko.qmd)</div>
 
 ## Why I developed the Z-Diagram
 
@@ -273,7 +273,7 @@ $$
  \varepsilon \rightarrow \dot\varepsilon.
 $$
 
-Force is power-conjugate to velocity, and stress is power-conjugate to strain rate. Thus the corresponding power balance is
+Force is power-conjugate to velocity, and stress is power-conjugate to strain rate. For a quasistatic system (or when inertia is included in the effective external forces), the corresponding power balance is
 
 $$
 \boxed{
@@ -286,6 +286,8 @@ F\,\dot u
 P_{\mathrm{int}}.
 }
 $$
+
+If inertia is treated separately, applied external power equals internal power plus the rate of kinetic energy (assuming all other power contributions are included).
 
 In three dimensions,
 

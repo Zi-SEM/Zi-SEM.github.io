@@ -4,6 +4,7 @@ subtitle: "연구 질문에서 출판까지—창의성, 일관성, 완결성의
 author: "지광습"
 date: "2026-09-03"
 categories:
+  - LaTeX와 글쓰기
   - 공학 밖의 이야기
   - Scientific Writing
   - Research Writing
@@ -27,6 +28,7 @@ keywords:
 description: "공학 연구논문은 무엇을 했는지 기록하는 글이 아니라 연구 질문에서 결론까지 독자가 논리를 따라갈 수 있게 만드는 글이다. 창의성(Creativity), 일관성(Consistency), 완결성(Completeness)의 CCC 원칙을 중심으로 제목, 초록, 서론, 방법, 결과, 고찰, 결론, 투고와 심사 답변까지 설명한다."
 toc: true
 toc-depth: 2
+lang: ko
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

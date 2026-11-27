@@ -5,7 +5,7 @@ author: "지광습"
 date: "2026-09-04"
 categories:
   - 연구와 기술
-  - Computational Mechanics & Fracture
+  - 계산역학과 파괴
   - Computational Fracture
   - XEFG
   - XFEM
@@ -33,6 +33,7 @@ description: "확장유한요소법(XFEM)의 근사공간 확충 개념을 왜 �
 lang: ko
 toc: true
 toc-depth: 2
+image: "Fig01.png"
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

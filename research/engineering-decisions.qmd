@@ -6,7 +6,7 @@ listing:
   type: default
   sort: "date desc"
   include:
-    categories: "Engineering Decisions"
+    categories: "Decision Making"
   sort-ui: false
   filter-ui: false
 toc: false
@@ -14,8 +14,10 @@ toc: false
 
 <div class="language-switch">**English** | [한글](engineering-decisions-ko.qmd)</div>
 
-Research on how engineering decisions can be made more consistently by separating evidence, latent structure, weighting, and judgment.
+Engineering decisions involve more than scoring and ranking alternatives. The choice of evidence, overlapping information, weighting, and final judgment are interrelated.
 
-[← Back to **Research Explained**](../research.qmd)
+This research area explores how separating evidence, latent structure, weighting, and judgment can make engineering decisions more consistent and explainable.
+
+[← Back to **Research & Innovation**](../research.qmd)
 
 ## Articles

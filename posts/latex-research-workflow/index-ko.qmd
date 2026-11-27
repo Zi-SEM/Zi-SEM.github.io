@@ -4,6 +4,7 @@ subtitle: "안정적인 템플릿, 공용 패키지와 명령어, 모든 참고�
 author: "지광습"
 date: "2026-09-03"
 categories:
+  - LaTeX와 글쓰기
   - 공학 밖의 이야기
   - Scientific Writing
   - LaTeX
@@ -26,6 +27,8 @@ keywords:
 description: "논문마다 LaTeX 환경을 새로 만드는 대신 안정적인 template.tex, 공용 패키지와 명령어, master BibTeX 데이터베이스, BibTeX key와 동일한 PDF 파일명을 이용해 장기간 재사용 가능한 연구 글쓰기 시스템을 구축한 방법을 설명한다."
 toc: true
 toc-depth: 2
+lang: ko
+image: "Fig01.png"
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

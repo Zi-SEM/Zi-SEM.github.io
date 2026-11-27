@@ -5,6 +5,8 @@ date: 2026-09-29
 page-layout: article
 categories:
   - Cartoon Logs
+image: "Fig20260929.png"
+description: "A cartoon asking whether civil engineering and construction engineering are the same."
 ---
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>

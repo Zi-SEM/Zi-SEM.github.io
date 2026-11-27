@@ -31,7 +31,10 @@ keywords:
   - "multiscale fracture"
   - "continuum atomistic coupling"
 image: Fig01.png
+description: "What enriched methods teach us about separating physical discontinuities from numerical discretization, and how this insight informs fracture modeling."
 ---
+
+<div class="language-switch">**English** | [한글](index-ko.qmd)</div>
 
 A crack is a physical discontinuity.
 

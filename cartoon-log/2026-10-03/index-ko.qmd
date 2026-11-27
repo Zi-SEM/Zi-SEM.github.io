@@ -6,6 +6,8 @@ lang: ko
 page-layout: article
 categories:
   - 카툰 일기
+image: "Fig20261003.png"
+description: "대한토목학회 테니스동호회와 함께한 5년을 돌아본다."
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

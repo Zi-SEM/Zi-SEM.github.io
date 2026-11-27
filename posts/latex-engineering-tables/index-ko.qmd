@@ -4,6 +4,7 @@ subtitle: "다단계 실험 데이터에서 읽기 쉽고 관리하기 좋은 �
 author: "지광습"
 date: "2026-09-13"
 categories:
+  - LaTeX와 글쓰기
   - 공학 밖의 이야기
 keywords:
   - LaTeX 표 만들기
@@ -24,6 +25,7 @@ keywords:
 description: "공학 논문의 표는 숫자를 담는 격자가 아니라 실험과 데이터의 구조를 보여주는 도구다. multicolumn, multirow, booktabs, siunitx, makecell, tabularx, longtable 등을 이용해 공학 데이터를 읽기 쉽고 관리하기 좋은 LaTeX 표로 만드는 방법을 설명한다."
 toc: true
 toc-depth: 2
+lang: ko
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

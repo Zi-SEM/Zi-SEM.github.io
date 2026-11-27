@@ -5,7 +5,7 @@ author: "지광습"
 date: "2026-09-26"
 categories:
   - 연구와 기술
-  - Digital Transformation & AI
+  - 디지털전환과 AI
 keywords:
   - "디지털 건설기준"
   - "건설기준 디지털화"
@@ -34,6 +34,7 @@ keywords:
   - "설계 자동화"
   - "machine-actionable knowledge"
 lang: ko
+description: "건설기준 디지털화에 LLM뿐 아니라 RuleUnit, 온톨로지, 지식그래프가 필요한 이유를 WGD 사례로 설명한다."
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>

@@ -5,7 +5,8 @@ toc: false
 listing:
   contents:
     - "posts/*/index-ko.qmd"
-  type: table
+  type: default
+  fields: [image, title, subtitle, description, author]
   sort: "date desc"
   include:
     categories: "공학역학"
@@ -15,12 +16,12 @@ listing:
 
 <div class="language-switch">[English](mechanics.qmd) | **한글**</div>
 
-역학의 식이 왜 그렇게 생겼는지, 공학적으로 무엇을 의미하는지 설명한다.
+실제 물리적 문제에서 출발해 역학의 식을 유도하고, 그 식이 왜 그렇게 생겼는지, 공학적으로 무엇을 의미하는지 설명한다.
 
 ### Z Diagram
 
 [Z Diagram 시리즈 보기](z-diagram-ko.qmd)
 
-힘·응력·변형률·변위의 연결을 다룬다.
+힘·응력·변형률·변위를 평형, 구성관계, 적합조건, 에너지로 연결해 보는 Z 다이어그램 시리즈다.
 
 ## 글 목록

@@ -25,11 +25,11 @@ keywords:
   - 텐서 축약
 toc: true
 toc-depth: 2
+lang: ko
+image: "Fig01.png"
 ---
 
-<div class="language-switch">
-  <a href="index.html">English</a> | <strong>한글</strong>
-</div>
+<div class="language-switch">[English](index.qmd) | **한글**</div>
 
 ## 응력은 단순히 힘을 면적으로 나눈 값이 아니다
 
