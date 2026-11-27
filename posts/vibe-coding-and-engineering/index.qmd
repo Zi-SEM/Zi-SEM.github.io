@@ -4,14 +4,12 @@ subtitle: "The distinction between implementing an idea and establishing that it
 author: "Goangseup Zi"
 date: "2026-11-27"
 lang: en
-categories: [Engineering Perspectives, Digital Transformation & AI]
+categories: [Engineering Perspectives, Digital Transformation & AI, "Vibe Coding", "AI-Assisted Programming", "Finite Element Method", "Software Verification", "Engineering Education"]
 description: "AI can generate engineering software from natural language. A simple finite element example explains why software that runs is not necessarily software that solves the intended physical problem, and what this means for engineering education."
-keywords: [vibe coding, AI-assisted programming, agentic engineering, finite element verification, scientific software development, engineering education]
+keywords: [vibe coding, AI-assisted programming, agentic engineering, finite element verification, scientific software development, engineering education, "AI code generation", "AI coding agents", "large language models for coding", "finite element method (FEM)", "finite element software", "structural analysis software", "engineering software verification", "numerical verification", "stiffness matrix", "equilibrium check", "benchmark problems", "engineering judgment"]
 ---
 
-::: {.language-switch}
-[한국어](index-ko.qmd)
-:::
+<div class="language-switch">**English** | [한글](index-ko.qmd)</div>
 
 ## Two ways of looking at vibe coding
 

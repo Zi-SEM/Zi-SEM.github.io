@@ -370,3 +370,50 @@ The existing English and Korean homepage article rows are the visual reference f
 Apply this style to the research overview, research-area pages, mechanics, perspectives, cartoon logs, beyond engineering, and legacy series pages. Use language-specific contents globs and category filters. Prefer automatic listings to manually maintained article lists. Preserve existing homepage layout and established taxonomy.
 
 Bilingual landing pages must offer equivalent substantive introductions, section structure, navigation links, and article membership. A Korean landing page must not be reduced to a summary or a set of links when its English counterpart contains article lists and explanatory text. Write the Korean text naturally, not as literal translation; preserve the engineering scope and reasoning. If the Korean original contains useful additional explanations, consider preserving those in the English counterpart too. Check both languages side by side after rendering, including thumbnails and responsive layout.
+
+## 12. Master contents index and internal editorial records (2026-11-27)
+
+- Public master listings: `contents.qmd` and `contents-ko.qmd`, linked from their respective homepages. These supplement the existing research and topic listings; they do not change the taxonomy.
+- Use separate language-specific globs for primary articles in `posts/*/index.qmd` and `posts/*/index-ko.qmd` and cartoons in `cartoon-log/*/index.qmd` and `cartoon-log/*/index-ko.qmd`. Keep alternate draft filenames out of the master listings. Mark any future unpublished primary source as `draft: true` and verify its exclusion in the production render.
+- Use the established default article row, existing thumbnails, latest-first sorting, search and category controls. For the Korean index retain the explicit fields without the displayed date. Verify sorting and filtering, pagination, reciprocal language links, and both homepages in a local production render before committing. Do not remove the Korean date workaround to enable sorting.
+- Maintain `Zi-SEM_Content_Inventory.md` as an internal source-based snapshot with actual bilingual titles, dates, URLs, categories, and related links. Record YouTube status only when verified. Refresh after publishing or metadata changes; the public listing itself updates automatically at render time.
+- Maintain `Zi-SEM_Content_Roadmap.md` as a separate internal planning file. Proposed topics are not claims of completed research or scheduled publication. Update the roadmap when priorities change and link completed work to the inventory. Keep these internal files outside the public repository unless deliberate publication is approved.
+
+## 13. New article package installation and path preflight (2026-11-27)
+
+The first attempt to stage the vibe-coding article failed with `warning: could not open directory ... No such file or directory` and `fatal: pathspec ... did not match any files`. This establishes that Git could not find the intended path in the working tree at that moment; it does not establish why the package was missing or whether a later installation succeeded.
+
+For a new bilingual article delivered as a ZIP:
+
+1. Verify the archive contents before delivery. Use repository-relative paths `posts/<slug>/index.qmd` and `posts/<slug>/index-ko.qmd`, with any actual figures alongside them. Avoid an extra outer wrapper directory.
+2. Explicitly tell the author where to extract the ZIP: the repository root when the ZIP already contains `posts/`. Do not extract such a ZIP into the `posts` directory itself. Do not overwrite an existing article or unrelated files without checking.
+3. Before previewing or staging, confirm the current repository and both source files exist. Example for the vibe-coding package (Windows CMD):
+
+```bat
+cd /d D:\Dropbox\Zi\semlab\Zi-SEM.github.io
+git rev-parse --show-toplevel
+dir posts\vibe-coding-and-engineering\index.qmd
+dir posts\vibe-coding-and-engineering\index-ko.qmd
+```
+
+If either file is missing, stop and check the extraction location. `dir /s /b *vibe-coding*` from the repository root can help locate a misplaced folder. Do not use `git add .` to work around a missing path.
+
+4. Preview and complete the existing release gate. Then inspect `git status --short` and stage only the actual article sources and intended assets. Inspect the complete staged file list before committing.
+
+```bat
+git add -- posts/vibe-coding-and-engineering/index.qmd posts/vibe-coding-and-engineering/index-ko.qmd
+git diff --cached --name-only
+git diff --cached --check
+```
+
+Only when the staged set is correct, commit and push; check both live pages and language-specific listings. This example contains no figure assets; for other articles explicitly include the intended assets.
+
+5. Distinguish **package prepared**, **installed locally**, **preview verified**, **committed/pushed**, and **live publication verified**. Record prepared articles separately in the internal inventory, with source metadata and expected URLs clearly marked as pending. Update the confirmed source baseline, counts and roadmap status only when corresponding evidence is available. A metadata date, a generated ZIP, a suggested publish command or an inaccessible public URL does not prove publication.
+
+## Consistent bilingual switches and discoverability
+
+- Use the same two-label language switch on every bilingual page, with the active language in bold and the other linked. Use the existing `language-switch` class. For English article pages: `<div class="language-switch">**English** | [한글](index-ko.qmd)</div>`. For Korean article pages: `<div class="language-switch">[English](index.qmd) | **한글**</div>`. Adjust relative targets for navigation pages.
+- Do not replace a rich `keywords` list with the two or three main site categories. Preserve existing relevant keywords when editing an article. Select English and Korean search expressions independently, generally 12–20 meaningful terms for a technical article where justified; do not pad with irrelevant synonyms.
+- Keep established listing categories exactly as required by the site. Add a small number of meaningful topic categories when appropriate for visible Quarto topic badges and navigation; retain the richer `keywords` metadata separately.
+- Make the title, description, headings and article text accurately reflect the search intent. Metadata alone cannot guarantee search or AI visibility. Google Search does not use the meta-keywords tag for ranking or indexing.
+- Check the rendered language switch, category badges, keyword metadata and article listing membership before publishing. Avoid global replacements, and preserve the Korean listing date-display workaround.
