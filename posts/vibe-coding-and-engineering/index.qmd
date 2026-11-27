@@ -1,0 +1,169 @@
+---
+title: "Vibe Coding: If AI Writes the Code, What Is Left for the Engineer?"
+subtitle: "The distinction between implementing an idea and establishing that it is correct"
+author: "Goangseup Zi"
+date: "2026-11-27"
+lang: en
+categories: [Engineering Perspectives, Digital Transformation & AI]
+description: "AI can generate engineering software from natural language. A simple finite element example explains why software that runs is not necessarily software that solves the intended physical problem, and what this means for engineering education."
+keywords: [vibe coding, AI-assisted programming, agentic engineering, finite element verification, scientific software development, engineering education]
+---
+
+::: {.language-switch}
+[한국어](index-ko.qmd)
+:::
+
+## Two ways of looking at vibe coding
+
+Suppose I ask AI to develop a finite element program. It writes the code, runs it, and produces a deformed shape and a stress contour. I ask for a few changes, and the program works the way I want it to.
+
+How much of the finite element method do I still need to know?
+
+A [YouTube video on the differing views of prominent programmers](https://youtu.be/nJefMaM3260) prompted me to think about this question. The debate is especially interesting from the perspective of an engineer who develops computational software.
+
+In February 2025, Andrej Karpathy introduced the term *vibe coding*. His original description involved giving instructions to an LLM, running the generated program, and iterating without necessarily inspecting the code. He presented it in the context of exploratory projects that could be discarded [1, 2].
+
+There are two competing ways of looking at this development.
+
+One is that programming is becoming accessible to people who have ideas but do not have the skills or time to implement them. An engineer who understands structural dynamics, for example, may be able to build a graphical interface without first mastering an unfamiliar software framework. Many ideas that would otherwise remain unexplored can now be tested.
+
+The other is that the ease of generating code may create the illusion that we understand a program simply because it produces the expected-looking output. Simon Willison makes a useful distinction between exploratory vibe coding and professional AI-assisted programming, in which the developer reviews and tests the implementation and can explain it to others [2].
+
+Interestingly, these positions are not mutually exclusive. Even Linus Torvalds describes using vibe coding for a Python visualization tool in his experimental AudioNoise project [3]. This is not evidence that he advocates the same approach for every kind of software. In February 2026, Karpathy himself proposed the term *agentic engineering* for a more disciplined way of directing coding agents while retaining oversight and quality standards [4].
+
+I do not think the important question is whether we should use AI to write code. We should distinguish the tasks we can delegate from the judgments we must still make.
+
+## Is AI just another level of abstraction?
+
+Programming has long been moving toward higher levels of abstraction. We moved from machine instructions to high-level languages, and from implementing numerical algorithms ourselves to using libraries.
+
+Consider the familiar equation of a linear static structural problem,
+
+$$
+\mathbf{K}\mathbf{u}=\mathbf{F}.
+$$
+
+I do not normally write a linear equation solver every time I develop a finite element program. I use a numerical library. I still need to know whether the stiffness matrix has rigid-body modes, whether the boundary conditions remove them, and whether the assumptions of the selected solver are satisfied.
+
+Delegating the solution of the equations is not the same as delegating the decision about which equations to solve.
+
+An LLM takes this abstraction further, but with an important difference. A conventional numerical library implements a specified mathematical operation. An AI coding agent may have to infer both the intended operation and its implementation from an incomplete description. Its interpretation of the problem can therefore be wrong even when the generated code is syntactically correct.
+
+In my view, this makes the definition of the problem more important, not less.
+
+## A program that runs and passes an equilibrium check can still be wrong
+
+Let us take a very simple example. Consider a uniform, linearly elastic bar of length $L$, cross-sectional area $A$ and Young's modulus $E$. One end is fixed and an axial tensile force $P$ is applied to the other. We assume small deformation, no distributed axial load, and consistent units.
+
+The exact tip displacement and axial stress are
+
+$$
+u(L)=\frac{PL}{EA},\qquad \sigma=\frac{P}{A}.
+$$
+
+Take $L=2000$ mm, $A=1000$ mm$^2$, $E=200000$ N/mm$^2$ and $P=100000$ N. The tip displacement is 1 mm and the stress is 100 MPa.
+
+Now divide the bar into two equal finite elements. For an element of length $L_e$, the stiffness matrix is
+
+$$
+\mathbf{k}_e=\frac{EA}{L_e}
+\begin{bmatrix}1&-1\\-1&1\end{bmatrix}.
+$$
+
+Suppose the program mistakenly uses the total bar length $L$ instead of the element length $L_e=L/2$. This is an illustrative, deliberately introduced error, not a reported failure of any particular AI model.
+
+The resulting assembled stiffness is half the correct stiffness. Consequently, the computed tip displacement is twice the correct value. Yet the linear solver can satisfy the assembled equations exactly, and the support reaction can still balance the applied force.
+
+The following Python example reproduces the error. All quantities are in N and mm; NumPy is the only dependency.
+
+```python
+import numpy as np
+
+E, A, L, P = 200000., 1000., 2000., 100000.
+Le = L / 2
+f = np.array([0., 0., P])
+
+for label, length in [('correct', Le), ('wrong', L)]:
+    K = np.zeros((3, 3))
+    ke = E*A/length * np.array([[1., -1.], [-1., 1.]])
+    for e in range(2):
+        K[e:e+2, e:e+2] += ke
+    u = np.zeros(3)
+    u[1:] = np.linalg.solve(K[1:, 1:], f[1:])
+    r = K @ u - f
+    stress = E * np.diff(u) / Le  # actual element geometry
+    print(label, u[-1], r[0], np.linalg.norm(r[1:]), stress)
+```
+
+| Quantity | Correct | Wrong |
+|---|---:|---:|
+| Tip displacement (mm) | 1 | 2 |
+| Support reaction (kN) | -100 | -100 |
+| Free-DOF residual norm (N, rounded) | 0 | 0 |
+| Stress recovered from the actual strain (MPa) | 100 | 200 |
+
+Why does the wrong solution pass the equilibrium check? The residual is computed using the same incorrect stiffness matrix that generated the displacement. The solver checks the equations it was given, not whether those equations represent the intended bar.
+
+If we recover the strain using the actual geometry, and calculate stress from the constitutive relation, the error becomes visible: the stress implies an axial force of 200 kN, although the applied force is only 100 kN. If stress recovery also uses the erroneous length, that check can be fooled as well. This is why an independent reference matters.
+
+The example is deliberately elementary. For a complicated three-dimensional structure, the corresponding inconsistency may be much harder to detect.
+
+## What does it mean to verify engineering software?
+
+A useful way of thinking about the example is through the [Z-Diagram](../z-diagram-introduction/index.qmd):
+
+$$
+F\leftrightarrow\sigma\leftrightarrow\varepsilon\leftrightarrow u.
+$$
+
+Starting from the applied force, equilibrium gives stress, the constitutive relation gives strain, and compatibility leads to displacement when the appropriate boundary conditions are imposed. We can also start from displacement and recover strain, stress and force. In general structural problems these relationships are coupled, rather than a sequence of independently solvable steps.
+
+The two directions give us a way to reason about consistency. They also tell us what kinds of tests are needed: equilibrium, kinematic compatibility, constitutive response, boundary conditions, convergence, and, where applicable, work and energy balance.
+
+But even a set of internally consistent checks is not sufficient if the code and the tests share the same wrong assumptions. We need independent analytical solutions, benchmark problems and appropriate convergence studies. For applications in which the mathematical model itself is uncertain, we also need validation against suitable physical observations or experimental data. Verification of implementation and validation of the model are different tasks.
+
+AI can generate these tests, carry them out and help diagnose failures. What I would not do is accept a test merely because the same AI that wrote the program says the test has passed.
+
+## From vibe coding to engineering with AI
+
+I see three useful modes of working. These are distinctions I make for engineering practice, not a formal classification of software development.
+
+| | Exploratory vibe coding | AI-assisted software development | AI-assisted engineering |
+|---|---|---|---|
+| Starting point | An idea or desired function | Defined software requirements | A physical problem and its assumptions |
+| Main objective | Explore feasibility | Build reliable software | Obtain trustworthy engineering results |
+| Evidence | A working prototype | Reviewed code and software tests | Software tests plus independent mathematical and physical checks |
+| Suitable use | Low-risk experimentation | Maintained applications | Scientific computing, simulation and design |
+
+These modes can overlap. I may use vibe coding to explore an interface, then move to a controlled development process once the prototype becomes part of a real engineering tool. The level of scrutiny should depend on the consequences of failure, not on how much code was written by AI.
+
+I would ask an engineering team to establish the physical assumptions, governing equations, units and boundary conditions; define independent benchmark solutions and acceptance criteria; delegate manageable implementation tasks to AI; and review both the implementation and the evidence before relying on the software. For a high-consequence application, this also requires appropriate professional review, documentation and traceability.
+
+## What should we teach engineers?
+
+If AI can write a finite element program, should students still learn the finite element method?
+
+Of course. But I would reconsider how we teach it.
+
+There is less reason to spend time memorizing programming syntax when AI can help us with it. There is every reason to understand how a finite element approximates a displacement field, why its stiffness matrix takes a particular form, when numerical integration is appropriate and why some elements give an excessively stiff response.
+
+Writing some code by hand remains valuable when it exposes these mechanisms. I would also ask students to use AI to generate a program, predict the result before running it, and devise tests that could reveal an incorrect implementation. The assessment should include their explanation of why the answer makes physical sense.
+
+This is closely related to the question I raised in [What Should a Civil Engineer Learn over a Career?](../rethinking-civil-engineering-education/index.qmd).
+
+The most interesting prospect of AI coding, to me, is not that engineers will no longer need to program. It is that they may be able to spend more of their time on engineering and explore problems they could not previously afford to tackle.
+
+But a program that runs is not necessarily a program that solves the intended problem.
+
+**The easier it becomes to generate a solution, the more important it becomes to know what makes that solution correct.**
+
+## Further reading
+
+1. Andrej Karpathy (February 2025), [Original post introducing vibe coding](https://x.com/karpathy/status/1886192184808149383). The text is also reproduced in reference 2.
+2. Simon Willison (19 March 2025), [Not all AI-assisted programming is vibe coding (but vibe coding rocks)](https://simonwillison.net/2025/Mar/19/vibe-coding/).
+3. Linus Torvalds, [AudioNoise repository and README](https://github.com/torvalds/AudioNoise).
+4. Andrej Karpathy (February 2026), [Retrospective on vibe coding and agentic engineering](https://x.com/karpathy/status/2019137879310836075).
+
+Related Zi-SEM articles: [What Should We Teach Civil Engineers?](../civil-engineering-curriculum-2035/index.qmd) and [Three Domains of Human Knowledge in the Age of AI](../three-domains-human-knowledge-ai/index.qmd).
+
+The opening video inspired the question; the discussion of named programmers is based on the separate written sources above, not a verified transcript of the video.
