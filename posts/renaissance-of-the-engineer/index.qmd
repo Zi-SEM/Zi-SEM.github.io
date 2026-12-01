@@ -1,0 +1,138 @@
+---
+title: What Do Technological Revolutions Really Change?
+subtitle: The Renaissance of the Engineer I — Reorganizing the relationships behind human needs
+author: Goangseup Zi
+date: '2026-11-30'
+lang: en
+categories:
+- Engineering Perspectives
+- Digital Transformation & AI
+description: Technological revolutions reorganize who does the work, how specialized knowledge is connected, and
+  where value is created. AI offers new possibilities for reintegrating specialized capabilities.
+image: Fig01.png
+keywords:
+- technological revolutions
+- division of labor
+- industrial specialization
+- AI and the future of work
+- knowledge integration
+- digital transformation
+- AI-enabled small teams
+- generative AI teamwork
+- coordination costs
+- value creation
+- engineering synthesis
+- engineering systems thinking
+- AI and productivity
+- technological change
+- division of labor and AI
+- future of professional work
+- Renaissance of the Engineer
+- AI-enabled reintegration
+- history of technological change
+- industrial revolution and artificial intelligence
+- task specialization
+- cross-functional collaboration
+- knowledge networks
+- digital platforms and professional services
+- generative AI field experiments
+- Cybernetic Teammate
+- AI and organizational design
+- AI-assisted software development
+- human needs and technology
+- AI and intellectual labor
+---
+
+::: {.language-switch}
+**English** | [한글](index-ko.qmd)
+:::
+
+::: {.series-nav}
+**Series: The Renaissance of the Engineer**
+
+1. **What Do Technological Revolutions Really Change?**
+2. [The Renaissance of the Engineer: From Specialization to Synthesis](../engineering-synthesis-z-diagram/index.qmd)
+3. [How Should We Educate Engineers in the Age of AI?](../educating-engineers-ai-era/index.qmd)
+:::
+
+When I think about technological revolutions, I find it helpful to start with an ordinary human need rather than with the technology. What has to happen to satisfy that need? Who does each of those things? And what, exactly, has a revolution changed?
+
+These questions are useful to an engineer. In mechanics, too, we distinguish the physical quantities of a problem from the relations that connect them. I will return to that distinction in the next two articles.
+
+## What revolutions change — and what they do not
+
+Consider the cabbage we eat. A seed must germinate, the plant must grow, the cabbage must be harvested, and kimchi must be prepared and fermented. Before industrialization, a farming household could carry out many of these activities. Today, seed companies, growers, machinery manufacturers, logistics firms, food processors and retail platforms may all participate. In an AI-enabled system, a smaller operating team may coordinate much of this network through digital tools.
+
+The cabbage still has to grow. Similarly, a ceramic vessel requires material to be shaped and fired; clothing requires suitable material to be made into a garment; a person who wishes to travel must somehow reach the destination. A dwelling must provide a safe place to live. The means and even some intermediate steps can change radically, but basic human needs and the relevant laws of nature exhibit considerable continuity.
+
+I view many technological revolutions as changes in the organization of the activities that satisfy human needs. They alter who performs a task, how that task is connected to other tasks, how knowledge flows and where economic value is captured. This is not a complete theory of history: technologies also create new wants and change lifestyles. It is a useful lens for understanding the changes now taking place in engineering.
+
+**Human needs and physical constraints show continuity. Revolutions reorganize the actors, relationships and distribution of value through which those needs are fulfilled.**
+
+## Integration, specialization and reintegration
+
+There is another pattern within this history. A craftsperson once combined planning, design, making and selling. Industrialization expanded the scale and complexity of production. Division of labor and increasingly specialized scientific and engineering knowledge made it possible to produce things that no individual could have produced alone. Yet specialization also introduced interfaces, handoffs and the need for coordination.
+
+Digital computation embedded specialized procedures in software. The internet made information, services and suppliers accessible across organizational boundaries. AI now helps people interpret information from multiple disciplines, generate alternatives, write code and coordinate tasks through those tools. A single person or a small team can therefore integrate a wider range of activities than before, at least for suitable tasks (@fig-network).
+
+![The unit of coordination changes. Specialized capabilities remain in the economy even when fewer people are needed to integrate them within a project. Conceptual diagram; not a count of workers.](Fig01.png){#fig-network}
+
+This is not a return to the pre-industrial artisan. The modern integrator stands on a foundation of specialized knowledge, infrastructure and industrial capabilities built by many generations. The distinction is between *possessing every specialist skill personally* and *being able to mobilize those skills coherently*. The latter is the opportunity created by digital technology and AI.
+
+## Where the pattern is visible
+
+The following examples compare a relatively integrated mode of work, its industrial division into specialist functions, and a possible form of AI-enabled reintegration. These are illustrative organizational patterns, not universal historical stages or forecasts that every business will follow (@tbl-work).
+
+| Activity | Earlier integrated work | Industrial division of labor | Digital / AI-enabled reintegration |
+| --- | --- | --- | --- |
+| Food: cabbage and kimchi | Grower and household | Seed firm, grower, processor, distributor, retailer | Small operating core coordinating farm data, processing, demand and distribution |
+| Clothing | Household or tailor | Textile mill, designer, garment factory, marketing and retailer | Independent brand coordinating AI-assisted design, outsourced production and online sales |
+| Communication and publishing | Author or small workshop | Writer, editor, translator, printer and distributor | Creator coordinating writing, editing, translation and online publication with digital tools |
+| Transportation | Traveler or local carrier | Drivers, dispatchers, planners, maintenance and operating firms | Integrated fleet and logistics management using optimization, sensor data and AI |
+| Housing and real estate | Household and master builder | Developer, architect, engineers, contractors, finance and management firms | Integrated early-stage planning using BIM, simulation, cost analysis and AI, with specialist sign-off |
+| Software and media | Individual programmer or creator | Product manager, designer, developers, QA, editor and distribution team | Small team coordinating code, interface design, testing, content and deployment through platforms and AI |
+
+: Illustrative patterns of work organization across activities. {#tbl-work}
+
+![Illustrative publishing pathways, not a strict historical sequence. A small-scale author may also rely on a distributor or patron; digital and AI workflows vary. The paths show the principal actor or tool at each stage, not exclusive ownership of the work.](Fig02.png){#fig-publishing}
+
+@fig-publishing illustrates this shift for publishing. Software and media provide particularly clear examples because much of their production is digital. Before generative AI, Eric Barone developed the original *Stardew Valley* game largely on his own, undertaking programming, graphics and music over roughly four years. [1] This was already an example of the leverage offered by digital tools and distribution. AI may further lower the effort required for some of those functions, although the creative vision and quality of the result are not automatic.
+
+The same pattern can occur in an independent engineering software business. A domain expert with a clear physical model can now combine a numerical solver, a user interface, a database, documentation and deployment using existing libraries and AI. The development team may be smaller, but the mathematical model must still be sound, the software must be tested, and users must be able to trust its results.
+
+## Evidence that expertise can cross organizational boundaries
+
+A field experiment involving 791 Procter & Gamble professionals provides direct, though limited, evidence for this idea. Dell’Acqua and colleagues found that individuals using generative AI performed comparably to two-person teams without AI on the studied early-stage product innovation tasks. AI assistance also helped commercial and R&D professionals produce solutions that better balanced technical and commercial considerations. [2]
+
+**The scope of the experiment:** 791 professionals; individual + AI performed comparably to a two-person team without AI on the tasks studied; proposals better balanced technical and commercial perspectives.
+
+This does not establish that one person with AI can replace a product development department or perform safety-critical engineering alone. It does indicate that AI can reduce some of the coordination friction and knowledge boundaries that specialization creates.
+
+Access to AI is also not equivalent to effective use. A randomized field experiment with Kenyan entrepreneurs found no statistically significant average improvement in revenues and profits. The estimated effects varied substantially with prior performance and with the entrepreneurs’ selection and implementation of advice. [3] In open-ended work, the ability to judge which advice is appropriate can be as important as the availability of advice itself.
+
+## A change in relationships, not the disappearance of the work
+
+I can distinguish at least two networks. One is the network of activities needed to produce something; the other is the network of people and tools that carry them out. A technology may change both, but they need not change to the same extent. Printing, for instance, can disappear from the production of an electronic article. The need to communicate an intelligible argument does not.
+
+My own research writing offers a rather modest example. I have organized LaTeX commands and templates so that a scientific document can reuse its notation and structure. With digital publishing and AI I can bring writing, coding, figures and bilingual publication into one workflow. The engineering argument still has to be mine. See [How I Built a Reusable LaTeX System for Research Writing](../latex-research-workflow/index.qmd).
+
+This is also how I think about the changing value of work. If a procedure becomes cheap to execute, the person who identifies the right problem and connects the relevant procedures can have greater leverage. It is a possibility for a smaller coordinating team, not a prediction that only a few people will have jobs. Ownership, competition and physical production still matter.
+
+## What does this mean for the work of an engineer?
+
+Specialization has given engineering its depth. But using that knowledge to solve a real problem requires bringing it together again. Until recently, one engineer faced considerable practical barriers to doing so: finding the relevant literature, writing software, obtaining computational resources and coordinating with specialists in other fields all took time.
+
+The internet, reusable software and AI reduce some of those barriers. An engineer can investigate unfamiliar methods, connect tools and evaluate alternatives much more readily than before. Knowing how to use knowledge coherently may therefore become more valuable relative to executing an individual procedure. Connecting the wrong knowledge, of course, still produces a wrong solution.
+
+Maurice Biot argued in 1962 that engineering must be synthetic. The need for synthesis is not new. What may be new is the scale at which an individual engineer or a small team can carry it out. In Part II I will examine this question through examples from my own engineering work.
+
+## Related writings
+
+- [Three Domains of Human Knowledge in the Age of AI](../three-domains-human-knowledge-ai/index.qmd)
+- [How I Built a Reusable LaTeX System for Research Writing](../latex-research-workflow/index.qmd)
+
+## References
+
+1. PC Gamer (2016). Interview with Eric Barone on the development of *Stardew Valley*. [Archived interview feed](https://store.steampowered.com/news/posts/?appgroupname=Stardew+Valley&appids=413150&enddate=1461785882&feed=pcgamer).
+2. Dell’Acqua, F., et al. (2026). The Cybernetic Teammate: A Field Experiment on Generative AI and Teamwork. *Organization Science.* [doi:10.1287/orsc.2025.20702](https://doi.org/10.1287/orsc.2025.20702).
+3. Otis, N. G., Clarke, R., Delecourt, S., Holtz, D., & Koning, R. (2026). The Uneven Impact of Generative Artificial Intelligence on Entrepreneurial Performance: Evidence from a Field Experiment in Kenya. *Management Science.* [doi:10.1287/mnsc.2024.06909](https://doi.org/10.1287/mnsc.2024.06909).

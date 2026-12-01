@@ -1,0 +1,146 @@
+---
+title: 'The Renaissance of the Engineer: From Specialization to Synthesis'
+subtitle: The Renaissance of the Engineer II — Biot and AI-enabled synthesis
+author: Goangseup Zi
+date: '2026-11-30'
+lang: en
+categories:
+- Engineering Perspectives
+- Digital Transformation & AI
+description: Revisiting Biot’s engineering synthesis through computational mechanics, offshore wind research and
+  ontology-based construction standards. AI can extend the reach of engineers without replacing expert judgment.
+image: Fig02.png
+keywords:
+- engineering synthesis
+- Maurice Biot
+- Science and the Engineer
+- finite element modeling
+- offshore wind systems engineering
+- mooring dynamics
+- engineering ontology
+- machine-executable construction standards
+- WGD digital construction standards
+- AI-assisted engineering design
+- engineering judgment
+- vibe coding engineering
+- multiphysics coupling
+- model verification
+- integration of specialized knowledge
+- engineering systems design
+- AI and the future of engineering
+- engineering software development
+- Renaissance of the Engineer
+- Maurice A. Biot
+- Timoshenko Medal 1962
+- engineering analysis versus synthesis
+- engineering philosophy
+- AI in civil engineering
+- computational fracture mechanics
+- extended finite element method (XFEM)
+- jacket joint flexibility
+- floating offshore wind turbine dynamics
+- AI surrogate modeling
+- BIM and automated code compliance
+- physical consistency
+- systems integration and engineering design
+---
+
+::: {.language-switch}
+**English** | [한글](index-ko.qmd)
+:::
+
+::: {.series-nav}
+**Series: The Renaissance of the Engineer**
+
+1. [What Do Technological Revolutions Really Change?](../renaissance-of-the-engineer/index.qmd)
+2. **The Renaissance of the Engineer: From Specialization to Synthesis**
+3. [How Should We Educate Engineers in the Age of AI?](../educating-engineers-ai-era/index.qmd)
+:::
+
+In Part I I discussed how technology changes the way work is organized. I now want to bring that question back to my own field. What does it mean for an engineer to bring specialized knowledge together? I want to revisit Maurice Biot’s idea of synthesis. It offers a way of understanding what connects several quite different areas of my own research and my recent work with AI.
+
+## Biot’s argument: engineering must be synthetic
+
+In his Timoshenko Medal acceptance speech on 27 November 1962, Maurice A. Biot reflected on the role of the engineer in an increasingly specialized technological culture. An adapted version was published as *Science and the Engineer* in 1963. [1]
+
+> “modern engineering, by its very nature, must be synthetic.”
+>
+> — M. A. Biot, *Science and the Engineer* (1963), p. 36
+
+Biot was concerned with the fragmentation of knowledge and the tendency to substitute formal sophistication for physical understanding. He called for clarity, simplicity and depth of insight. He also placed particular importance on the contribution of a few capable individuals to the difficult work of restoring unity in science and engineering.
+
+His argument was not against rigorous science or specialized expertise. Rather, engineering has a distinct responsibility: it must bring relevant knowledge together to produce a useful solution in the real world. A technically sophisticated analysis of one component is insufficient if the engineer cannot see how that component interacts with the rest of the system.
+
+Biot was not predicting AI. The connection with AI is my interpretation of his argument. In his time, a single engineer seeking to integrate multiple disciplines faced substantial barriers in accessing literature, performing computations and coordinating specialist work. Today, those barriers are being reduced by digital computation, the internet, reusable software and AI. The need for synthesis is old; the means of carrying it out are becoming much more powerful.
+
+## Engineering synthesis is more than analysis
+
+Analysis asks how a system behaves. Synthesis asks what system should be created to meet a need. To synthesize a solution, an engineer must define the problem, identify relevant physical mechanisms, establish interfaces, consider constraints, generate alternatives, analyze them and judge which solution is appropriate. Analysis is an essential part of synthesis, not an alternative to it (@tbl-analysis).
+
+|  | Analysis | Synthesis |
+| --- | --- | --- |
+| Starting point | A specified system and assumptions | A need, purpose and constraints |
+| Question | How does it behave? | What should we create? |
+| Activity | Decompose, model, calculate, explain | Connect, design, compare, iterate, decide |
+| Result | Understanding and predictions | A coherent, feasible solution |
+
+: The roles of analysis and synthesis in engineering. {#tbl-analysis}
+
+## What I have learned from computational mechanics
+
+In computational fracture mechanics, one of my research interests, the question is how a physical crack should be represented in a computation. One may change the mesh, enrich the approximation with discontinuous functions, or represent the crack through a region of finite width. These approaches have different mathematical structures, computational costs and physical assumptions. The important question is not which method is newest, but which is appropriate for the problem. I have discussed this in [Is Enrichment the Only Way to Represent a Crack?](../alternative-crack-representations/index.qmd) and [What Did Enriched Methods Teach Us About Computational Mechanics?](../lessons-from-enriched-methods/index.qmd).
+
+Understanding material behavior, constructing a mathematical model, developing an approximation and implementing a numerical algorithm each require specialized knowledge. Bringing these together into a physically consistent model requires another capability. An approximation that represents a displacement discontinuity well, for example, does not guarantee a meaningful result if the material or fracture-energy assumptions are inappropriate.
+
+The [Z Diagram](../z-diagram-introduction/index.qmd) I use in mechanics courses is one example of teaching such connections. It relates force, stress, strain and displacement through equilibrium, constitutive behavior and compatibility. Engineering synthesis, however, extends beyond organizing these mechanical relations: we must also choose models, connect them to other disciplines and decide what to design.
+
+## Engineering synthesis extends beyond a single mechanics model
+
+Consider a floating offshore wind turbine. Hydrodynamic loading, structural dynamics, mooring behavior, material fatigue, installation constraints and electricity generation are coupled. Reducing structural mass may lower material cost but also change natural frequencies, wave response, fatigue and installation requirements. Optimizing each discipline separately does not guarantee a good system (@fig-offshore).
+
+![A schematic of system-level coupling, rather than a complete analysis workflow. AI can accelerate interface checks and alternative evaluation; specialist review, validated models and statutory approval remain necessary.](Fig01.png){#fig-offshore}
+
+A capable integrating engineer could use AI to review literature, prepare scripts, link validated numerical solvers, investigate alternative configurations, compare results and check interfaces. A shared ontology can help establish consistent meanings, units and relationships across the models. But neither a plausible AI response nor the integration of several software packages is proof that a design works. Independent verification, domain specialists, experimental evidence and the applicable safety and regulatory requirements remain essential.
+
+## The same question at the scale of an offshore wind turbine
+
+In our work on offshore structures, a local connection that seems small at the scale of the entire structure can matter. A jacket joint does not behave exactly like the ideal intersection of beams. Its local flexibility changes the global relationship between force and displacement. See [our discussion of jacket flexibility](../jacket-flexibility/index.qmd). The task is to preserve the relevant local mechanical behavior in a model that is computationally useful at the structural scale.
+
+A floating turbine provides a different example. At the attachment between a mooring line and the floater, the displacement and velocity of the connection affect the line response. The line's force acts back on the floater. A quasi-static force-displacement relation may be insufficient when inertia, drag and the history of motion matter. See [Why Is a Mooring Line More Than a Nonlinear Spring?](../mooring-line-dynamics/index.qmd). An AI surrogate for the mooring line is useful only if its interface variables, forces, signs and range of validity are consistent with the floater model. Faster individual solvers are not a substitute for a sound coupled model.
+
+This is why synthesis matters. The mooring and floater specialists can each develop a good model, yet someone must establish that the coupled models consistently represent one physical system.
+
+## From physical relations to engineering knowledge: WGD
+
+There is another kind of connection in engineering. A structure that satisfies equilibrium is not necessarily compliant with a design standard. A physically possible design may be prohibited, and a compliant model may still be a poor representation of reality.
+
+In my work on ontology-based digital construction standards, WGD, we are trying to organize requirements and their relationships so that they can be applied in engineering workflows. The construction standard itself, the knowledge of how engineers combine requirements in practice, and the connection to BIM are distinct problems. A language model may help find and interpret a requirement, but the meaning of a variable, its units, its applicability conditions, the authoritative version of the rule, and the actual verification must be traceable. See [From CATIA and BIM to Machine-Executable Construction Standards: Where Does WGD Fit?](../wgd-digital-construction-standards/index.qmd) and [Three Domains of Human Knowledge in the Age of AI](../three-domains-human-knowledge-ai/index.qmd).
+
+WGD addresses a regulatory and engineering-knowledge domain. The physical laws governing a structure and the requirements prescribed by a construction standard are different kinds of knowledge. In actual design, however, these domains meet. A calculated stress is not yet a code check. One has to know which stress measure the rule requires and under what conditions the rule applies. AI can help connect these layers; it cannot make the difference disappear.
+
+A powerful engineer, in my view, is not necessarily someone who can perform every calculation personally. It is someone who knows what the result means, where it came from, what other knowledge it must be connected to, and when to ask a specialist.
+
+## Where high-value work may concentrate
+
+When a specialist procedure becomes accessible through software or an AI-assisted workflow, the cost of performing that procedure may fall. The relative value of selecting the right procedure, connecting it to other procedures and deciding what to do with the result may rise. One person can potentially deliver a more complex product by drawing on a much larger network of expertise (@fig-capability).
+
+![The visible project team may shrink while the underlying network of specialist labor, infrastructure and knowledge remains extensive. This is a model of leverage, not evidence of a universal decline in employment.](Fig02.png){#fig-capability}
+
+This is a change in the division of intellectual labor. It creates an opportunity for a small number of capable people to lead projects that previously required a much larger coordinating organization. The high-value work is not merely prompting AI. It is defining a worthwhile problem, recognizing what is relevant, framing trade-offs, checking evidence and bringing a coherent solution into existence.
+
+Whether economic rewards actually concentrate among a few individuals is a separate question. It depends on ownership, competition, platform power, institutional arrangements and access to education and technology. AI can also broaden participation and create new specialist work. In physical infrastructure, substantial production capacity, site labor, regulation and organizational accountability will continue to be necessary. The proposition here is that **the number of people required to integrate a given set of capabilities can decrease**, not that the economy will have no need for specialists.
+
+The synthesis Biot argued for is becoming more practical on a larger scale. I regard this change as more important than the ability of AI to perform an individual analysis or calculation. The next question is how to educate engineers capable of taking advantage of it.
+
+## Related writings
+
+- [The Z-Diagram: Connecting Force, Stress, Strain, and Displacement](../z-diagram-introduction/index.qmd)
+- [Where Does the Flexibility of a Jacket-Supported Offshore Wind Turbine Really Come From?](../jacket-flexibility/index.qmd)
+- [Why Is a Mooring Line More Than a Nonlinear Spring?](../mooring-line-dynamics/index.qmd)
+- [Is Enrichment the Only Way to Represent a Crack?](../alternative-crack-representations/index.qmd)
+- [From CATIA and BIM to Machine-Executable Construction Standards: Where Does WGD Fit?](../wgd-digital-construction-standards/index.qmd)
+- [Three Domains of Human Knowledge in the Age of AI](../three-domains-human-knowledge-ai/index.qmd)
+
+## Reference
+
+1. Biot, M. A. (1963). *Science and the Engineer.* Engineering and Science, 26(4), 30–36. Adapted from the Timoshenko Medal acceptance speech, 27 November 1962. [Caltech archive](https://calteches.library.caltech.edu/2198/) · [Original article (PDF)](https://calteches.library.caltech.edu/228/1/biot.pdf).

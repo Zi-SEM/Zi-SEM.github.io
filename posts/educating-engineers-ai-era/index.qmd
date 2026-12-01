@@ -1,0 +1,144 @@
+---
+title: How Should We Educate Engineers in the Age of AI?
+subtitle: The Renaissance of the Engineer III — Fundamentals, depth, synthesis, and judgment
+author: Goangseup Zi
+date: '2026-11-30'
+lang: en
+categories:
+- Engineering Perspectives
+- Digital Transformation & AI
+description: What should universities teach when AI makes specialized knowledge and computational tools easier to
+  access? A proposal for engineering education built on fundamentals, professional depth, integrated design, and
+  verification.
+image: Fig01.png
+keywords:
+- AI in engineering education
+- civil engineering curriculum reform
+- mechanics education
+- mechanics of materials
+- finite element method education
+- physics-based modeling
+- engineering judgment
+- AI-assisted assessment
+- engineering fundamentals
+- project-based learning
+- engineering synthesis
+- verification and validation
+- systems thinking in civil engineering
+- engineering design education
+- professional depth
+- interdisciplinary engineering education
+- engineering synthesis curriculum
+- Renaissance of the Engineer
+- future of civil engineering education
+- AI-enabled engineering curriculum
+- engineering pedagogy
+- AI-permitted assignments
+- generative AI in higher education
+- finite element model verification
+- physical reasoning in engineering
+- boundary conditions in structural analysis
+- constitutive modeling education
+- engineering design thinking
+- project spine curriculum
+- engineering problem formulation
+- computational mechanics education
+---
+
+::: {.language-switch}
+**English** | [한글](index-ko.qmd)
+:::
+
+::: {.series-nav}
+**Series: The Renaissance of the Engineer**
+
+1. [What Do Technological Revolutions Really Change?](../renaissance-of-the-engineer/index.qmd)
+2. [The Renaissance of the Engineer: From Specialization to Synthesis](../engineering-synthesis-z-diagram/index.qmd)
+3. **How Should We Educate Engineers in the Age of AI?**
+:::
+
+## What should we teach more of?
+
+I have written before about [what civil engineers should learn](../civil-engineering-curriculum-2035/index.qmd). I argued for a curriculum with foundations, engineering science, infrastructure systems, selected professional depth and integrating themes, connected through projects. Here I want to look at the same issue from the classroom. What exactly should a student be able to do?
+
+If AI makes an individual calculation easier, there is little reason to train students simply to perform that calculation faster. But should we therefore replace fundamental courses with AI courses? I would argue the opposite. To synthesize specialized knowledge, students must understand the conditions under which it is valid and its limitations. They should also have the experience of going deeply into at least one field.
+
+This need not begin with a large multidisciplinary capstone project. Even a simple mechanics problem offers a chance to practice engineering judgment.
+
+## One bar, several different questions
+
+Take a prismatic bar of length $L$, area $A$ and Young's modulus $E$, fixed at one end and subject to an axial tensile force $F$ at the other. Ignore body forces and assume small strains, homogeneous linear elasticity and a uniform uniaxial stress state away from end effects. Its axial elongation is
+
+$$
+ u=\frac{FL}{EA}.
+$$
+
+I would ask a student to recover this result before using AI. Equilibrium gives $\sigma=F/A$. The constitutive equation gives $\varepsilon=\sigma/E$. Compatibility gives $u=L\varepsilon$. Now prescribe the elongation instead of the force. The student can traverse the same map in reverse and obtain $F=EAu/L$.
+
+For a linear elastic loading history the stored elastic energy is
+
+$$
+U=\frac{1}{2} Fu=\frac{1}{2}\int_V\sigma\varepsilon\,dV.
+$$
+
+These are simple equations. But now ask what happens if the area varies along the bar, if there is an imposed temperature change, or if the material begins to yield. Under prescribed elongation the reaction can change dramatically when the constitutive law changes. The original equation is not a universal answer. The student must decide which connection has changed and how the problem must be reformulated. Under axial loading with varying $E(x)A(x)$ and no body force, the corresponding linear-elastic elongation is $u=\int_0^L F/[E(x)A(x)]\,dx$; a fine finite element mesh should reproduce that result within its discretization accuracy. The exact same question can be extended to thermal strain, plasticity or a displacement discontinuity.
+
+This is also how I want students to approach finite elements. Instead of beginning with a stiffness matrix as a formula to memorize, they can follow displacement interpolation, compatible strain, constitutive response and the internal nodal forces obtained through virtual work. When a computed deformation seems too small, for example, it is worth asking whether the approximation has introduced an unintended kinematic constraint. An AI-generated code that runs can still have locking, incorrect quadrature or inappropriate boundary conditions.
+
+## What an AI-permitted assignment might look like
+
+In mechanics education I would use a mixture of AI-free checks of individual understanding and AI-permitted work. The purpose of the latter is not to test how well a student writes a prompt. Here is one proposed assignment, not a report of a controlled teaching experiment.
+
+1. Draw the system, identify boundary conditions and loads, and predict the direction and approximate scale of its response before calculating.
+2. Identify the governing relations and state the constitutive and kinematic assumptions. Derive a simple reference solution independently.
+3. Use AI to assist with a finite element implementation and compare against the reference, including a mesh refinement or another meaningful check.
+4. Change one assumption, explain why the response changes, and locate the difference in the governing relations. Report a failed or misleading AI suggestion if one occurred; otherwise discuss a plausible failure mode.
+5. Defend the result orally or in writing. A numerical answer without physical justification is not enough.
+
+The deliverable is not merely the program and the answer. It is the reasoning that establishes why the answer is credible. I would grade formulation, verification and interpretation separately from the numerical result. Students must learn enough programming and numerical methods to inspect the computation rather than regard it as an oracle.
+
+## What engineering education should do
+
+Engineering education has been shaped by the demand for specialized expertise. Civil engineering, for example, has developed into structural, geotechnical, hydraulic, transportation and construction management disciplines. This depth of knowledge is indispensable. The challenge is to educate students to connect the disciplines rather than merely to accumulate separate courses.
+
+In an AI-enabled environment, many routine calculations, coding tasks and searches can be assisted by machines. Yet a student cannot outsource the acquisition of understanding. A student who obtains a correct AI-generated answer without understanding the physical model has not necessarily learned engineering. @fig-education places analysis and verification inside an iterative design process.
+
+![A proposed educational model. Students must learn how to analyze and verify before they can responsibly integrate AI-generated outputs into a design.](Fig01.png){#fig-education}
+
+For a mechanics course, I would retain free-body diagrams, equilibrium, kinematics, constitutive relations and energy methods. But I would also ask students to choose appropriate models, identify physically inconsistent assumptions, compare competing solutions and explain why a numerical result should or should not be trusted. A useful AI-permitted assessment would require the student to define a problem, predict its behavior qualitatively, use AI or numerical tools to explore it, and defend the result against independent checks (@tbl-education).
+
+| Traditional emphasis | Additional emphasis in the AI era |
+| --- | --- |
+| Solving a well-posed problem | Framing the right problem and selecting the governing physics |
+| Applying standard analytical procedures | Understanding assumptions, limits and physical meaning |
+| Implementing algorithms | Designing trustworthy computational workflows and verifying their outputs |
+| Optimizing a component | Resolving system-level interactions and conflicting requirements |
+| Obtaining the correct answer | Justifying a decision with traceable evidence |
+
+: Additional educational emphasis in the AI era. {#tbl-education}
+
+We should not confuse synthesis with superficial multidisciplinary education. Students need depth in at least one field, strong mathematical and physical foundations, and practice in connecting them to other fields. AI can extend their reach, but it cannot remove the need for competence, responsibility or judgment.
+
+## From a mechanics problem to an infrastructure system
+
+A four-year curriculum does not have to turn everyone into a finished specialist in every area. It should establish a common physical and mathematical language, provide real depth in a chosen area, and give students repeated opportunities to synthesize. I would use the same offshore renewable energy or bridge project at different levels, as proposed in my curriculum article.
+
+In the first year, ask what the infrastructure is supposed to achieve. In the second, identify the governing physics and follow the relevant load paths. In the third, analyze and design its components with appropriate models, including the applicable standards. In the fourth, reconnect those components, evaluate uncertainty and trade-offs, and defend a system-level decision. AI, energy and climate can enter at each stage rather than compete for one more isolated course.
+
+The [Z Diagram](../z-diagram-introduction/index.qmd) I use in mechanics is one way of teaching connections between physical quantities. An infrastructure system requires synthesis across many more kinds of knowledge. At the system level students also need to understand water, soil, economics, construction, safety, regulation and environmental constraints. They need to recognize when a problem goes beyond their competence.
+
+## What I hope the engineer will become
+
+Part I began with cabbage. Part II returned to Biot’s concept of engineering synthesis. Why bring them together in a discussion of education? Because knowing what must physically happen is not the same as knowing who or what can help make it happen. AI changes the latter very substantially. It gives an engineer more ways to analyze, connect and create. It does not establish the validity of those connections.
+
+I would like to educate engineers who can go deeply into a problem, come back out, connect it to the rest of the system and make a decision. I want students not only to solve difficult specialist problems, but also to connect the results to other knowledge and use them to inform real design decisions.
+
+We should not remove the fundamentals just because the arithmetic has become easier. **We should use the time and capability that AI gives us to do more engineering.**
+
+## Related writings
+
+- [The Z-Diagram: Connecting Force, Stress, Strain, and Displacement](../z-diagram-introduction/index.qmd)
+- [What Should We Teach Civil Engineers?](../civil-engineering-curriculum-2035/index.qmd)
+- [Why Is a Mooring Line More Than a Nonlinear Spring?](../mooring-line-dynamics/index.qmd)
+- [Is Enrichment the Only Way to Represent a Crack?](../alternative-crack-representations/index.qmd)
+- [What Should a Civil Engineer Learn over a Career?](../rethinking-civil-engineering-education/index.qmd)
