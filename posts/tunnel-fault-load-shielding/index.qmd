@@ -1,0 +1,77 @@
+---
+title: "Why Can Greater Fault Displacement Reduce the Load on a Tunnel?"
+subtitle: "Load shielding and progressive failure in segmental tunnels"
+author: Goangseup Zi
+date: '2026-12-06'
+lang: en
+categories:
+  - Computational Mechanics & Fracture
+description: "Large-scale fault rupture experiments reveal how rock fracturing and tunnel joints redirect loads, localize damage, and unload segments away from the slip surface."
+image: Fig02.png
+keywords:
+  - tunnels crossing active faults
+  - strike-slip fault displacement
+  - fault rupture tunnel interaction
+  - segmental tunnel lining
+  - seismic design of underground structures
+  - permanent ground displacement
+  - load shielding effect
+  - rock tunnel interaction
+  - fault damage zone
+  - displacement localization
+  - tunnel joint dislocation
+  - progressive flexural cracking
+  - tunnel lining ovalization
+  - large-scale physical model testing
+  - fault-resilient tunnel design
+  - sacrificial tunnel segments
+  - nonlinear rock mass behavior
+  - structural damage control
+  - post-failure load redistribution
+---
+
+::: {.language-switch}
+**English** | [한글](index-ko.qmd)
+:::
+
+## What happens when a tunnel crosses an active fault?
+
+If a fault moves across a tunnel, making the lining stronger is not the only option. We can divide the lining into short sections and allow them to move relative to each other. But will the fault displacement be shared by all the joints, as one might expect?
+
+In a recent study with my colleagues, we found something rather interesting: after the surrounding rock fractures, increasing fault displacement can actually reduce the loading on tunnel segments away from the slip surface.
+
+## A large-scale experiment
+
+We tested a 1:20 model of a 14 m diameter tunnel in a 16.5 m long model box. The lining consisted of 51 longitudinally separated segments without connecting bolts. Fault motion was imposed perpendicular to the tunnel axis, first slowly and then in two pulse-like stages. The peak model displacement was 170 mm, geometrically equivalent to 3.4 m at full scale.
+
+![The large-scale apparatus allows controlled relative movement of the rock mass on the two sides of the fault zone. Source: Zhao et al. (2027), Fig. 2.](Fig01.png){#fig-apparatus}
+
+## Why does the load decrease?
+
+At 25 mm of imposed fault displacement, relative movement was distributed among several joints. By 87 mm, a through-going slip surface had formed near the joint between Segments 7 and 8. Further movement concentrated mainly at the joints between Segments 6–7 and 7–8 (@fig-localization).
+
+![The initially distributed joint offsets become concentrated near the primary slip surface. The photograph shows the displaced segments after testing. Source: Zhao et al. (2027), Fig. 16.](Fig02.png){#fig-localization}
+
+The important result is shown in @fig-pressure. While the imposed displacement increased, contact pressure on segments away from the primary slip surface generally decreased. Segment 7, in contrast, continued to be heavily loaded until local failure.
+
+![Measured changes in rock–lining contact pressure. Compare Segments 5, 6 and 8 with Segment 7 after the first pulse stage (87 mm). Source: Zhao et al. (2027), Fig. 20.](Fig03.png){#fig-pressure}
+
+Mechanically, two things happen. First, fracturing of the rock releases stress and allows the rock blocks to slide relative to each other, reducing further deformation away from the slip surface. Second, the unconnected lining joints interrupt longitudinal force transfer: they can open or slide rather than transmit tension across an open interface.
+
+The imposed displacement therefore no longer produces the same distribution of deformation and force. We call this **load shielding**. It is a consequence of the changing load-transfer paths in the rock–tunnel system, not merely a reduction in lining stiffness.
+
+A complementary numerical comparison gave a significant longitudinal influence length of about $D$ for the segmental tunnel versus $5.5D$ for a continuous tunnel, where $D$ is the tunnel diameter. These are case-specific results, not general design distances.
+
+## Can we design for controlled damage?
+
+The lateral pressure caused the circular lining to ovalize. Flexural cracks developed progressively in Segments 5–7, with rotation concentrating locally in Segment 7, which eventually collapsed. This is different from the brittle shear failure reported for continuous tunnels in the literature, although we did not conduct a continuous-tunnel control experiment.
+
+![Progressive flexural cracking in the three most damaged segments, shown by test photographs and numerical tensile damage contours. Source: Zhao et al. (2027), Fig. 25.](Fig04.png){#fig-damage}
+
+This suggests two design stages: accommodate distributed joint movement before a slip surface forms, then manage concentrated deformation and local damage after it forms. The difficulty is that the slip surface cannot be located precisely in advance. The idea is promising, but its applicability to bolted joints, oblique crossings, other fault types and different rock conditions remains to be established. Material strength similitude was imperfect, and full dynamic similitude was not claimed.
+
+The point extends beyond tunnel engineering. **Failure changes not only the resistance of a structure, but also the paths through which loads are transmitted.** Understanding those paths is essential when designing for controlled damage.
+
+## Original research
+
+Zhao, G., Xu, L., Yu, H., Wang, Z., Yang, T., Zhu, X., Lin, S., Bobet, A., Zi, G., and Xie, L. (2027). Load shielding and failure mechanism of segmental tunnels under strike-slip faulting from large-scale physical modeling. *Tunnelling and Underground Space Technology*, 182, 108367. [DOI: 10.1016/j.tust.2026.108367](https://doi.org/10.1016/j.tust.2026.108367). Accepted 30 November 2026.
