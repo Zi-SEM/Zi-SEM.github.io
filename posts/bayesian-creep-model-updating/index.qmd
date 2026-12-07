@@ -1,0 +1,277 @@
+---
+title: "How Can Measured Bridge Deflections Improve Concrete Creep Predictions?"
+subtitle: "Bayesian updating as a mechanics-based inverse problem"
+author: "Goangseup Zi"
+date: "2026-12-04"
+lang: en
+categories: [Concrete & Materials, Engineering Mechanics]
+description: "What should engineers do when a prestressed concrete bridge deflects more than predicted? A worked example connects B4 creep, Bayesian parameter updating, future deflection uncertainty, and the limits of identifying additional deformation."
+image: Fig01.png
+keywords: [concrete creep prediction, B4 creep model, long-term bridge deflection, prestressed concrete bridges, Bayesian model updating, structural health monitoring, creep compliance, Bayesian inverse problems, parameter identification, particle filtering, sequential Monte Carlo, uncertainty quantification, posterior predictive distribution, change-point detection, model discrepancy]
+resources: [lecture.html]
+---
+
+<div class="language-switch">**English** | [한글](index-ko.qmd)</div>
+
+## The bridge is not following our prediction
+
+Suppose we designed a prestressed concrete bridge and predicted its long-term deflection using a creep model such as B4. The material parameters were obtained from laboratory tests or empirical equations. Several years later, the bridge is deflecting more than we predicted. What should we do with this information?
+
+![Long-term downward deflection of a prestressed concrete bridge. The deformation is exaggerated to illustrate the problem.](Fig01.png){#fig-bridge}
+
+Consider the illustrative measurements in @fig-readings. At concrete ages of two and four years, the downward deflections are 14 and 27 mm, respectively. Both exceed the nominal prediction. It is tempting to move the predicted curve so that it passes through the latest measurement. But which creep parameters should actually change? How much should we change them? And how much more will the bridge deflect in the future?
+
+![Two illustrative measurements exceed the nominal teaching curve. The error bars indicate one assumed measurement standard deviation.](Fig02.png){#fig-readings}
+
+These questions have led us to investigate Bayesian updating of concrete creep models in our research group. I would like to explain the idea from the perspective of an engineer familiar with mechanics rather than starting from probability theory. All numerical values below are teaching assumptions, not field measurements or validated results for a real bridge.
+
+[Open the interactive lecture (desktop and mobile)](lecture.html){target="_blank"}
+
+## From material compliance to bridge deflection
+
+For concrete subjected to sustained stress, the compliance function $J(t,t_a;\mathbf q)$ represents strain per unit stress, where $t$ is concrete age, $t_a$ is the effective loading age, and $\mathbf q$ denotes the creep coefficients. If we measure downward deflection from span closure at age $t_c$, a reduced-order approximation is
+
+$$
+\mathcal J(t;\mathbf q)=J(t,t_a;\mathbf q)-J(t_c,t_a;\mathbf q),
+$$ {#eq-compliance}
+
+$$
+B(t;\boldsymbol\theta)=A\mathcal J(t;\mathbf q).
+$$ {#eq-baseline}
+
+Here $A$ is a structural proportionality coefficient, $B$ is the latent baseline deflection, and $\boldsymbol\theta$ collects the uncertain parameters. The approximation assumes that the dominant time dependence of deflection can be represented by the compliance increment with a common structural scale. It is not a general solution for arbitrary loading histories, construction sequences, or changing structural stiffness.
+
+The compliance-ratio idea discussed in the work of Bažant, Hubler, Yu and Wan-Wendner is useful here. For two ages with a nonzero denominator,
+
+$$
+\frac{B(t_2;\boldsymbol\theta)}{B(t_1;\boldsymbol\theta)}
+=\frac{\mathcal J(t_2;\mathbf q)}{\mathcal J(t_1;\mathbf q)}.
+$$ {#eq-ratio}
+
+The structural scale cancels. We can study the time evolution without repeating a structural analysis for each candidate parameter set, provided the approximation holds. Note that this ratio concerns the latent model predictions; directly dividing two noisy measured deflections creates a different statistical problem.
+
+For the B4 representation used in the lecture,
+
+$$
+\begin{aligned}
+J(t,t_a;\mathbf q)={}&q_1+q_2Q(t,t_a)\\
+&+q_3\ln\left[1+\left(\frac{t-t_a}{t_u}\right)^{0.1}\right]\\
+&+q_4\ln\frac{t}{t_a}+q_5F_d(t),
+\end{aligned}
+$$ {#eq-b4}
+
+where $t_u=1$ day, $Q$ represents aging creep and $F_d$ denotes the drying-creep function with the drying inputs fixed. The instantaneous compliance $q_1$ cancels in @eq-compliance. Writing the remaining functions as $F_i$, we have
+
+$$
+\mathcal J(t;\mathbf q)=\sum_{i=2}^{5}q_i\Phi_i(t),\qquad
+\Phi_i(t)=F_i(t)-F_i(t_c).
+$$ {#eq-linear-compliance}
+
+There is already an inverse-problem difficulty in @eq-baseline. Multiplying all $q_2,\ldots,q_5$ by the same positive factor $c$ and dividing $A$ by $c$ produces exactly the same $B(t)$ for fixed drying inputs. Bridge deflection alone cannot distinguish these two scales, even with noiseless data. We need independent material or structural information, or a parameterization in terms of relative coefficients and a reference deflection.
+
+This illustrates why we need to understand the mechanics before applying a statistical method.
+
+## A simple example: three possible creep curves
+
+For the numerical example, isolate the logarithmic flow-creep term $q_4$ of B4. Assume that $A$ is known, the closure age is one year, and only the correction factor $\alpha=q_4/q_4^{\mathrm{ref}}$ is uncertain. With the teaching scale $Aq_4^{\mathrm{ref}}=10/\ln 2$ mm,
+
+$$
+B(t;\alpha)=10\alpha\log_2(t/t_c)\ \mathrm{mm},\qquad t_c=1\ \mathrm{year}.
+$$ {#eq-simple}
+
+Every time the age doubles, the downward deflection increases by $10\alpha$ mm. This is not a full B4 calculation; the isolated term makes it possible to follow the Bayesian calculation by hand.
+
+![Each candidate parameter defines an entire deflection history, not a separate prediction at each age.](Fig03.png){#fig-candidates}
+
+Suppose our material information suggests three candidates with initial probabilities of 20%, 50%, and 30% (@tbl-candidates). These probabilities are the **prior**. Before monitoring, candidate 2 is the most plausible. The nominal teaching curve in @fig-readings corresponds to candidate 2; $q_4^{\mathrm{ref}}$ is simply the reference used to define $\alpha$.
+
+| Candidate | $\alpha$ | $B(2)$ (mm) | $B(4)$ (mm) | $B(8)$ (mm) | Prior |
+|:--|--:|--:|--:|--:|--:|
+| 1 | 1.0 | 10 | 20 | 30 | 0.20 |
+| 2 | 1.2 | 12 | 24 | 36 | 0.50 |
+| 3 | 1.4 | 14 | 28 | 42 | 0.30 |
+
+: Three fixed material hypotheses and their predicted deflections. {#tbl-candidates}
+
+## How much should we trust a new measurement?
+
+At age two, we measure 14 mm. Candidate 3 predicts exactly 14 mm. Should we discard the other candidates? Not necessarily, because the measurement itself is uncertain.
+
+Assume a zero-mean Gaussian measurement error $e_k$ with standard deviation $\sigma_k=2$ mm at each observation, and let
+
+$$
+y_k=B(t_k;\boldsymbol\theta)+e_k,\qquad
+R_k=\sigma_k^2.
+$$ {#eq-observation}
+
+The likelihood of the observation for a particular parameter set is
+
+$$
+\ell_k(\boldsymbol\theta)=
+\frac{1}{\sqrt{2\pi R_k}}
+\exp\left[-\frac{(y_k-B(t_k;\boldsymbol\theta))^2}{2R_k}\right].
+$$ {#eq-likelihood}
+
+The residual is familiar from an inverse problem in mechanics. The likelihood tells us how compatible that residual is with our assumed uncertainty. For a smaller $\sigma_k$, the same residual is penalized more strongly. A likelihood is a density of the observation conditional on the parameter, not the probability of the parameter itself.
+
+For the three candidates, the residuals are 4, 2, and 0 mm. Removing the common Gaussian prefactor gives relative likelihoods of 0.1353, 0.6065, and 1. The update consists of multiplying the old weight by the likelihood and normalizing:
+
+$$
+w_k^{(i)}=\frac{w_{k-1}^{(i)}\ell_k(\boldsymbol\theta^{(i)})}
+{\sum_j w_{k-1}^{(j)}\ell_k(\boldsymbol\theta^{(j)})}.
+$$ {#eq-weights}
+
+| Candidate | Prior | Relative likelihood | Product | Posterior |
+|:--|--:|--:|--:|--:|
+| 1 | 0.20 | 0.1353 | 0.02707 | 0.04294 |
+| 2 | 0.50 | 0.6065 | 0.30327 | 0.48112 |
+| 3 | 0.30 | 1.0000 | 0.30000 | 0.47594 |
+
+: Bayesian updating after the first measurement (rounded). {#tbl-first}
+
+Candidate 2 still has slightly more posterior support than candidate 3. The exact match did not erase our previous material knowledge. This is Bayes' theorem in its simplest form: prior times likelihood, followed by normalization.
+
+![Prior weights (left) and posterior weights after the first reading (right). The physical curves are unchanged; our knowledge of them has changed.](Fig04.png){#fig-weights}
+
+## A second measurement: do not forget the first
+
+At age four, another measurement gives 27 mm, with the same assumed standard deviation. The candidates predict 20, 24 and 28 mm. We repeat @eq-weights, using the first posterior as the new prior, not the original material probabilities.
+
+| Candidate | Relative likelihood | Weight after first reading | Weight after second reading |
+|:--|--:|--:|--:|
+| 1 | 0.002187 | 0.04294 | 0.000163 |
+| 2 | 0.324652 | 0.48112 | 0.271031 |
+| 3 | 0.882497 | 0.47594 | 0.728806 |
+
+: The second reading shifts most probability toward candidate 3 (rounded). {#tbl-second}
+
+Now candidate 3 carries about 73% of the weight. We have used both measurements, although only one new measurement was introduced at the second step.
+
+For continuous parameters, let $\mathcal D_k=\{(t_j,y_j):j=1,\ldots,k\}$. The sum used for normalization becomes an integral:
+
+$$
+\begin{aligned}
+p(\boldsymbol\theta\mid\mathcal D_k)
+&=\frac{\ell_k(\boldsymbol\theta)p(\boldsymbol\theta\mid\mathcal D_{k-1})}{Z_k},\\
+Z_k&=\int\ell_k(\boldsymbol\theta)p(\boldsymbol\theta\mid\mathcal D_{k-1})\,d\boldsymbol\theta.
+\end{aligned}
+$$ {#eq-bayes}
+
+$Z_k$ makes the posterior integrate to one; with the full likelihood, it is also the predictive density of the new observation given the earlier information. Under conditionally independent measurement errors, expanding the recursion gives
+
+$$
+p(\boldsymbol\theta\mid\mathcal D_k)\propto
+p_0(\boldsymbol\theta)\prod_{j=1}^k\ell_j(\boldsymbol\theta).
+$$ {#eq-batch}
+
+Sequential and batch updating therefore give the same posterior under the same model. We are identifying one fixed material parameter set from the entire history. Old likelihoods must not be applied a second time to an already updated posterior. If measurement errors share an uncertain closure datum or other correlated component, the likelihood must account for that dependence rather than use the independent product above.
+
+## How much more will the bridge deflect?
+
+We can now answer the original engineering question. At age four, suppose we want to predict the additional deflection by age eight. For every parameter hypothesis, use the same parameters at both ages:
+
+$$
+\Delta B^{(i)}=B(8;\boldsymbol\theta^{(i)})-B(4;\boldsymbol\theta^{(i)}).
+$$ {#eq-increment}
+
+The three increments are 10, 12 and 14 mm. Before monitoring, their mean is 12.20 mm. After two observations, the posterior mean is
+
+$$
+\begin{aligned}
+\mathbb E[\Delta B\mid\mathcal D_2]
+&=\sum_i w_2^{(i)}\Delta B^{(i)}\\
+&\approx 13.46\ \mathrm{mm}.
+\end{aligned}
+$$ {#eq-forecast}
+
+| Prediction | Before monitoring | After two readings |
+|:--|--:|--:|
+| Additional deflection, age 4 to 8 | 12.20 mm | 13.46 mm |
+| Total deflection from closure, age 8 | 36.60 mm | 40.37 mm |
+
+: Expected latent deflections under the illustrative model. {#tbl-forecast}
+
+![Posterior-weighted creep curves and the mean prediction at age eight. All candidate curves are retained and their probabilities determine the forecast.](Fig05.png){#fig-forecast}
+
+The current latent mean is 26.91 mm, not exactly the measured 27 mm. We have not forced a mechanical curve to pass through a noisy reading. We have also obtained a distribution of future increments, with an illustrative 95% equal-tailed credible interval of 12–14 mm. It is discrete and conditional on the three candidate curves and the assumed measurement error; it is not a validated interval for an actual bridge and does not include future measurement noise or unmodeled effects.
+
+## This is a familiar mechanics inverse problem
+
+For engineers familiar with least squares, there is another way to understand the calculation. Suppose the continuous parameter prior is Gaussian with mean $\boldsymbol\theta_0$ and covariance $\mathbf C_0$, and the measurement errors are independent Gaussian variables with known variances $R_j$.
+
+Taking the negative logarithm of the posterior in @eq-batch, dropping terms independent of $\boldsymbol\theta$, yields
+
+$$
+\begin{aligned}
+\Pi(\boldsymbol\theta)={}&\frac12\sum_{j=1}^{k}
+\frac{[y_j-B(t_j;\boldsymbol\theta)]^2}{R_j}\\
+&+\frac12(\boldsymbol\theta-\boldsymbol\theta_0)^T
+\mathbf C_0^{-1}(\boldsymbol\theta-\boldsymbol\theta_0).
+\end{aligned}
+$$ {#eq-functional}
+
+$$
+\boldsymbol\theta_{\mathrm{MAP}}=\arg\min_{\boldsymbol\theta}\Pi(\boldsymbol\theta).
+$$ {#eq-map}
+
+The first term penalizes disagreement with the measured deflections; the second penalizes departure from earlier parameter information. $R_j$ is a measurement-error variance (mm$^2$ here), and $\mathbf C_0^{-1}$ weights departures according to the prior precision. This is a regularized weighted least-squares problem. The minimum gives the maximum a posteriori (MAP) estimate in the chosen parameterization. Bayesian inference goes further by retaining the entire distribution.
+
+Consider a separate continuous example with $\alpha\sim\mathcal N(1,0.2^2)$. The first reading alone favors $\alpha=1.4$. Both quadratic penalties have the same curvature, 25, so their sum is minimized at $\alpha=1.2$ (@fig-penalties). The prior acts like a spring in parameter space: more precise prior knowledge implies a stiffer mathematical spring, not a physical spring in the bridge.
+
+![The prior penalty (gray), data penalty (amber), and their sum (teal). Equal curvature puts the MAP estimate halfway between the prior center and the data-only optimum.](Fig06.png){#fig-penalties}
+
+For this linear Gaussian example, $B(t_j;\alpha)=h_j\alpha$ with $h_j=10\log_2(t_j/t_c)$ mm, and the posterior variance $P_k$ and mean $\mu_k$ follow by completing the square in @eq-functional:
+
+$$
+\begin{aligned}
+P_k&=\left(P_0^{-1}+\sum_{j=1}^{k}h_j^2/R_j\right)^{-1},\\
+\mu_k&=P_k\left(P_0^{-1}\mu_0+\sum_{j=1}^{k}h_jy_j/R_j\right).
+\end{aligned}
+$$ {#eq-gaussian}
+
+After the first reading, the mean is 1.2 and the standard deviation is 0.1414. After both readings they are 1.3 and 0.08165. These exact results apply to the separate continuous Gaussian example, not the earlier three-candidate model. The narrower posterior reflects the information in the assumed model; it does not guarantee a more accurate real-world forecast.
+
+## From three candidates to many particles
+
+For several uncertain B4 parameters, we may draw many physically plausible, possibly correlated samples from the prior. Each sample, or particle, contains one entire parameter set. Evaluate its deflection history, multiply its weight by the new likelihood, and normalize using @eq-weights. The weighted ensemble provides a numerical approximation to the posterior and to the future deflection distribution.
+
+When a few particles dominate, resampling can redistribute computational effort toward the high-weight region. A useful measure of weight concentration is the effective sample size, $N_{\mathrm{eff}}=1/\sum_i(w_k^{(i)})^2$. Resampling does not add information; it can duplicate particles and reduce diversity. For static material parameters, posterior-preserving rejuvenation may be needed. This is a particle-based implementation of sequential Bayesian inference, not a claim that the creep coefficients physically evolve at every observation.
+
+## What if ordinary creep cannot explain the measurements?
+
+Suppose the early observations can be explained by the updated B4 model, but later readings persistently depart from physically reasonable B4 predictions. Before introducing an extra deformation mechanism, we should examine the measurement datum, loading, temperature, omitted effects and the identifiability of the creep parameters.
+
+One model we are considering in our ongoing research retains the B4 baseline and adds a component that begins at an unknown concrete age $t^*$ (at or after closure):
+
+$$
+ u(t)=A\mathcal J(t;\mathbf q)+s\left\langle\ln(t/t^*)\right\rangle_+,
+\qquad \langle x\rangle_+=\max(x,0).
+$$ {#eq-change}
+
+Here $s$ is an additional deflection rate per unit natural logarithm of age, with units of mm in this example. The deflection is continuous at $t^*$; its logarithmic slope changes. Both $s$ and $t^*$ can be inferred jointly with the creep coefficients, retaining a no-change possibility. When $s=0$, the onset is not identifiable from this model.
+
+![Proposed change-point model. The added component is zero before the onset and increases the logarithmic slope afterward. This is a schematic, not measured bridge behavior.](Fig07.png){#fig-change}
+
+There is a fundamental limitation. At sufficiently late ages, if the drying contribution has stabilized and the late-age creep asymptotics apply, the logarithmic slope after onset approaches
+
+$$
+\frac{du}{d\ln t}\longrightarrow A(0.1q_3+q_4)+s.
+$$ {#eq-slope}
+
+A larger ordinary creep coefficient $q_4$ and a larger additional slope $s$ can produce very similar late-age behavior. Late-time deflection data alone may not distinguish these explanations. Earlier readings, independent material information and observations around the onset are especially valuable. No Bayesian algorithm can create information that the observations do not contain.
+
+The change-point term is a proposed model discrepancy, not a validated physical damage law. Detecting a persistent departure from a creep model is different from identifying its cause. That distinction matters when decisions about inspection, intervention or structural safety are made.
+
+## Mechanics predicts; measurements improve our knowledge
+
+The material does not change simply because our knowledge of it changes. Each physically plausible parameter set defines a complete time history. Monitoring changes the support for those histories and hence our prediction of future behavior. It may also reveal that our physical model needs to be reconsidered.
+
+Bayesian updating is a consistent way to combine mechanics and observations. Its usefulness depends on the quality of both: a defensible mechanical model and measurements that contain information about the parameters we want to identify.
+
+## Further reading and lecture
+
+- [YouTube: Deflection Prediction and Model Calibration of PSC Box-Girder Bridges Constructed by the Free Cantilever Method (FCM)](https://youtu.be/9pqfuhOmWnY){target="_blank"} — Korean-language related lecture (PSC FCM 박스 교량의 처짐 예측 및 모델 보정).
+
+- [Interactive lecture: Bayesian Updating of Concrete Creep Models](lecture.html){target="_blank"} — the original SEM teaching material, with adjustable measurement uncertainty, sequential updating, forecasting, Gaussian updating, particle sampling and the proposed change-point model.
+
+This article is based on the accompanying SEM lecture and its English and Korean narrations. The change-point extension is ongoing research, and the numerical examples are illustrative. The lecture attributes the compliance-ratio approximation to the work of Bažant, Hubler, Yu and Wan-Wendner; no specific bibliographic record was supplied with these materials.
