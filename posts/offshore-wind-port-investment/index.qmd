@@ -1,0 +1,182 @@
+---
+title: "Why Is It So Difficult to Invest in Offshore Wind Ports?"
+subtitle: "Engineering design, flexible port use, and industrial infrastructure for offshore wind in Korea"
+author: "Goangseup Zi"
+date: "2026-12-08"
+lang: en
+categories: [Offshore Wind Energy]
+description: "Why offshore wind ports need differentiated heavy-load design, flexible terminal use, separate installation and maintenance functions, and a broader industrial infrastructure strategy, and early coordination of port use throughout project development to support viable private investment."
+image: Fig01.png
+keywords: [offshore wind ports, offshore wind marshalling ports, installation port infrastructure, port investment, heavy lift quay, quay bearing capacity, offshore wind installation logistics, wind turbine installation vessels, WTIV, staging area, SPMT, roll-on roll-off, offshore wind supply chain, offshore wind port planning, private infrastructure investment, offshore wind Korea, port risk allocation, offshore wind O&M ports, crane ground bearing pressure, localized quay reinforcement, port repurposing, multi-use terminals, offshore wind industrial clusters, offshore wind port procurement, project delivery chain, port capacity reservation, public port infrastructure, public private investment in ports, port benefit cost analysis, port use rights]
+---
+<div class="language-switch">**English** | [한글](index-ko.qmd)</div>
+
+## A port must be ready before the wind farm
+
+On December 7, 2026, I spoke at a policy forum at the National Assembly of Korea on regulatory reforms to encourage private investment in offshore wind ports. The question I wanted to address was not simply how many ports Korea needs. It was why private investors might hesitate to develop them even when the government has ambitious offshore wind deployment targets.
+
+A wind farm cannot be installed without a port capable of handling its components. But the port must be ready before installation begins, and its investor needs to know who will use it, when, and under what terms. This is both an engineering and an investment problem. Before asking how to finance these ports, we should ask what kind of port infrastructure is actually needed, how it can be used economically, and what role it should play in the wider offshore wind industry.
+
+{{< video https://www.youtube.com/watch?v=RyPud62LFp0 >}}
+
+[Watch the presentation on YouTube](https://youtu.be/RyPud62LFp0).
+
+## Installed capacity is not port demand
+
+The figures I presented at the forum illustrate the scale of the challenge. As of November 2026, Korea had approximately 0.7 GW of cumulative offshore wind capacity. The policy target for 2035 was 25 GW. The presentation listed a combined annual handling capacity of 1.3 GW for Mokpo and Pohang, against a policy objective of at least 4 GW annually. The government was pursuing the establishment of a 4 GW annual deployment base by 2030.
+
+These figures describe different quantities. Cumulative generating capacity is a stock; annual port handling capacity is a flow. Neither tells a port developer which components will arrive at a particular quay during a particular month. For that, we need project-level installation schedules, assembly strategies, vessel requirements and berth occupancy periods.
+
+## Why an ordinary port may not be sufficient
+
+An offshore wind installation port is not just a place to unload cargo. It is a staging and pre-assembly facility for large structures. Components arrive, are inspected and stored, may be assembled, and are finally loaded onto installation vessels.
+
+![Illustrative installation-port operation from the presentation: storage, heavy lifting and vessel loading must work together.](Fig01.png){#fig-installation}
+
+The following figures are indicative screening values discussed at the forum, rather than statutory requirements or universal design loads.
+
+| Item | Illustrative requirement |
+|---|---|
+| Navigable depth | Around 10 m or more, depending on the vessel |
+| Berth length | Around 200 m for an installation vessel; around 500 m when component transport vessels are included |
+| Staging and assembly area | Around 20 ha or more; approximately 33 ha or more recommended in the domestic review |
+| Heavy-load quay working areas | Manufacturer requirements around 30–50 t-force/m² in the cited examples |
+| Storage yard live load | Around 10 t-force/m² or more in the cited examples |
+| Air clearance | A route without restrictive overhead obstacles |
+
+: Indicative installation-port screening values from slides 5, 10 and 11. Actual requirements vary by project, equipment and operation. {#tbl-requirements}
+
+## Does the whole terminal need to support 50 t-force/m²?
+
+A pressure of 50 t-force/m² is about 490 kPa. To appreciate the magnitude, consider the vertical stress due to the weight of a 25–30 m-high earth fill, assuming a representative bulk unit weight of roughly 18–20 kN/m³. This gives the order of magnitude of the load; it is not a prescribed fill height or a proof of bearing capacity.
+
+On weak reclaimed ground, developing the required bearing capacity and controlling settlement may call for substantial ground improvement, potentially including staged surcharge preloading with sufficient time for consolidation, or a piled platform with piles extending to bedrock where the ground conditions warrant it. Both can have major implications for cost and construction time. The appropriate solution must be established from the actual soil profile, bearing resistance, settlement and stability, including the stability of the quay itself.
+
+But why should the entire port be designed for this pressure? The 50 t-force/m² value in this discussion represents a demanding local bearing pressure beneath heavy-lift crane supports, not a universal uniform live load for the whole terminal. In lift-on/lift-off (Lo-Lo) operations, crane tracks or outriggers introduce concentrated reactions. In roll-on/roll-off (Ro-Ro) operations, self-propelled modular transporters (SPMTs) distribute the component weight over multiple axles and move along designated routes and across a ramp. Each operation creates a different load path.
+
+| Functional zone | Governing engineering considerations |
+|---|---|
+| Heavy-lift crane positions | Local contact pressure, support reactions, load spreading and quay stability |
+| Pre-assembly positions | Support reactions from assembled structures and erection equipment |
+| Heavy-haul routes and ramps | SPMT axle loads, load distribution, route geometry and transfer conditions |
+| Storage yards | Actual component support loads, storage arrangement and settlement |
+| General working areas | Loads appropriate to their intended use |
+
+: Examples of differentiated load requirements; the design values must be determined for the actual equipment, operating conditions and ground profile. {#tbl-load-zones}
+
+The engineering task is to establish the load cases and their locations, then design the quay structure, pavement and ground accordingly. Selective strengthening at crane positions and heavy-haul routes, where operationally feasible, can avoid unnecessary investment in the rest of the terminal. The U.S. offshore wind port assessment by Garrad Hassan (2014, Section 5.4.1) also compares localized strengthening with reinforcement of the entire site. Localized reinforcement can reduce capital cost, but its effect on crane mobility, vessel movements and handling throughput must be assessed.
+
+The aim is not the highest possible load rating everywhere, but sufficient capacity wherever the operation actually requires it.
+
+The staging area must also accommodate the assembly sequence, component storage, transport corridors and crane working space. The presentation recommended two or more berths to reduce the risk that an expensive wind turbine installation vessel (WTIV) has to wait for a berth. These are planning recommendations, not fixed requirements for every terminal.
+
+## Installation and maintenance are different operations
+
+![Illustrative maintenance-port operation from the presentation: safe crew transfer and reliable access to the wind farm are central requirements.](Fig02.png){#fig-maintenance}
+
+An installation port handles large components over a concentrated construction campaign. An operations and maintenance (O&M) port supports repeated trips to the wind farm, crew transfer, spare parts and repair activities over its operating life. The first emphasizes heavy-load capacity and assembly space; the second emphasizes accessibility, sheltered berthing and reliable vessel operations.
+
+These are the two principal operational functions around which port development should be organized. They do not necessarily require two newly constructed ports, and the facilities need not be in the same location. Existing trade or coastal ports may be adapted for the function they can serve most effectively. The presentation discussed Kitakyushu's Hibikinada East district in Japan, where an existing revetment was replaced by a heavy-load quay and the ground behind it was reinforced. In Korea, however, physical suitability is only one part of the problem. Permitted cargo, third-party use, assembly activities and berth availability also need to be established.
+
+## Does a dedicated port have to be exclusively used for offshore wind?
+
+An installation port may be intensively occupied during a wind farm construction campaign, yet face a gap before the next project begins. If it is restricted to offshore wind cargo even during these gaps, the investment must be recovered from a smaller number of operating days. This is particularly problematic for an expensive heavy-load terminal.
+
+Dedicated capacity should mean that the offshore wind industry can secure the required facilities and uninterrupted access when it needs them. It need not mean permanent exclusion of other compatible activities. Heavy industrial cargo, large fabricated structures and other suitable logistics operations may provide additional uses outside reserved installation periods, subject to the relevant permits, load limits and safety requirements.
+
+Flexible use requires advance scheduling and enforceable priority or exclusive-use periods for offshore wind campaigns. Other activities must not obstruct component storage, vessel access or installation schedules. The design and commercial operating model should be developed together: flexibility can increase utilization and diversify revenue, while indiscriminate flexibility can undermine the reliability of installation operations.
+
+## A port is also a place for the offshore wind industry to develop
+
+Installation and operations and maintenance are two essential port functions, but they are not the full industrial role of a port. The offshore wind industry also includes component manufacturing, fabrication of support structures, assembly, electrical equipment, logistics, repair, spare parts, engineering and technical services. Depending on the technology, the port and its surrounding industrial land may also support floating-platform integration and tow-out.
+
+From this perspective, an offshore wind port is not simply a quay or a yard dedicated to a specific project. It is a spatial platform that can support a spectrum of industrial activities. Planning should therefore consider connections to manufacturing sites, industrial land, transport corridors and service facilities as well as the waterfront itself. Not every port needs to accommodate every function; a regional network of complementary ports and industrial sites can be more appropriate.
+
+This broader perspective matters for investment. A port with a viable industrial and logistics base need not rely entirely on the installation campaign of a single wind farm. It can also support industrial continuity between construction campaigns and throughout the operating life of the wind farms.
+
+## Why the private investor hesitates
+
+Suppose a private company reinforces a quay and prepares a large assembly yard for an offshore wind project. If the project is delayed by permitting or grid connection, the completed port may remain idle while the investor continues to bear financing and maintenance costs.
+
+The presentation identified three uncertainties:
+
+- **Demand:** Which wind farm will use which port, and for what volume of components?
+- **Schedule:** When will components arrive and installation vessels require exclusive access?
+- **Revenue:** Can the resulting port-use contracts recover the initial investment and ongoing costs?
+
+These uncertainties are connected. A delay changes the timing of revenue and can also create a conflict with the next project's installation campaign. A high-cost quay designed without a committed user can become an underutilized asset. Conversely, a wind farm that cannot secure a suitable port may incur vessel waiting costs and installation delays.
+
+Korea's Offshore Wind Special Act, as discussed in the presentation, establishes a government-led site planning and developer selection process, provides for specified permitting coordination, and requires relevant public-facility arrangements to be addressed in implementation plans. Yet these procedures do not by themselves determine which berth a project will use, whether third-party cargo and pre-assembly are permitted at that berth, or who bears the cost of reinforcement and delays. These are the remaining commercial and operational questions identified in the presentation, not a comprehensive legal opinion.
+
+## What should change?
+
+I proposed four complementary measures at the forum:
+
+1. **Minimum technical requirements and qualification.** Establish function-specific minimum requirements and a process for periodically verifying heavy-load handling and installation suitability. Avoid applying peak local crane pressure to the entire port; require operation-specific engineering checks and assess existing-port upgrades before committing to new construction.
+2. **Third-party cargo and shared use.** Consider exceptions for qualified private ports where appropriate, with agreed rules for cargo handling, assembly and exclusive-use periods. Allow compatible non-wind activities outside reserved periods, subject to applicable permissions and safety constraints.
+3. **Connect public projects and private ports.** Consider qualified private terminals in public-sector and local-government offshore wind projects. Coordinate regional installation demand with actual berth availability, distinguish installation from O&M requirements, and consider the port and its industrial hinterland as a connected supply-chain infrastructure.
+4. **Cost sharing and investment support.** Agree on reinforcement costs, user charges, maintenance costs and delay responsibility before investment decisions. Consider fiscal support and pilot application to future development zones.
+
+## Balancing public infrastructure and private investment
+
+A port is public infrastructure that supports national industry and logistics. Its development and operation cannot be determined solely by the profitability of an individual company. At the same time, it is difficult to provide all the port capacity required for offshore wind through public funding alone.
+
+Heavy-load quays and large staging areas require substantial upfront investment, while installation demand can be intermittent. Under these conditions, a public project may struggle to demonstrate an adequate benefit-cost ratio (B/C). Private participation therefore needs to be considered. However, a low public-sector B/C does not in itself establish a viable private investment. A public economic appraisal considers benefits and costs to society, whereas a private investor must recover costs from the revenues and rights available under the actual operating arrangements.
+
+Korea's existing arrangements for vesting port facilities in public ownership and accepting donated facilities also need to be considered. Article 15 of the Port Act provides, subject to exceptions, for facilities developed by a non-management authority to vest in the state or relevant local government upon completion, with authorized use without charge within the statutory total-project-cost framework. The implementing rule also provides for applications for authorized use of vested or donated facilities. These arrangements distinguish public ownership from use rights, but a right to use a facility does not by itself secure future demand or revenue.
+
+I propose that public and private responsibilities be determined according to the function of each facility, its public benefits, its potential revenue and the risks that each party can manage. The following is an illustrative allocation, not a prescribed legal or financing model.
+
+| Infrastructure or issue | Possible allocation of responsibilities |
+|---|---|
+| Shared navigation and protective infrastructure, such as channels and breakwaters | Consider public funding as the principal option, reflecting shared benefits. |
+| Revenue-generating yards, assembly facilities and handling equipment | Consider private participation where credible utilization and revenue justify it. |
+| Specialized heavy-load quay and ground improvements | Assess the incremental cost and allocate it among public and private parties and facility users according to benefits and use. |
+| Public character of the port | Preserve public oversight, fair access and safety, with transparent rules for reserved capacity. |
+| Private investment viability | Establish realistic use periods, charges, compatible uses and capital recovery conditions. |
+| Demand and schedule uncertainty | Coordinate port use throughout wind farm development and allocate residual risks contractually. |
+
+: Illustrative allocation of public and private responsibilities according to infrastructure function. {#tbl-public-private}
+
+The allocation in @tbl-public-private is not a fixed public-private funding ratio. It should be examined for each port, taking account of the use of existing facilities, the regional project pipeline, public benefits and projected operating cash flows. Wider industrial and supply-chain benefits should be considered in public appraisal where they can be substantiated, without double counting. A low B/C is not a justification for simply transferring the same economic burden to private investors. Nor should private investment be encouraged by sacrificing the public character of the port or guaranteeing returns irrespective of performance.
+
+The objective is to preserve public ownership and oversight where appropriate while creating a credible basis for private participation. This requires not only a suitable ownership and use-rights framework but also the early coordination of port demand and project schedules discussed below.
+
+## Port infrastructure must be part of the entire project delivery chain
+
+Port investment must precede offshore installation. Reinforcing a quay, improving the ground and preparing an assembly yard take time. Yet, as I pointed out at the forum, consultation on how a port will actually be used is insufficient in the early stages of offshore wind development. For a wind farm developer, the port is one component of the overall project. For the port investor, the wind farm's use of the port is a source of revenue from which the investment must be recovered. This mismatch in the timing of investment and the commitment to use the infrastructure is a fundamental obstacle to private investment.
+
+Public financial support can reduce the initial capital burden, but it cannot establish demand, determine the timing of revenue or resolve competing berth reservations. The economic viability of port infrastructure depends not only on construction costs but also on the volume, timing, duration and terms of its use.
+
+I therefore propose that port availability, procurement and use be explicitly considered throughout the offshore wind project delivery chain, from initial site planning to construction and operation. The following is a proposed framework, not a description of an existing mandatory procedure.
+
+| Offshore wind project stage | Corresponding port infrastructure decision |
+|---|---|
+| Initial planning and designation of development zones | Estimate regional installation demand, identify candidate ports and assess existing capacity and upgrade needs. |
+| Tendering and developer selection | Identify feasible port options, indicative availability and the expected installation campaign. |
+| Basic design and permitting | Coordinate turbine dimensions, assembly strategy, handling methods, berth and yard requirements, and port development schedules. Identify who commissions and funds early site investigations. |
+| Before committing to major port investment | Agree on credible port-use commitments, reserved capacity and periods, user charges, reinforcement costs and responsibilities for delays or changes. |
+| Construction and installation | Coordinate component deliveries, berth occupancy and vessel schedules; manage changes against the agreed arrangements. |
+| Commercial operation and maintenance | Secure maintenance access and plan compatible industrial and logistics uses of capacity no longer reserved for installation. |
+
+: Proposed coordination of offshore wind project development and port infrastructure. {#tbl-port-project-chain}
+
+This does not mean selecting a single port irrevocably at the earliest stage. The information available at that point may not justify such a commitment. Instead, port-use plans should become more specific as the project develops, with the relevant authorities, wind farm developers and port operators coordinating their decisions. Before a private investor commits substantial capital, the expected demand and use conditions should be sufficiently credible to assess the investment's viability. Where appropriate, reservation or conditional long-term use agreements could provide that basis.
+
+Institutional arrangements should reduce avoidable uncertainties and allocate the remaining risks explicitly among the parties. For example, the parties need to agree in advance on what happens if a wind farm is delayed, its turbine specification changes or a reserved berth is no longer available. The objective is not to guarantee private returns regardless of performance, but to avoid placing risks arising from decisions elsewhere in the project chain entirely on the port investor.
+
+A national capacity target can signal future demand. It cannot replace a coordinated construction schedule or an enforceable port-use agreement. Nor can a subsidy compensate indefinitely for unnecessary construction costs or an asset restricted to intermittent use.
+
+Reducing the uncertainty of port use must be an explicit objective of the entire offshore wind development process. The engineering design should provide the right capacity in the right places; the operating arrangements should make that capacity reliably available for offshore wind while permitting compatible uses; and regional planning should support the broader industrial supply chain. Public and private responsibilities must also be balanced so that public infrastructure remains accessible and private participation is economically credible. **The port, the installation campaign, the grid connection and the industrial activities that sustain them must be planned as parts of the same infrastructure system.**
+
+## Presentation and policy context
+
+- Zi, G. (2026, December 7). *Regulatory reforms to encourage private investment in dedicated offshore wind ports* (English rendering of the original Korean presentation title). Policy Forum on the Sustainable Development of the Offshore Wind Industry, National Assembly Members' Office Building, Seoul. [Presentation video](https://youtu.be/RyPud62LFp0).
+- Government of Korea, joint ministries (2025, December 10). Offshore wind infrastructure expansion and deployment plan (as cited in the presentation).
+- Ministry of Climate, Energy and Environment (2026, May 19). First Basic Plan for Renewable Energy (as cited in the presentation).
+
+- Republic of Korea, [Port Act, Article 15](https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031531057), version effective February 27, 2026; [Enforcement Rule of the Port Act, Article 16](https://www.law.go.kr/LSW/lsInfoP.do?efYd=20261113&lsiSeq=291617), version effective November 13, 2026 (public vesting and authorized use of vested or donated facilities; checked December 8, 2026).
+
+- Garrad Hassan America, Inc. (2014). [Assessment of Ports for Offshore Wind Development in the United States](https://www.energy.gov/sites/prod/files/2014/03/f14/Assessment%20of%20Ports%20for%20Offshore%20Wind%20Development%20in%20the%20United%20States_1.pdf), Section 5.4.1 (localized versus extensive bearing-capacity improvements).
+
+The policy figures and regulatory discussion reflect the December 7 presentation. The differentiated load design, flexible use, industrial-platform perspectives and proposed project-stage coordination framework are the author's expanded engineering and policy arguments. Article 15 of the Port Act and Article 16 of its Enforcement Rule were checked on December 8, 2026 for the discussion of vesting and use rights; the other policy documents and legal provisions have not been independently reverified. The proposed allocation of public and private responsibilities is the author’s policy argument. The two illustrations are reproduced from slide 9 to explain the functional distinction between port types; they are not evidence of particular operating facilities.
