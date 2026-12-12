@@ -1,0 +1,280 @@
+---
+title: 'From AI That Talks to AI That Verifies: Construction Standards as National Knowledge Infrastructure'
+subtitle: Seven years of digital construction standards and the next role of engineers
+author: Goangseup Zi
+date: '2026-12-12'
+lang: en
+categories:
+- Digital Transformation & AI
+- Engineering Perspectives
+description: 'Lessons from Korea’s digital construction standards program: knowledge graphs, executable engineering rules, cooperation across institutions, and open engineering AI knowledge infrastructure.'
+image: Cover.png
+keywords:
+- digital construction standards
+- engineering AI
+- construction code ontology
+- knowledge graph
+- automated compliance checking
+- machine-executable regulations
+- KDS
+- KCS
+- RuleUnit
+- engineering verification
+- BIM
+- AI agents
+- open ontology
+- national knowledge infrastructure
+- LH technical standards
+- domain expertise
+- engineering judgment
+- Korea Construction Standards Center
+- interoperability
+- infrastructure owners
+---
+
+<div class="language-switch">**English** | [한글](index-ko.qmd)</div>
+
+[Presentation video — YouTube](https://youtu.be/X5220IxEj0U) (scheduled release)
+
+## Seven years from a daydream
+
+In 2019, I had a somewhat fanciful idea.
+
+What if we could simply put construction standards and engineering drawings into a scanner and let a computer automatically check the design?
+
+Back then, I really thought it could be that simple. With an almost outrageous degree of confidence, I even secured a university research grant. Looking back, I am grateful to the students who believed in me and followed the idea.
+
+In 2022, the Korean Ministry of Land, Infrastructure and Transport and the Korea Construction Standards Center believed in its potential. By coincidence, the project selection evaluation took place only three days after ChatGPT was introduced to the world.
+
+Four years have passed, and this December marks the conclusion of the first phase of our national research program on the digitalization of construction standards. When we began, it was difficult to imagine how rapidly AI would advance. What started as a daydream has become increasingly relevant to the world emerging around us.
+
+I have drawn a [cartoon diary](https://zi-sem.github.io/cartoon-log/2026-12-12/) reflecting on these seven years.
+
+Here, I would like to discuss the engineering ideas behind that story, what we have developed over the past four years, and what we should do next.
+
+## Ontology: The same grocery store, different cuisines
+
+Ontology can sound like an intimidating technical term. A grocery store offers a useful analogy.
+
+Imagine a Korean chef and an Italian chef visiting the same grocery store. Both find the same ingredients: meat, tomatoes, onions, garlic, and vegetables.
+
+The Korean chef thinks in terms of rice, side dishes, seasonings, broths, fermentation, and aging. The Italian chef thinks in terms of pasta, sauces, herbs, and spices.
+
+The ingredients are the same, yet the two chefs produce entirely different dishes because they understand, classify, relate, and combine those ingredients differently.
+
+An ontology provides a similar structure for knowledge. It defines concepts, their meanings, and the relationships between them within a particular domain.
+
+![The same ingredients can be classified and related differently for different cuisines.](Fig01.png){#fig-grocery}
+
+Construction standards can likewise be organized differently depending on whether they are used by structural designers, contractors, project owners, or maintenance engineers. Different engineering purposes can naturally lead to the development of different ontologies.
+
+The important question is not merely how much information we possess, but how we organize and use it for a particular purpose.
+
+## From digital documents to digital engineering workflows
+
+The digitalization of construction is progressing internationally through different approaches.
+
+Singapore's CORENET X seeks to connect regulatory approval processes around shared BIM data. ACI 318 PLUS in the United States connects concrete design provisions with commentary, references, and visual resources. Norway's DNV takes an ontology-based approach to connecting information across design, operation, and maintenance.
+
+Despite their differences, these initiatives share a common direction. Engineers have traditionally searched individual documents to carry out their work. Digitalization is increasingly moving beyond documents toward the engineering workflows themselves.
+
+The development of information technology reflects a similar progression. The World Wide Web enabled us to connect documents. Subsequent developments in the Semantic Web, RDF, and OWL enabled us to represent the meanings of information and the relationships between concepts.
+
+Today, companies such as Palantir and NVIDIA are combining structured knowledge with AI.
+
+**As AI becomes more powerful, the quality and structure of the knowledge it uses become increasingly important.**
+
+## Three domains of human knowledge and AI
+
+I find it useful to distinguish three broad domains of human knowledge and the technologies associated with them.
+
+| Knowledge domain | Main subject | Associated technologies |
+|---|---|---|
+| Physical Systems | Natural phenomena, structural behavior, physical laws, experiments, and simulations | Scientific AI, Neural Operators |
+| Regulations & Codes | Regulations, engineering standards, design requirements, and compliance | Ontologies, Knowledge Graphs, Rule Engines |
+| Social & Knowledge Systems | Language, institutions, organizations, policies, and decision-making | Large Language Models |
+
+These domains are not mutually exclusive, and their associated technologies can be used across multiple domains. Construction engineering operates at the intersection of all three.
+
+Calculating the stresses and deformation of a bridge is a physical problem. Determining whether those stresses and deformations satisfy engineering requirements is a problem involving regulations and codes. Deciding where the bridge should be built, how much should be invested, and who should approve it involves social and institutional decisions.
+
+![Engineering standards provide an interface between physical systems and societal requirements.](Fig02.png){#fig-domains}
+
+Even an accurate structural analysis is insufficient for completing a design unless the engineer has appropriate criteria against which to evaluate the results. Similarly, a powerful large language model cannot provide reliable engineering support without access to adequately structured and validated engineering knowledge.
+
+Effective AI applications in construction require advances across all three domains. This is why digital construction standards matter in the AI era.
+
+## Where digital construction standards meet NVIDIA Auto Ontology
+
+NVIDIA's Auto Ontology follows a direction that shares important similarities with our work over the past several years. Its approach involves structuring the meanings and relationships of data, validating them with domain experts, and making the resulting knowledge available for AI applications.
+
+Our work has similarly involved structuring the concepts, variables, equations, and relationships contained in construction standards and validating them through engineering expertise.
+
+Engineering, however, introduces an additional requirement. Retrieving accurate information from a database is different from carrying out an engineering design.
+
+Identifying the code provisions applicable to a structural member does not, by itself, complete the design check. Engineering calculations must be performed, applicability conditions and exceptions must be considered, and the results must be evaluated against the relevant requirements.
+
+Digital engineering knowledge must therefore support more than information retrieval. It must also support computation and verification.
+
+## The structure of knowledge affects AI performance
+
+How much difference does structured knowledge actually make?
+
+Our research team investigated this question by comparing three representations of construction-standard knowledge:
+
+- PDF: conventional document-based information.
+- Node: information structured into individual nodes.
+- Knowledge Graph (KG): information with explicit relationships between knowledge entities.
+
+The evaluation involved eight language models and 1,000 questions across eight categories. These questions addressed relationships between structural members and design checks, input and output variables, recommended checking sequences, variable dependencies, and the consequences of design changes.
+
+| Evaluation metric | KG | Node | PDF |
+|---|---:|---:|---:|
+| Mean F1-score | 78.62% | 40.37% | 5.00% |
+| Member–design check relationships | 67.94% | 31.01% | 5.88% |
+| Design check–code relationships | 83.12% | 63.19% | 7.10% |
+| Input and output variable retrieval | 89.84% | 82.73% | 0.60% |
+| Recommended checking sequences | 69.96% | 4.02% | 4.20% |
+| Direct variable dependencies | 82.38% | 49.89% | 9.68% |
+| Scope of affected design checks | 75.10% | 41.81% | 11.54% |
+| Comparison of member-specific requirements | 66.07% | 16.81% | 1.38% |
+| Multistep variable transmission paths | 94.01% | 32.01% | 0.00% |
+| Mean tokens per question | 9,981 | 26,861 | 20,522 |
+
+![Evaluation results from the presentation. Knowledge graphs performed particularly well on questions involving multistep variable dependencies.](Fig03.png){#fig-evaluation}
+
+The improvement was particularly pronounced for questions involving multistep relationships between engineering variables.
+
+This result makes engineering sense. Structural design is not a collection of independent calculations. It is a network of interconnected calculations and decisions.
+
+The output of one design check may become the input of another. Changing a design parameter may require several subsequent checks to be repeated. When these relationships are explicitly represented, a language model has less need to reconstruct them from individual pieces of text.
+
+In this evaluation, the knowledge graph also reduced mean token consumption to less than half that of the PDF representation.
+
+These results should not be interpreted as a universal performance guarantee. The F1-score measures performance on the specified question-answering tasks, not structural safety or the correctness of a completed engineering design.
+
+Nevertheless, the evaluation illustrates an important principle: AI performance depends not only on the model itself but also on the structure of the knowledge provided to it.
+
+## If AI can generate ontologies, does our work lose its value?
+
+AI-assisted ontology generation will continue to improve. Does this mean that the work we have carried out over the past four years will lose its value?
+
+I do not think so.
+
+Our digital construction standards framework includes several important components:
+
+1. **Ontology:** A structured representation of engineering entities, properties, code provisions, variables, and their relationships.
+2. **RuleUnits:** Executable implementations of the calculation and compliance logic contained in engineering standards.
+3. **Engineering workflows and Libraries:** Organized combinations of digital rules that support practical engineering tasks.
+
+![Digital construction standards require validated engineering knowledge, executable rules, and practical workflows.](Fig04.png){#fig-expertise}
+
+It is important to distinguish the technology used to construct an ontology from the engineering knowledge represented within it. Determining what knowledge should be included, when individual rules apply, whether interconnected calculations are correct, and how exceptions should be handled requires engineering expertise.
+
+Generating an initial ontology does not automatically resolve these problems.
+
+The important asset accumulated during the first phase of our national program is therefore not merely a database or an ontology. It is engineering expertise transformed into structured, executable, interconnected, and validated knowledge.
+
+I believe this is where our real technical strength lies.
+
+## What digital construction standards can offer
+
+Over the past four years, our research team has developed structured knowledge and executable rules for construction standards across several engineering disciplines.
+
+Who can benefit from this work?
+
+Project owners can use digital standards to support the review of submitted designs and calculations. Junior engineers can identify applicable provisions and appropriate checking sequences. Design managers can investigate which parts of a design are affected when an engineering parameter changes. Contractors and inspectors can use digital standards to support compliance checks during construction.
+
+The knowledge can also support the development and revision of engineering standards by identifying relationships between amended provisions and affected calculation procedures.
+
+Digital engineering knowledge can thus serve a wide range of engineering activities while continuing to evolve according to their particular requirements.
+
+## From AI that talks to AI that verifies
+
+Consider a reinforced concrete slab in a residential building developed by Korea Land and Housing Corporation (LH).
+
+Suppose the slab design has been modified, and an engineer asks:
+
+**“What should I check again after this design change?”**
+
+In the system we envision, AI does more than retrieve and explain relevant code provisions.
+
+An AI agent first identifies changes in the BIM model. It then consults the digital knowledge system to determine which design checks are affected and what input variables are required. Next, the agent invokes validated RuleUnits to perform the necessary calculations and compliance checks.
+
+Finally, an engineer reviews the applicable provisions and code editions, input data, calculation results, and evidence supporting the compliance decisions. Additional analyses and exceptions can be considered before a final judgment is made.
+
+![A proposed engineering workflow: AI finds relevant knowledge and tools, digital rules perform calculations, and engineers verify the results.](Fig05.png){#fig-verification}
+
+The distinction between these roles is essential.
+
+- AI interprets the situation and identifies relevant knowledge and tools.
+- RuleUnits execute engineering calculations and compliance logic.
+- Engineers verify the process and results and make the final judgment.
+
+This combines the flexibility of AI with the verifiability of engineering procedures.
+
+In engineering, it is not enough for an AI-generated answer to sound convincing. We need to understand the basis of the answer, identify the calculations performed, and enable other engineers to reproduce and verify the results.
+
+I believe this is the direction we should pursue for AI in engineering.
+
+## Starting with LH: Expanding and diversifying engineering knowledge
+
+LH's technical standards contain national construction requirements alongside institution-specific technical requirements and site verification procedures.
+
+The technology and experience accumulated through the national construction standards digitalization program will be valuable assets in digitalizing the technical standards of LH and other infrastructure owners. Close cooperation between the Korea Construction Standards Center and these organizations will be important.
+
+Let us return to the grocery store analogy.
+
+A chef needs a rich and diverse selection of ingredients to prepare good dishes. As more ingredients become available and more specialized grocery stores emerge, the range of dishes the chef can prepare expands.
+
+Digitalizing LH's technical standards is comparable to expanding and diversifying these grocery stores.
+
+Just as different cuisines involve different ways of understanding and combining ingredients, different engineering tasks may benefit from different ontologies.
+
+The Korea Construction Standards Center and various infrastructure owners can develop their knowledge systems by drawing on their respective expertise. Connecting and sharing the resulting knowledge will expand both the breadth and depth of engineering knowledge available for practical use.
+
+The technology and experience gained through these efforts can, in turn, contribute to the further development of national construction standards and the technical standards of other organizations.
+
+As the digitalization of national construction standards is complemented by the digitalization of LH's standards and those of other infrastructure owners, the world of engineering knowledge will become considerably richer.
+
+## Construction standards as national engineering AI knowledge infrastructure
+
+National construction standards represent public engineering knowledge accumulated and developed by generations of professionals.
+
+Infrastructure owners have also accumulated substantial technical knowledge and practical experience through their engineering projects. Professional societies, research institutions, and engineering companies possess additional bodies of specialized knowledge.
+
+Digitalizing and connecting these knowledge assets could provide Korea's engineering industry with a new form of knowledge infrastructure.
+
+The digitalization of national construction standards is an important starting point.
+
+The next opportunity is to establish an environment in which specialized knowledge from different institutions and engineering disciplines can continue to evolve and become available for practical use.
+
+Interoperability between different knowledge systems will be important. The sources and applicability conditions of engineering knowledge should be identifiable, and calculations and compliance decisions should remain verifiable.
+
+Public engineering knowledge should develop through open processes, with professional societies and engineers taking leading roles in its development, validation, and improvement.
+
+On top of this knowledge infrastructure, companies should be able to develop and compete through AI applications, BIM technologies, design automation, construction management, and maintenance services.
+
+![The vision of open national engineering AI knowledge infrastructure, building on the results of digital construction standards.](Fig06.png){#fig-infrastructure}
+
+Returning once more to the grocery store analogy, imagine an environment with more producers of high-quality ingredients, a greater variety of specialized stores, and chefs who can select and combine the ingredients best suited to their purposes.
+
+I believe that developing such an engineering knowledge ecosystem is an important way to strengthen Korea's engineering capabilities in the AI era.
+
+**The objective is not to create engineering knowledge merely for AI. It is to create knowledge infrastructure that enables engineers to make better use of AI.**
+
+## A somewhat bigger dream
+
+Seven years ago, my goal was to make computers capable of reading construction standards and checking engineering designs.
+
+Today, I have a somewhat bigger dream.
+
+As the AI revolution unfolds, dedicated engineers who have spent their careers developing their expertise must not be pushed to its sidelines. Instead, AI should enable them to accomplish more by building on the engineering knowledge they have accumulated.
+
+I want to help build a future in which engineers lead the AI revolution.
+
+## Related content
+
+- [Presentation video: Establishing and Utilizing an Ontology-Based Digital Construction Standards Framework](https://youtu.be/X5220IxEj0U)
+- [Cartoon Log: Seven Years from a Daydream — Preparing for the AI Era](https://zi-sem.github.io/cartoon-log/2026-12-12/)
+- Presentation: Goangseup Zi, *Establishing and Utilizing an Ontology-Based Digital Construction Standards Framework*, scheduled for December 15, 2026, at a National Assembly forum. The illustrations and evaluation results in this article are from the presentation materials.
