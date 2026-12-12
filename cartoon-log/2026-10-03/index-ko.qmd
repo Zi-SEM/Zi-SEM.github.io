@@ -12,8 +12,32 @@ description: "대한토목학회 테니스동호회와 함께한 5년을 돌아�
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>
 
+<!-- cartoon-navigation:start -->
+
+::: {.cartoon-nav .d-flex .flex-wrap .justify-content-between .align-items-center .gap-2 .my-3}
+
+[‹ 이전 카툰](../2026-09-30/index-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[목록으로](../../cartoon-log-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[다음 카툰 ›](../2026-10-17/index-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+:::
+
+<!-- cartoon-navigation:end -->
+
 ![](Fig20261003.png)
 
-::: {.cartoon-nav}
-[← 이전](../2026-09-30/index-ko.qmd)
+<!-- cartoon-navigation:start -->
+
+::: {.cartoon-nav .d-flex .flex-wrap .justify-content-between .align-items-center .gap-2 .my-3}
+
+[‹ 이전 카툰](../2026-09-30/index-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[목록으로](../../cartoon-log-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[다음 카툰 ›](../2026-10-17/index-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
 :::
+
+<!-- cartoon-navigation:end -->

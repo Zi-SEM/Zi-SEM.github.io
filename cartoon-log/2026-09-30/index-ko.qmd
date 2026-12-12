@@ -12,10 +12,32 @@ description: "기술과 사람 사이의 연결에 관한 카툰 일기."
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>
 
+<!-- cartoon-navigation:start -->
+
+::: {.cartoon-nav .d-flex .flex-wrap .justify-content-between .align-items-center .gap-2 .my-3}
+
+[‹ 이전 카툰](../2026-09-29/index-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[목록으로](../../cartoon-log-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[다음 카툰 ›](../2026-10-03/index-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+:::
+
+<!-- cartoon-navigation:end -->
+
 ![](Fig20260930.png)
 
-::: {.cartoon-nav}
-[← 이전](../2026-09-29/index-ko.qmd)
+<!-- cartoon-navigation:start -->
 
-[다음 →](../2026-10-03/index-ko.qmd)
+::: {.cartoon-nav .d-flex .flex-wrap .justify-content-between .align-items-center .gap-2 .my-3}
+
+[‹ 이전 카툰](../2026-09-29/index-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[목록으로](../../cartoon-log-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[다음 카툰 ›](../2026-10-03/index-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
 :::
+
+<!-- cartoon-navigation:end -->

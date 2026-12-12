@@ -1,0 +1,52 @@
+---
+title: "공상에서 시작한 7년, AI 시대를 준비하다"
+author: "지광습"
+lang: ko
+date: 2026-12-12
+categories:
+  - 카툰 일기
+  - 디지털전환과 AI
+description: "2019년의 공상에서 건설기준 디지털화 사업 1단계 마무리까지, 7년간의 여정과 엔지니어가 주인공이 되는 AI 시대에 대한 이야기."
+keywords: ["국가건설기준 디지털화", "건설기준 자동검토", "건설기준 지식체계", "건설 AI", "설계 자동화", "KDS KCS", "AI 시대 엔지니어", "건설기술 연구 이야기", "카툰 일기"]
+toc: false
+page-layout: article
+image: "Fig01-ko.png"
+---
+
+<div class="language-switch">[English](index.qmd) | **한글**</div>
+
+<!-- cartoon-navigation:start -->
+
+::: {.cartoon-nav .d-flex .flex-wrap .justify-content-between .align-items-center .gap-2 .my-3}
+
+[‹ 이전 카툰](../2026-10-17/index-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[목록으로](../../cartoon-log-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+<span class="btn btn-outline-secondary btn-sm disabled" aria-disabled="true">다음 카툰 ›</span>
+
+:::
+
+<!-- cartoon-navigation:end -->
+
+![공상에서 시작한 7년, AI 시대를 준비하다.](Fig01-ko.png){fig-alt="2019년 설계 자동검토에 대한 공상에서 시작하여 2022년 건설기준 디지털화 사업과 학생들의 연구, 2026년 1단계 마무리까지의 이야기를 담은 여덟 컷 만화." width="100%"}
+
+2019년에는 건설기준을 스캐너에 넣으면 설계 검토가 뚝딱 끝날 줄 알았다. 해보니 그리 간단한 일이 아니었다.
+
+그렇게 시작한 일이 어느덧 7년이 되었다. 건설기준 디지털화 사업 1단계를 마무리하면서, 그 가능성을 믿어준 국토부와 함께 일해주신 분들, 특히 이 교주(?)를 믿고 따라준 학생들에게 고맙다는 말을 전하고 싶다.
+
+평생 성실하게 일해온 엔지니어들이 AI 혁명의 변두리로 밀려나지 않고 오히려 그 주인공이 되는 세상. 앞으로 내가 하고 싶은 일이다.
+
+<!-- cartoon-navigation:start -->
+
+::: {.cartoon-nav .d-flex .flex-wrap .justify-content-between .align-items-center .gap-2 .my-3}
+
+[‹ 이전 카툰](../2026-10-17/index-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[목록으로](../../cartoon-log-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+<span class="btn btn-outline-secondary btn-sm disabled" aria-disabled="true">다음 카툰 ›</span>
+
+:::
+
+<!-- cartoon-navigation:end -->

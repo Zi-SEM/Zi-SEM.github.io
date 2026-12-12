@@ -11,10 +11,32 @@ description: "A cartoon asking whether civil engineering and construction engine
 
 <div class="language-switch">**English** | [한글](index-ko.qmd)</div>
 
+<!-- cartoon-navigation:start -->
+
+::: {.cartoon-nav .d-flex .flex-wrap .justify-content-between .align-items-center .gap-2 .my-3}
+
+[‹ Previous cartoon](../2026-09-28/index.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[Back to list](../../cartoon-log.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[Next cartoon ›](../2026-09-30/index.qmd){.btn .btn-outline-secondary .btn-sm}
+
+:::
+
+<!-- cartoon-navigation:end -->
+
 ![](Fig20260929.png)
 
-::: {.cartoon-nav}
-[← Previous](../2026-09-28/index.qmd)
+<!-- cartoon-navigation:start -->
 
-[Next →](../2026-09-30/index.qmd)
+::: {.cartoon-nav .d-flex .flex-wrap .justify-content-between .align-items-center .gap-2 .my-3}
+
+[‹ Previous cartoon](../2026-09-28/index.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[Back to list](../../cartoon-log.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[Next cartoon ›](../2026-09-30/index.qmd){.btn .btn-outline-secondary .btn-sm}
+
 :::
+
+<!-- cartoon-navigation:end -->

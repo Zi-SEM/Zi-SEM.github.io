@@ -1,0 +1,51 @@
+---
+title: "Seven Years from a Daydream: Preparing for the AI Era"
+author: "Goangseup Zi"
+date: 2026-12-12
+categories:
+  - Cartoon Logs
+  - Digital Transformation & AI
+description: "An eight-panel cartoon diary reflecting on seven years of work toward digital construction standards and an AI era led by engineers."
+keywords: ["digital construction standards", "machine-readable design codes", "automated compliance checking", "AI in civil engineering", "engineering knowledge representation", "KDS and KCS", "engineering research diary", "AI and the future of engineering"]
+toc: false
+page-layout: article
+image: "Fig01.png"
+---
+
+<div class="language-switch">**English** | [한글](index-ko.qmd)</div>
+
+<!-- cartoon-navigation:start -->
+
+::: {.cartoon-nav .d-flex .flex-wrap .justify-content-between .align-items-center .gap-2 .my-3}
+
+[‹ Previous cartoon](../2026-10-17/index.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[Back to list](../../cartoon-log.qmd){.btn .btn-outline-secondary .btn-sm}
+
+<span class="btn btn-outline-secondary btn-sm disabled" aria-disabled="true">Next cartoon ›</span>
+
+:::
+
+<!-- cartoon-navigation:end -->
+
+![Seven Years from a Daydream: Preparing for the AI Era.](Fig01.png){fig-alt="Eight-panel cartoon tracing a 2019 idea for automated design checking, the 2022 national construction standards digitalization project, the work of students and colleagues, and the completion of Phase 1 in 2026." width="100%"}
+
+In 2019, I thought that scanning construction standards might be enough to automate design checking. Things turned out to be rather more complicated than that.
+
+Seven years later, as we wrap up the first phase of the national construction standards digitalization project, I am grateful to the Ministry of Land, Infrastructure and Transport, my colleagues, and particularly the students who believed in this idea and worked with me.
+
+What I want to see now is an AI revolution in which engineers are not pushed to the sidelines, but take the lead.
+
+<!-- cartoon-navigation:start -->
+
+::: {.cartoon-nav .d-flex .flex-wrap .justify-content-between .align-items-center .gap-2 .my-3}
+
+[‹ Previous cartoon](../2026-10-17/index.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[Back to list](../../cartoon-log.qmd){.btn .btn-outline-secondary .btn-sm}
+
+<span class="btn btn-outline-secondary btn-sm disabled" aria-disabled="true">Next cartoon ›</span>
+
+:::
+
+<!-- cartoon-navigation:end -->
