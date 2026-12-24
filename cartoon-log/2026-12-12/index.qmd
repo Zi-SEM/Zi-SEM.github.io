@@ -22,7 +22,7 @@ image: "Fig01.png"
 
 [Back to list](../../cartoon-log.qmd){.btn .btn-outline-secondary .btn-sm}
 
-<span class="btn btn-outline-secondary btn-sm disabled" aria-disabled="true">Next cartoon ›</span>
+[Next cartoon ›](../2026-12-24/index.qmd){.btn .btn-outline-secondary .btn-sm}
 
 :::
 
@@ -44,7 +44,7 @@ What I want to see now is an AI revolution in which engineers are not pushed to 
 
 [Back to list](../../cartoon-log.qmd){.btn .btn-outline-secondary .btn-sm}
 
-<span class="btn btn-outline-secondary btn-sm disabled" aria-disabled="true">Next cartoon ›</span>
+[Next cartoon ›](../2026-12-24/index.qmd){.btn .btn-outline-secondary .btn-sm}
 
 :::
 

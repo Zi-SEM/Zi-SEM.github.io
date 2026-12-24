@@ -1,0 +1,72 @@
+---
+title: "Goodbye 2026, Hello 2027!"
+author: "Goangseup Zi"
+date: 2026-12-24
+description: "A year of engineering, learning, and looking ahead to the AI era."
+image: Fig01.png
+lang: en
+---
+
+<div class="language-switch">**English** | [한글](index-ko.qmd)</div>
+
+<!-- cartoon-navigation:start -->
+
+::: {.cartoon-nav .d-flex .flex-wrap .justify-content-between .align-items-center .gap-2 .my-3}
+
+[‹ Previous cartoon](../2026-12-12/index.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[Back to list](../../cartoon-log.qmd){.btn .btn-outline-secondary .btn-sm}
+
+<span class="btn btn-outline-secondary btn-sm disabled" aria-disabled="true">Next cartoon ›</span>
+
+:::
+
+<!-- cartoon-navigation:end -->
+
+![](Fig01.png){width="100%"}
+
+Another year is drawing to a close.
+
+Looking back, it has been quite a busy year.
+
+I worked on the design guidelines for offshore wind support structures and contributed to incorporating their contents into the revision of Korea's port and fishing harbor design standards.
+
+Despite numerous challenges, we completed the first phase of our ontology-based construction standards digitalization program, preparing for the emerging AI era.
+
+We also completed the mechanical investigations and verification needed to support the use of steelmaking slag in concrete.
+
+Serving as Vice President of the Korean Society of Civil Engineers in 2025 and 2026 taught me a great deal about the engineering world beyond my laboratory.
+
+Meanwhile, I have been building new international research networks in offshore wind energy and AI.
+
+Every completed task reveals another challenge. Everything I learn reminds me of how much more there is to learn.
+
+**少年易老學難成 — Youth passes quickly, but learning takes a lifetime.**
+
+I appreciate its meaning more deeply with each passing year.
+
+These days, however, before we can even master what we are studying, AI is forcibly pushing us toward the Andromeda Galaxy.
+
+At least there is no shortage of things to learn as I grow older.
+
+What kind of world awaits us in 2027?
+
+I am fortunate that there is still so much to be curious about.
+
+My sincere thanks to everyone who has been part of this journey. I wish you all a healthy and joyful new year.
+
+**Goodbye 2026 · Hello 2027!**
+
+<!-- cartoon-navigation:start -->
+
+::: {.cartoon-nav .d-flex .flex-wrap .justify-content-between .align-items-center .gap-2 .my-3}
+
+[‹ Previous cartoon](../2026-12-12/index.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[Back to list](../../cartoon-log.qmd){.btn .btn-outline-secondary .btn-sm}
+
+<span class="btn btn-outline-secondary btn-sm disabled" aria-disabled="true">Next cartoon ›</span>
+
+:::
+
+<!-- cartoon-navigation:end -->

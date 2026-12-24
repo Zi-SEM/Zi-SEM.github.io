@@ -23,7 +23,7 @@ image: "Fig01-ko.png"
 
 [목록으로](../../cartoon-log-ko.qmd){.btn .btn-outline-secondary .btn-sm}
 
-<span class="btn btn-outline-secondary btn-sm disabled" aria-disabled="true">다음 카툰 ›</span>
+[다음 카툰 ›](../2026-12-24/index-ko.qmd){.btn .btn-outline-secondary .btn-sm}
 
 :::
 
@@ -45,7 +45,7 @@ image: "Fig01-ko.png"
 
 [목록으로](../../cartoon-log-ko.qmd){.btn .btn-outline-secondary .btn-sm}
 
-<span class="btn btn-outline-secondary btn-sm disabled" aria-disabled="true">다음 카툰 ›</span>
+[다음 카툰 ›](../2026-12-24/index-ko.qmd){.btn .btn-outline-secondary .btn-sm}
 
 :::
 

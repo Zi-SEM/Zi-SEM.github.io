@@ -1,0 +1,72 @@
+---
+title: "안녕 2026, 반갑다 2027!"
+author: "지광습"
+date: 2026-12-24
+description: "한 해의 연구와 배움, 그리고 AI 시대를 맞이하는 엔지니어의 소회."
+image: Fig01.png
+lang: ko
+---
+
+<div class="language-switch">[English](index.qmd) | **한글**</div>
+
+<!-- cartoon-navigation:start -->
+
+::: {.cartoon-nav .d-flex .flex-wrap .justify-content-between .align-items-center .gap-2 .my-3}
+
+[‹ 이전 카툰](../2026-12-12/index-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[목록으로](../../cartoon-log-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+<span class="btn btn-outline-secondary btn-sm disabled" aria-disabled="true">다음 카툰 ›</span>
+
+:::
+
+<!-- cartoon-navigation:end -->
+
+![](Fig01.png){width="100%"}
+
+어느덧 또 한 해가 저물어 간다.
+
+돌이켜보니 올해도 참 많은 일을 했다.
+
+해상풍력 지지구조 설계가이드라인을 집필하고, 그 내용을 항만 및 어항 설계기준 개정에도 반영했다.
+
+AI 시대를 대비해 시작했던 온톨로지 기반의 건설기준 디지털화 사업도 여러 어려움 속에서 1단계를 마무리했다.
+
+제강슬래그를 콘크리트에 활용하기 위해 필요한 역학적 분석과 증명도 마쳤다.
+
+2025년부터 2년간 대한토목학회 부회장으로 활동하면서 연구실 밖의 공학 세계에 대해서도 정말 많은 것을 배웠다.
+
+해상풍력과 AI 분야에서는 새로운 국제 연구 네트워크를 만들어 가고 있다.
+
+하나의 일을 마무리하면 또 다른 일이 보이고, 하나를 배우면 배워야 할 것이 더 많아진다.
+
+**소년이로학난성(少年易老學難成).**
+
+젊음은 쉽게 지나가지만 학문을 이루기는 어렵다는 옛말이 갈수록 실감난다.
+
+그런데 요즘은 학문을 이루기도 전에 AI가 우리를 강제로 안드로메다로 밀어내고 있다.
+
+덕분에 나이 들어서도 공부할 거리가 넘쳐난다.
+
+2027년에는 또 어떤 세상이 펼쳐질까?
+
+여전히 궁금한 것이 많다는 것은 참 다행스러운 일이다.
+
+함께해 준 모든 분께 감사드리며, 새해에는 모두 건강하고 즐겁게 지내기를 기원한다.
+
+**Goodbye 2026 · Hello 2027!**
+
+<!-- cartoon-navigation:start -->
+
+::: {.cartoon-nav .d-flex .flex-wrap .justify-content-between .align-items-center .gap-2 .my-3}
+
+[‹ 이전 카툰](../2026-12-12/index-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+[목록으로](../../cartoon-log-ko.qmd){.btn .btn-outline-secondary .btn-sm}
+
+<span class="btn btn-outline-secondary btn-sm disabled" aria-disabled="true">다음 카툰 ›</span>
+
+:::
+
+<!-- cartoon-navigation:end -->
