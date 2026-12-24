@@ -1,4 +1,7 @@
 ---
+categories:
+  - Cartoon Logs
+  - Digital Transformation & AI
 title: "Goodbye 2026, Hello 2027!"
 author: "Goangseup Zi"
 date: 2026-12-24
