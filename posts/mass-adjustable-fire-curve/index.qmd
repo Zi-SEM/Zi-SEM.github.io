@@ -1,0 +1,151 @@
+---
+title: "How Do We Assess Fire Risk When the Combustible Mass Differs from the Standard?"
+subtitle: "A thermodynamically grounded fire curve for computationally efficient fire analysis"
+author: "Goangseup Zi"
+date: "2026-12-24"
+lang: en
+description: "When combustible masses differ from reference test conditions or exceed calorimeter capacity, an energy-constrained fire curve provides an alternative input for preliminary structural fire risk assessment."
+categories: ["Computational Mechanics & Fracture", "Concrete & Materials"]
+image: Fig05.png
+keywords:
+  - heat release rate
+  - normalized fire curve
+  - mass-adjustable fire curve
+  - heat conservation
+  - first law of thermodynamics
+  - energy balance
+  - computational efficiency
+  - design fire
+  - bridge fire
+  - Fire Dynamics Simulator
+  - HRRPUA
+  - pyrolysis model
+  - structural fire analysis
+  - fire risk assessment
+  - calorimeter capacity
+---
+
+::: {.language-switch}
+**English** | [한글](index-ko.qmd)
+:::
+
+Fire tests are conducted with a specified amount and arrangement of combustible material. What if the actual amount of fuel beneath a bridge is very different from that of the reference test?
+
+Repeating fire tests for every fuel mass and arrangement is costly and time-consuming. There is a more fundamental limitation: if the heat release rate exceeds a calorimeter's measurement capacity, that fire cannot be directly tested with the apparatus. A larger facility would be needed.
+
+Our research group developed a mass-adjustable normalized fire curve to address this problem. Its physical foundation is the first law of thermodynamics: the heat released by combustion is constrained by the fuel's available energy.
+
+## Why not simulate combustion directly?
+
+Fire Dynamics Simulator (FDS) can simulate the pyrolysis of solid fuel and its interaction with the flames. This approach requires detailed thermophysical properties and considerable computational effort.
+
+Alternatively, FDS can prescribe a heat release rate per unit area (HRRPUA). It is computationally more efficient, but a heat release rate (HRR) curve measured for one fuel mass cannot simply be used for another. We need a physically constrained way to adjust the curve.
+
+## A normalized fire curve based on heat conservation
+
+Analysis of the NIST calorimeter data revealed similar overall fire-curve shapes across different masses of the same combustible. This motivated a dimensionless representation with three phases: growth, steady burning and decay.
+
+![The three-phase HRR curve and the concept of normalizing different fire histories (manuscript Fig. 1). The area under the dimensional curve represents total heat release.](Fig01.png){#fig-normalization}
+
+We normalize the time and HRR using $\tau=(t-t_0)/\Delta t_{ch}$ and $q(\tau)=\dot Q(t)/\dot Q_{\max}$, where $\Delta t_{ch}$ is the characteristic combustion duration and $\dot Q_{\max}$ is the peak HRR. The growth phase is a power law, steady burning is a plateau, and decay is exponential:
+
+$$
+q(\tau)=
+\begin{cases}
+(\tau/\beta_g)^g,&0\le\tau<\beta_g,\\
+1,&\beta_g\le\tau<\beta_g+\beta_s,\\
+\exp\!\left[-\delta_e
+\dfrac{\tau-\beta_g-\beta_s}{\beta_g}\right],
+&\tau\ge\beta_g+\beta_s.
+\end{cases}
+$$
+
+Here $\beta_g$ and $\beta_s$ are the duration ratios of the growth and steady phases. The growth exponent $g$ is selected by comparing errors against the experimental data; the study considers linear and quadratic growth.
+
+The key idea is to determine the decay coefficient $\delta_e$ from heat conservation. The integral of the HRR must equal the total heat released, $Q$:
+
+$$
+Q=\int_{t_0}^{\infty}\dot Q(t)\,dt.
+$$
+
+With $E^*=Q/(\dot Q_{\max}\Delta t_{ch})$, integration gives
+
+$$
+E^*=\frac{\beta_g}{g+1}+\beta_s+\frac{\beta_g}{\delta_e},
+\qquad
+\delta_e=\frac{\beta_g}{E^*-\beta_g/(g+1)-\beta_s}.
+$$
+
+The energy released during growth and steady burning is deducted from the total energy budget. The remaining energy determines the decay phase. The denominator must be positive. This is not simply an empirical curve fit: the decay coefficient is constrained by a basic principle of thermodynamics.
+
+## How does the fire curve change with combustible mass?
+
+Assuming similar effective heat release per unit mass, the total heat release scales with mass:
+
+$$
+Q^*(m)=Q_0\frac{m}{m_0}.
+$$
+
+But there is no reason for the combustion duration or every phase of combustion to change in the same proportion. The NIST data and other datasets show a material-dependent, approximately linear increase in total combustion time:
+
+$$
+\Delta t_{ch}(m)=\Delta t_{ch}(m_0)
+\left[1+\alpha_t\left(\frac{m}{m_0}-1\right)\right].
+$$
+
+![Combustion duration versus combustible mass (manuscript Fig. 3). The slope varies with the combustible type.](Fig02.png){#fig-duration}
+
+The growth-phase ratio decreases with mass. We represent this by a logarithmic relationship,
+
+$$
+\beta_g(m)=\beta_g(m_0)
+\left[1-\alpha_\beta\ln\left(\frac{m}{m_0}\right)\right].
+$$
+
+![Normalized fire curves of cardboard boxes (manuscript Fig. 4). The growth phase occupies a smaller fraction of the combustion duration as mass increases.](Fig03.png){#fig-growth}
+
+For the examined wood cribs, for example, combustion duration increased from 3,300 to 6,842 s as mass increased from 36.54 to 307.47 kg: over eight times the mass, but only about twice the duration. In the cardboard-box tests, the growth-phase ratio decreased from 0.158 to 0.090 as mass increased from 7.75 to 31.34 kg.
+
+The steady-burning ratio $\beta_s$ is approximated by a combustible-specific mean. The coefficients $\alpha_t$ and $\alpha_\beta$ are calibrated empirically for each combustible. The target peak HRR must also be known or estimated; the energy constraint alone cannot determine it. With these inputs, both the duration and the shape of the fire curve can be adjusted while preserving the specified total heat release.
+
+## Comparison with experiments
+
+The method was compared with NIST calorimeter data for wood pallets, wood cribs, cardboard boxes and plastic trash cans.
+
+![Measured and reconstructed HRR histories for four combustible types (manuscript Fig. 6). The simplified curves reproduce the global three-phase trends, but not every fluctuation.](Fig04.png){#fig-experiments}
+
+Across 13 mass conditions in the calibration dataset, the HRR RMSE was below 200 kW, and total heat release errors were within 5%.
+
+## Encouraging results from large-scale bridge fire simulations
+
+We examined seven large-scale under-bridge fire scenarios in FDS: wood pallets of 768–1,280 kg, wood cribs of 960–1,600 kg, and a combined case. The prescribed HRR histories were compared with detailed pyrolysis simulations.
+
+![Prescribed HRRPUA and pyrolysis-based fire representations (manuscript Fig. 9). The proposed method avoids explicitly simulating solid-fuel pyrolysis.](Fig05.png){#fig-fds}
+
+![Large-scale HRR histories (manuscript Fig. 8). The normalized fire curve reproduces the overall fire development, without resolving local fluctuations of the pyrolysis simulation.](Fig06.png){#fig-hrr}
+
+The overall HRR histories were reproduced, with total heat release differences within approximately 0.2% (Table 5 of the paper). The absolute HRR RMSE was 1.98–4.47 MW. For structural assessment, the thermal exposure is particularly important. The study kept the fuel-to-girder separation at 4 m and used the Heskestad plume correlation to account for separation effects in the HRRPUA approach.
+
+![Temperature histories at a monitored point near the bridge underside (manuscript Fig. 10). The general histories are comparable, but peak temperatures and the combined-fuel case show discrepancies.](Fig07.png){#fig-temperature}
+
+| Result | Comparison with pyrolysis simulation |
+|---|---:|
+| Temperature RMSE, wood pallets | 12.6–31.9 °C |
+| Temperature RMSE, wood cribs | 19.1–27.9 °C |
+| Temperature RMSE, combined case | 52.1 °C |
+| Reduction in computation wall time | **61.5–66.4%** |
+| Wall time, combined case | 74.5 → 25.9 h |
+
+These results are very encouraging. Retaining the energy constraint while avoiding explicit solid-fuel pyrolysis calculations substantially reduces computation time, making multiple fire-scenario studies more economical.
+
+The proposed model is nevertheless semi-phenomenological. Its mass-scaling laws are empirical, and the large-scale comparisons are against another simulation rather than independent large-scale tests. It is not necessarily conservative for peak temperature: for the 1,600 kg wood crib, the prescribed-HRR simulation predicted 446 °C versus 494 °C with pyrolysis. Other fuel arrangements, types and ventilation conditions require further investigation.
+
+The engineering value lies in retaining a fundamental physical law while simplifying the fire source. This makes the method a practical input for preliminary structural fire analysis when detailed combustion properties or full-scale tests are unavailable.
+
+## Original research
+
+Ohseong Lee, Taeil Lee, Hyunjin Lee and Goangseup Zi, “Mass-adjustable normalized fire curve based on heat conservation,” *Case Studies in Thermal Engineering* (Elsevier), forthcoming; in production at the time of writing.
+
+All figures are from the research manuscript. Final bibliographic information will be added when available.
+
+Related reading: [How Much Physics Does a Crack Really Need?](../how-much-physics-does-a-crack-need/index.qmd)
