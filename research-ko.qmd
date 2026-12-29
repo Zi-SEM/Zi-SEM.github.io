@@ -4,49 +4,66 @@ toc: false
 page-layout: full
 lang: ko
 listing:
-  - id: offshore
-    contents:
-      - "posts/*/index-ko.qmd"
-    type: default
-    fields: [image, title, subtitle, description, author]
-    sort: "date desc"
-    include:
-      categories: "해상풍력"
-    sort-ui: false
-    filter-ui: false
-
-  - id: digital
-    contents:
-      - "posts/*/index-ko.qmd"
-    type: default
-    fields: [image, title, subtitle, description, author]
-    sort: "date desc"
-    include:
-      categories: "디지털전환과 AI"
-    sort-ui: false
-    filter-ui: false
-
-  - id: concrete
-    contents:
-      - "posts/*/index-ko.qmd"
-    type: default
-    fields: [image, title, subtitle, description, author]
-    sort: "date desc"
-    include:
-      categories: "콘크리트와 재료"
-    sort-ui: false
-    filter-ui: false
-
-  - id: computational
-    contents:
-      - "posts/*/index-ko.qmd"
-    type: default
-    fields: [image, title, subtitle, description, author]
-    sort: "date desc"
-    include:
-      categories: "계산역학과 파괴"
-    sort-ui: false
-    filter-ui: false
+- id: offshore
+  contents:
+  - posts/*/index-ko.qmd
+  type: default
+  fields:
+  - image
+  - title
+  - subtitle
+  - description
+  - author
+  sort: date desc
+  include:
+    categories: 해상풍력과 해양공학
+  sort-ui: false
+  filter-ui: false
+- id: digital
+  contents:
+  - posts/*/index-ko.qmd
+  type: default
+  fields:
+  - image
+  - title
+  - subtitle
+  - description
+  - author
+  sort: date desc
+  include:
+    categories: 공학 AI와 디지털전환
+  sort-ui: false
+  filter-ui: false
+- id: concrete
+  contents:
+  - posts/*/index-ko.qmd
+  type: default
+  fields:
+  - image
+  - title
+  - subtitle
+  - description
+  - author
+  sort: date desc
+  include:
+    categories: 콘크리트·재료와 내구성
+  sort-ui: false
+  filter-ui: false
+- id: computational
+  contents:
+  - posts/*/index-ko.qmd
+  type: default
+  fields:
+  - image
+  - title
+  - subtitle
+  - description
+  - author
+  sort: date desc
+  include:
+    categories: 구조역학과 계산역학
+  sort-ui: false
+  filter-ui: false
 ---
 
 <div class="language-switch">[English](research.qmd) | **한글**</div>
@@ -57,7 +74,7 @@ listing:
 
 연구는 다음 네 분야로 나누어 소개한다.
 
-## 해상풍력
+## 해상풍력과 해양공학
 
 고정식 및 부유식 해상풍력 지지구조, 구조응답, 운동 제어, 운송과 설치, 새로운 구조 개념과 해상풍력 분야의 공학적 의사결정을 다룬다.
 
@@ -66,7 +83,7 @@ listing:
 ::: {#offshore}
 :::
 
-## 디지털전환과 AI
+## 공학 AI와 디지털전환
 
 디지털 건설기준, 기계가 읽고 처리할 수 있는 공학 지식, 온톨로지, 자동 기준검토, BIM과 연계한 응용, 디지털 공학 예제와 AI를 활용한 공학 문제 해결을 다룬다.
 
@@ -75,7 +92,7 @@ listing:
 ::: {#digital}
 :::
 
-## 콘크리트와 재료
+## 콘크리트·재료와 내구성
 
 콘크리트 내구성, 서로 영향을 주고받는 복합 열화, 반응성 입자, 산업부산물과 지속가능한 건설재료를 다룬다. 미세구조에서 일어나는 변화가 어떻게 재료와 구조물의 공학적 성능으로 이어지는지 살펴본다.
 
@@ -84,7 +101,7 @@ listing:
 ::: {#concrete}
 :::
 
-## 계산역학과 파괴
+## 구조역학과 계산역학
 
 XFEM, XEFG, 다중균열, 균열을 표현하는 여러 방법, 멀티스케일 파괴역학을 다룬다. 보강 근사법(enriched approximation)을 활용한 계산역학 연구에서 얻을 수 있는 보다 일반적인 공학적 교훈도 함께 살펴본다.
 

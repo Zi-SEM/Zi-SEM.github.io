@@ -4,11 +4,12 @@ subtitle: "From remeshing to XFEM and XEFG: representing a discontinuity that mo
 author: "Goangseup Zi"
 date: "2026-09-03"
 categories:
-  - Research & Innovation
-  - Computational Mechanics & Fracture
-  - Computational Fracture
-  - XFEM
-  - XEFG
+- Research & Innovation
+- Structural & Computational Mechanics
+- Computational Fracture
+- XFEM
+- XEFG
+- Fracture Mechanics
 keywords:
   - "computational fracture mechanics"
   - "fracture mechanics"

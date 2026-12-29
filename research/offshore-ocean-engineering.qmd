@@ -1,12 +1,13 @@
 ---
-title: "Offshore & Ocean Engineering"
+title: Ocean Engineering
+
 listing:
   contents:
-    - "../posts/*/index.qmd"
+  - ../posts/*/index.qmd
   type: default
-  sort: "date desc"
+  sort: date desc
   include:
-    categories: "Offshore & Ocean Engineering"
+    categories: Ocean Engineering
   sort-ui: false
   filter-ui: false
 toc: false

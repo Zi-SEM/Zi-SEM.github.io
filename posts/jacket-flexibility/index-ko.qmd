@@ -4,11 +4,11 @@ subtitle: "트랜지션 피스, 강관 접합부, 기초가 재킷의 부재만�
 author: "지광습"
 date: "2026-09-02"
 categories:
-  - 연구와 기술
-  - 해상풍력
-  - 해양구조물과 해상풍력
-  - Structural Engineering
-  - Structural Dynamics
+- 연구와 기술
+- 해상풍력과 해양공학
+- 해양공학
+- Structural Engineering
+- Structural Dynamics
 keywords:
   - 재킷식 해상풍력터빈
   - 해상풍력 재킷 구조

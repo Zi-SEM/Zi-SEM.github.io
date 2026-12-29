@@ -4,12 +4,12 @@ subtitle: "폐유리의 알칼리-실리카 반응에서 BOF 슬래그의 입자
 author: "지광습"
 date: "2026-09-02"
 categories:
-  - 연구와 기술
-  - 콘크리트와 재료
-  - Concrete
-  - Waste Materials
-  - Fracture Mechanics
-  - Sustainable Construction
+- 연구와 기술
+- 콘크리트·재료와 내구성
+- Concrete
+- Waste Materials
+- Fracture Mechanics
+- Sustainable Construction
 keywords:
   - 반응성 폐기물
   - 폐기물 입자크기

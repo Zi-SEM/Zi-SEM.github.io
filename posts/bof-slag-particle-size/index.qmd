@@ -4,11 +4,11 @@ subtitle: "Understanding particle-size-dependent expansion, cracking, and grindi
 author: "Goangseup Zi"
 date: "2026-09-01"
 categories:
-  - Research & Innovation
-  - Concrete & Materials
-  - Concrete
-  - Steel Slag
-  - Sustainable Construction
+- Research & Innovation
+- Concrete, Materials & Durability
+- Concrete
+- Steel Slag
+- Sustainable Construction
 keywords:
   - BOF slag
   - basic oxygen furnace slag

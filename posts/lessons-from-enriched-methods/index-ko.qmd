@@ -4,11 +4,12 @@ subtitle: "균열, 근사공간, 진화하는 기하형상과 다중스케일 �
 author: "지광습"
 date: 2026-09-04
 categories:
-  - 연구와 기술
-  - 계산역학과 파괴
-  - Computational Fracture
-  - Computational Mechanics
-  - XFEM
+- 연구와 기술
+- 구조역학과 계산역학
+- Computational Fracture
+- Computational Mechanics
+- XFEM
+- 파괴역학
 keywords:
   - "계산역학"
   - "계산파괴역학"

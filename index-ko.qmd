@@ -5,60 +5,99 @@ title-block-banner: true
 toc: false
 lang: ko
 listing:
-  - id: offshore
-    contents:
-      - "posts/*/index-ko.qmd"
-    type: default
-    fields: [image, title, subtitle, description, author]
-    sort: "date desc"
-    include:
-      categories: "해상풍력"
-    sort-ui: false
-    filter-ui: false
-
-  - id: digital
-    contents:
-      - "posts/*/index-ko.qmd"
-    type: default
-    fields: [image, title, subtitle, description, author]
-    sort: "date desc"
-    include:
-      categories: "디지털전환과 AI"
-    sort-ui: false
-    filter-ui: false
-
-  - id: concrete
-    contents:
-      - "posts/*/index-ko.qmd"
-    type: default
-    fields: [image, title, subtitle, description, author]
-    sort: "date desc"
-    include:
-      categories: "콘크리트와 재료"
-    sort-ui: false
-    filter-ui: false
-
-  - id: computational
-    contents:
-      - "posts/*/index-ko.qmd"
-    type: default
-    fields: [image, title, subtitle, description, author]
-    sort: "date desc"
-    include:
-      categories: "계산역학과 파괴"
-    sort-ui: false
-    filter-ui: false
-
-  - id: mechanics
-    contents:
-      - "posts/*/index-ko.qmd"
-    type: default
-    fields: [image, title, subtitle, description, author]
-    sort: "date desc"
-    include:
-      categories: "공학역학"
-    sort-ui: false
-    filter-ui: false
+- id: zisem-latest
+  contents: posts/*/index-ko.qmd
+  type: default
+  sort: date desc
+  max-items: 6
+  sort-ui: false
+  filter-ui: false
+  fields:
+  - image
+  - title
+  - subtitle
+  - description
+  - author
+- id: offshore
+  contents:
+  - posts/*/index-ko.qmd
+  type: default
+  fields:
+  - image
+  - title
+  - subtitle
+  - description
+  - author
+  sort: date desc
+  include:
+    categories: 해상풍력과 해양공학
+  sort-ui: false
+  filter-ui: false
+  max-items: 2
+- id: digital
+  contents:
+  - posts/*/index-ko.qmd
+  type: default
+  fields:
+  - image
+  - title
+  - subtitle
+  - description
+  - author
+  sort: date desc
+  include:
+    categories: 공학 AI와 디지털전환
+  sort-ui: false
+  filter-ui: false
+  max-items: 2
+- id: concrete
+  contents:
+  - posts/*/index-ko.qmd
+  type: default
+  fields:
+  - image
+  - title
+  - subtitle
+  - description
+  - author
+  sort: date desc
+  include:
+    categories: 콘크리트·재료와 내구성
+  sort-ui: false
+  filter-ui: false
+  max-items: 2
+- id: computational
+  contents:
+  - posts/*/index-ko.qmd
+  type: default
+  fields:
+  - image
+  - title
+  - subtitle
+  - description
+  - author
+  sort: date desc
+  include:
+    categories: 구조역학과 계산역학
+  sort-ui: false
+  filter-ui: false
+  max-items: 2
+- id: mechanics
+  contents:
+  - posts/*/index-ko.qmd
+  type: default
+  fields:
+  - image
+  - title
+  - subtitle
+  - description
+  - author
+  sort: date desc
+  include:
+    categories: 공학역학
+  sort-ui: false
+  filter-ui: false
+  max-items: 2
 ---
 
 <div class="language-switch">[English](index.qmd) | **한글**</div>
@@ -104,27 +143,49 @@ listing:
 
 Z 다이어그램은 이 사이트의 역학적 출발점이다. 힘, 응력, 변형률, 변위를 평형, 구성관계, 적합조건, 일과 에너지로 연결한다.
 
-## 해상풍력
+## 최근 게시물
+
+::: {#zisem-latest}
+:::
+
+[전체 게시물 보기](contents-ko.qmd)
+
+## 해상풍력과 해양공학
 
 ::: {#offshore}
 :::
 
-## 디지털전환과 AI
+[이 분야의 전체 글 보기](research/offshore-wind-energy-ko.qmd)
+
+
+## 공학 AI와 디지털전환
 
 ::: {#digital}
 :::
 
-## 콘크리트와 재료
+[이 분야의 전체 글 보기](research/digital-transformation-ai-ko.qmd)
+
+
+## 콘크리트·재료와 내구성
 
 ::: {#concrete}
 :::
 
-## 계산역학과 파괴
+[이 분야의 전체 글 보기](research/concrete-materials-ko.qmd)
+
+
+## 구조역학과 계산역학
 
 ::: {#computational}
 :::
+
+[이 분야의 전체 글 보기](research/computational-mechanics-fracture-ko.qmd)
+
 
 ## 공학역학
 
 ::: {#mechanics}
 :::
+
+[이 분야의 전체 글 보기](mechanics-ko.qmd)
+

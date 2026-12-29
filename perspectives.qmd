@@ -1,14 +1,15 @@
 ---
-title: "Engineering Perspectives"
+title: Engineering Education & Perspectives
+
 lang: en
 toc: false
 listing:
   contents:
-    - "posts/*/index.qmd"
+  - posts/*/index.qmd
   type: default
-  sort: "date desc"
+  sort: date desc
   include:
-    categories: "Engineering Perspectives"
+    categories: Engineering Education & Perspectives
   sort-ui: false
   filter-ui: false
 ---

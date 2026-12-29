@@ -4,7 +4,10 @@ subtitle: "What Palantir and NVIDIA Tell Us About the Role of Expertise in the A
 author: "Goangseup Zi"
 date: "2026-11-27"
 lang: en
-categories: ["Research & Innovation", "Digital Transformation & AI"]
+categories:
+- Research & Innovation
+- Engineering AI & Digital Transformation
+
 description: "Language models can process vast amounts of unstructured data. Why do Palantir and NVIDIA still emphasize ontologies, and what does this mean for statistical reasoning and engineering decisions?"
 keywords: ["domain knowledge in AI", "enterprise AI ontology", "semantic layer for AI agents", "Palantir Ontology", "NVIDIA Auto Ontology", "Sentence-BERT semantic similarity", "engineering knowledge representation", "AI decision support", "statistical validity", "machine-executable construction standards"]
 ---

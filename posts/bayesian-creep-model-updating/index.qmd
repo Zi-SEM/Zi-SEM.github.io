@@ -4,7 +4,10 @@ subtitle: "Bayesian updating as a mechanics-based inverse problem"
 author: "Goangseup Zi"
 date: "2026-12-04"
 lang: en
-categories: [Concrete & Materials, Engineering Mechanics]
+categories:
+- Concrete, Materials & Durability
+- Engineering Mechanics
+
 description: "What should engineers do when a prestressed concrete bridge deflects more than predicted? A worked example connects B4 creep, Bayesian parameter updating, future deflection uncertainty, and the limits of identifying additional deformation."
 image: Fig01.png
 keywords: [concrete creep prediction, B4 creep model, long-term bridge deflection, prestressed concrete bridges, Bayesian model updating, structural health monitoring, creep compliance, Bayesian inverse problems, parameter identification, particle filtering, sequential Monte Carlo, uncertainty quantification, posterior predictive distribution, change-point detection, model discrepancy]

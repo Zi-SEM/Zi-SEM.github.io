@@ -1,15 +1,21 @@
 ---
-title: 해상풍력
+title: 해상풍력과 해양공학
+
 lang: ko
 toc: false
 listing:
   contents:
-    - "../posts/*/index-ko.qmd"
+  - ../posts/*/index-ko.qmd
   type: default
-  fields: [image, title, subtitle, description, author]
-  sort: "date desc"
+  fields:
+  - image
+  - title
+  - subtitle
+  - description
+  - author
+  sort: date desc
   include:
-    categories: "해상풍력"
+    categories: 해상풍력과 해양공학
   sort-ui: false
   filter-ui: false
 ---
@@ -20,6 +26,6 @@ listing:
 
 중요한 질문은 단지 시스템이 작동하는가가 아니다. **왜 그 구조적·물리적 거동이 공학적으로 말이 되는가?**
 
-관련 분야: [해양구조물과 해상풍력](offshore-ocean-engineering-ko.qmd) — 파력발전 연구도 포함한다.
+관련 분야: [해양공학](offshore-ocean-engineering-ko.qmd) — 파력발전 연구도 포함한다.
 
 ## 이 분야의 글

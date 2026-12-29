@@ -4,8 +4,8 @@ subtitle: "From How LLMs Work to RuleUnits, Ontologies, Knowledge Graphs, and WG
 author: "Goangseup Zi"
 date: "2026-09-26"
 categories:
-  - Research & Innovation
-  - Digital Transformation & AI
+- Research & Innovation
+- Engineering AI & Digital Transformation
 keywords:
   - "digital construction standards"
   - "construction code digitization"

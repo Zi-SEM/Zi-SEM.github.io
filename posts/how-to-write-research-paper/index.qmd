@@ -4,10 +4,10 @@ subtitle: "Creativity, consistency, and completeness—from the research questio
 author: "Goangseup Zi"
 date: "2026-09-03"
 categories:
-  - Beyond Engineering
-  - LaTeX & Writing
-  - Scientific Writing
-  - Research Writing
+- Beyond Engineering
+- LaTeX & Technical Writing
+- Scientific Writing
+- Research Writing
 keywords:
   - how to write a research paper
   - engineering research paper

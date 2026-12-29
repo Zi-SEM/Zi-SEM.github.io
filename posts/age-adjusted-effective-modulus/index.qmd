@@ -4,11 +4,11 @@ subtitle: "From creep and relaxation to long-term deflection of concrete box-gir
 author: "Goangseup Zi"
 date: "2026-09-22"
 categories:
-  - Engineering Mechanics
-  - Concrete & Materials
-  - Concrete
-  - Creep
-  - Bridge Engineering
+- Engineering Mechanics
+- Concrete, Materials & Durability
+- Concrete
+- Creep
+- Bridge Engineering
 keywords:
   - age-adjusted effective modulus method
   - AAEM concrete creep

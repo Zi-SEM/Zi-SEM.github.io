@@ -18,7 +18,7 @@ listing:
 
 사람과 인연, 테니스, 연구 글쓰기와 LaTeX 등 공학을 둘러싼 일상의 경험과 실용적인 도구를 기록한다.
 
-### LaTeX와 글쓰기
+### LaTeX와 기술 글쓰기
 
 [기존 글 모음 보기](latex-writing-ko.qmd)
 

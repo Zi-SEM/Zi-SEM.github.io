@@ -5,8 +5,8 @@ author: 지광습
 date: '2026-11-30'
 lang: ko
 categories:
-- 공학 이야기
-- 디지털전환과 AI
+- 공학교육과 공학 이야기
+- 공학 AI와 디지털전환
 description: 배추와 도자기에서 출판과 소프트웨어까지, 기술혁명이 바꾸는 것은 무엇인가? 일의 분업과 재통합, 전문지식의 연결, 가치 창출의 변화를 살펴본다.
 image: Fig01.png
 keywords:

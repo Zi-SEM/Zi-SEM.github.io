@@ -4,11 +4,12 @@ subtitle: "Lessons from cracks, approximation spaces, evolving geometry, and mul
 author: "Goangseup Zi"
 date: 2026-09-04
 categories:
-  - Research & Innovation
-  - Computational Mechanics & Fracture
-  - Computational Fracture
-  - Computational Mechanics
-  - XFEM
+- Research & Innovation
+- Structural & Computational Mechanics
+- Computational Fracture
+- Computational Mechanics
+- XFEM
+- Fracture Mechanics
 keywords:
   - "computational mechanics"
   - "computational fracture mechanics"

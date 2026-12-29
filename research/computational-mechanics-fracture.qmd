@@ -1,12 +1,13 @@
 ---
-title: "Computational Mechanics & Fracture"
+title: Structural & Computational Mechanics
+
 listing:
   contents:
-    - "../posts/*/index.qmd"
+  - ../posts/*/index.qmd
   type: default
-  sort: "date desc"
+  sort: date desc
   include:
-    categories: "Computational Mechanics & Fracture"
+    categories: Structural & Computational Mechanics
   sort-ui: false
   filter-ui: false
 toc: false

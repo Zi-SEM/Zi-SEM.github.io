@@ -4,10 +4,11 @@ subtitle: "파괴를 필요로 하는 곳에만 상세한 물리적 요소를 �
 author: "지광습"
 date: 2026-09-04
 categories:
-  - 연구와 기술
-  - 계산역학과 파괴
-  - Computational Fracture
-  - Multiscale Mechanics
+- 연구와 기술
+- 구조역학과 계산역학
+- Computational Fracture
+- Multiscale Mechanics
+- 파괴역학
 keywords:
   - "계산파괴역학"
   - "다중스케일 파괴"

@@ -5,8 +5,8 @@ author: Goangseup Zi
 date: '2026-12-12'
 lang: en
 categories:
-- Digital Transformation & AI
-- Engineering Perspectives
+- Engineering AI & Digital Transformation
+- Engineering Education & Perspectives
 description: 'Lessons from Korea’s digital construction standards program: knowledge graphs, executable engineering rules, cooperation across institutions, and open engineering AI knowledge infrastructure.'
 image: Cover.png
 keywords:

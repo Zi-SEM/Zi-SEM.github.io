@@ -4,11 +4,11 @@ subtitle: "크리프와 응력이완에서 콘크리트 박스거더 교량의 �
 author: "지광습"
 date: "2026-09-22"
 categories:
-  - 공학역학
-  - 콘크리트와 재료
-  - Concrete
-  - Creep
-  - Bridge Engineering
+- 공학역학
+- 콘크리트·재료와 내구성
+- Concrete
+- Creep
+- Bridge Engineering
 keywords:
   - 재령보정 유효탄성계수법
   - AAEM

@@ -5,8 +5,8 @@ author: 지광습
 date: '2026-12-12'
 lang: ko
 categories:
-- 디지털전환과 AI
-- 공학 이야기
+- 공학 AI와 디지털전환
+- 공학교육과 공학 이야기
 description: 건설기준 디지털화 1단계의 성과와 지식그래프, 실행 가능한 디지털 기준, 기관 간 협력과 개방형 엔지니어링 AI 지식인프라의 비전.
 image: Cover.png
 keywords:

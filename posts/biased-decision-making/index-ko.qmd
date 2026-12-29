@@ -4,12 +4,12 @@ subtitle: "서로 상관된 기준이 같은 정보를 반복해서 반영하는
 author: "지광습"
 date: "2026-08-30"
 categories:
-  - 해양구조물과 해상풍력
-  - 연구와 기술
-  - 해상풍력
-  - Decision Making
-  - EFA
-  - AHP
+- 해양공학
+- 연구와 기술
+- 해상풍력과 해양공학
+- Decision Making
+- EFA
+- AHP
 description: "서로 상관된 평가기준이 다기준 공학 의사결정을 어떻게 편향시킬 수 있는지, 그리고 탐색적 요인분석과 AHP를 결합해 중복을 줄이는 원리를 설명한다."
 keywords:
   - 다기준 의사결정

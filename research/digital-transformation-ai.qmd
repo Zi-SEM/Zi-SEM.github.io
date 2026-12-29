@@ -1,12 +1,13 @@
 ---
-title: "Digital Transformation & AI"
+title: Engineering AI & Digital Transformation
+
 listing:
   contents:
-    - "../posts/*/index.qmd"
+  - ../posts/*/index.qmd
   type: default
-  sort: "date desc"
+  sort: date desc
   include:
-    categories: "Digital Transformation & AI"
+    categories: Engineering AI & Digital Transformation
   sort-ui: false
   filter-ui: false
 toc: false

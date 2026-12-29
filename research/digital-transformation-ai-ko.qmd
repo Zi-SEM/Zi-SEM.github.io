@@ -1,15 +1,21 @@
 ---
-title: 디지털전환과 AI
+title: 공학 AI와 디지털전환
+
 lang: ko
 toc: false
 listing:
   contents:
-    - "../posts/*/index-ko.qmd"
+  - ../posts/*/index-ko.qmd
   type: default
-  fields: [image, title, subtitle, description, author]
-  sort: "date desc"
+  fields:
+  - image
+  - title
+  - subtitle
+  - description
+  - author
+  sort: date desc
   include:
-    categories: "디지털전환과 AI"
+    categories: 공학 AI와 디지털전환
   sort-ui: false
   filter-ui: false
 ---

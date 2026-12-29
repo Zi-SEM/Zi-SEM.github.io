@@ -5,11 +5,11 @@ actuation"
 author: "Goangseup Zi"
 date: "2026-09-02"
 categories:
-  - Research & Innovation
-  - Offshore Wind Energy
-  - Offshore & Ocean Engineering
-  - Floating Offshore Wind
-  - Structural Dynamics
+- Research & Innovation
+- Offshore Wind & Ocean Engineering
+- Ocean Engineering
+- Floating Offshore Wind
+- Structural Dynamics
 description: "Floating wind turbine motion can be reduced without active control by changing the floater geometry,
 exploiting internal liquid motion, and modifying wave–structure interaction. Several studies reveal the mechanics
 behind these passive strategies."

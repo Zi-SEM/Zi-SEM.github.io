@@ -4,7 +4,7 @@ subtitle: "Why digitizing engineering rules is different from digitizing geometr
 author: "Goangseup Zi"
 date: "2026-10-24"
 categories:
-  - Digital Transformation & AI
+- Engineering AI & Digital Transformation
 description: "Explore the history of CATIA and BIM, machine-readable and machine-executable construction codes, AI-assisted compliance checking, and WGD (We Go Digital) for Korea's KDS and KCS standards."
 keywords:
   - machine-executable construction standards

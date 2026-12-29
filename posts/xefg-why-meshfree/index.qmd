@@ -4,12 +4,13 @@ subtitle: "From element enrichment to XEFG: what changes when the approximation 
 author: "Goangseup Zi"
 date: "2026-09-04"
 categories:
-  - Research & Innovation
-  - Computational Mechanics & Fracture
-  - Computational Fracture
-  - XEFG
-  - XFEM
-  - Meshfree Methods
+- Research & Innovation
+- Structural & Computational Mechanics
+- Computational Fracture
+- XEFG
+- XFEM
+- Meshfree Methods
+- Fracture Mechanics
 keywords:
   - "XEFG"
   - "extended element-free Galerkin method"

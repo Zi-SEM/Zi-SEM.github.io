@@ -1,15 +1,21 @@
 ---
-title: LaTeX와 글쓰기
+title: LaTeX와 기술 글쓰기
+
 lang: ko
 toc: false
 listing:
   contents:
-    - "posts/*/index-ko.qmd"
+  - posts/*/index-ko.qmd
   type: default
-  fields: [image, title, subtitle, description, author]
-  sort: "date desc"
+  fields:
+  - image
+  - title
+  - subtitle
+  - description
+  - author
+  sort: date desc
   include:
-    categories: "LaTeX와 글쓰기"
+    categories: LaTeX와 기술 글쓰기
   sort-ui: false
   filter-ui: false
 ---

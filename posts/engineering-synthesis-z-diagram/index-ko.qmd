@@ -5,8 +5,8 @@ author: 지광습
 date: '2026-11-30'
 lang: ko
 categories:
-- 공학 이야기
-- 디지털전환과 AI
+- 공학교육과 공학 이야기
+- 공학 AI와 디지털전환
 description: Biot가 이야기한 공학적 종합은 AI 시대에 어떤 의미를 가질까? 계산역학, 해상풍력 연구, 건설기준 디지털화에서 전문지식을 연결하는 엔지니어의 역할을 생각한다.
 image: Fig02.png
 keywords:

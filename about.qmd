@@ -99,7 +99,7 @@ That continuity is important to me. The mechanics used in research is not fundam
 
 The purpose of the Z Diagram is therefore not to provide another formula to memorize. It is to provide a **map for deciding where you are in a mechanics problem, where you need to go, and which physical relationship takes you there.**
 
-### LaTeX & Writing
+### LaTeX & Technical Writing
 
 Research also has to be communicated.
 

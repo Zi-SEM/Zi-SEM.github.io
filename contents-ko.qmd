@@ -1,0 +1,24 @@
+---
+title: 전체 게시물
+lang: ko
+listing:
+  contents: posts/*/index-ko.qmd
+  type: default
+  sort: date desc
+  categories: true
+  sort-ui: true
+  filter-ui: true
+  page-size: 20
+  fields:
+  - image
+  - title
+  - subtitle
+  - description
+  - author
+---
+
+::: {.language-switch}
+[English](contents.qmd) | **한글**
+:::
+
+분류와 검색을 이용해 Zi-SEM의 공학 지식 및 연구 글을 찾을 수 있습니다.

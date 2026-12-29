@@ -4,11 +4,12 @@ subtitle: "A mechanics-based introduction to mooring-line dynamics in the time d
 author: "Goangseup Zi"
 date: "2026-09-04"
 categories:
-  - Offshore & Ocean Engineering
-  - Engineering Mechanics
-  - Mooring
-  - Offshore Engineering
-  - Structural Dynamics
+- Offshore Wind & Ocean Engineering
+- Ocean Engineering
+- Engineering Mechanics
+- Mooring
+- Offshore Engineering
+- Structural Dynamics
 image: Fig01.png
 keywords:
   - mooring line dynamics

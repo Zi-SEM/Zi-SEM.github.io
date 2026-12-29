@@ -4,11 +4,12 @@ subtitle: "중요한 것은 부유체가 얼마나 많이 움직이는가가 아
 author: "지광습"
 date: "2026-09-02"
 categories:
-  - 연구와 기술
-  - 해양구조물과 해상풍력
-  - Wave Energy
-  - Offshore Engineering
-  - Structural Dynamics
+- 연구와 기술
+- 해상풍력과 해양공학
+- 해양공학
+- Wave Energy
+- Offshore Engineering
+- Structural Dynamics
 description: "연안 진동암형 파력발전장치에서 파랑에 의한 국부 PTO 운동이 유압을 생성해서 전력으로 변환되는 과정을 역학적으로 설명한다."
 keywords:
   - 연안 파력발전

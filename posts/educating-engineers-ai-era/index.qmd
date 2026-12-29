@@ -5,8 +5,8 @@ author: Goangseup Zi
 date: '2026-11-30'
 lang: en
 categories:
-- Engineering Perspectives
-- Digital Transformation & AI
+- Engineering Education & Perspectives
+- Engineering AI & Digital Transformation
 description: What should universities teach when AI makes specialized knowledge and computational tools easier to
   access? A proposal for engineering education built on fundamentals, professional depth, integrated design, and
   verification.

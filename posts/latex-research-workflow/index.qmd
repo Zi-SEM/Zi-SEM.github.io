@@ -4,11 +4,11 @@ subtitle: "A long-term workflow built around a stable template, shared packages 
 author: "Goangseup Zi"
 date: "2026-09-03"
 categories:
-  - Beyond Engineering
-  - LaTeX & Writing
-  - Scientific Writing
-  - LaTeX
-  - BibTeX
+- Beyond Engineering
+- LaTeX & Technical Writing
+- Scientific Writing
+- LaTeX
+- BibTeX
 description: "A practical LaTeX research workflow built around a reusable template, shared commands, a master BibTeX database, persistent citation keys, and reusable technical content."
 keywords:
   - LaTeX research workflow

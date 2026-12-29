@@ -3,45 +3,42 @@ title: "Research & Innovation"
 toc: false
 page-layout: full
 listing:
-  - id: offshore
-    contents:
-      - "posts/*/index.qmd"
-    type: default
-    sort: "date desc"
-    include:
-      categories: "Offshore Wind Energy"
-    sort-ui: false
-    filter-ui: false
-
-  - id: digital
-    contents:
-      - "posts/*/index.qmd"
-    type: default
-    sort: "date desc"
-    include:
-      categories: "Digital Transformation & AI"
-    sort-ui: false
-    filter-ui: false
-
-  - id: concrete
-    contents:
-      - "posts/*/index.qmd"
-    type: default
-    sort: "date desc"
-    include:
-      categories: "Concrete & Materials"
-    sort-ui: false
-    filter-ui: false
-
-  - id: computational
-    contents:
-      - "posts/*/index.qmd"
-    type: default
-    sort: "date desc"
-    include:
-      categories: "Computational Mechanics & Fracture"
-    sort-ui: false
-    filter-ui: false
+- id: offshore
+  contents:
+  - posts/*/index.qmd
+  type: default
+  sort: date desc
+  include:
+    categories: Offshore Wind & Ocean Engineering
+  sort-ui: false
+  filter-ui: false
+- id: digital
+  contents:
+  - posts/*/index.qmd
+  type: default
+  sort: date desc
+  include:
+    categories: Engineering AI & Digital Transformation
+  sort-ui: false
+  filter-ui: false
+- id: concrete
+  contents:
+  - posts/*/index.qmd
+  type: default
+  sort: date desc
+  include:
+    categories: Concrete, Materials & Durability
+  sort-ui: false
+  filter-ui: false
+- id: computational
+  contents:
+  - posts/*/index.qmd
+  type: default
+  sort: date desc
+  include:
+    categories: Structural & Computational Mechanics
+  sort-ui: false
+  filter-ui: false
 ---
 
 <div class="language-switch">**English** | [한글](research-ko.qmd)</div>
@@ -52,7 +49,7 @@ Academic papers are necessarily compact and specialized. Important engineering i
 
 The articles are organized around four research directions.
 
-## Offshore Wind Energy
+## Offshore Wind & Ocean Engineering
 
 Fixed and floating offshore wind substructures, structural response, motion control, transportation and installation, new structural concepts, and engineering decision-making for offshore wind.
 
@@ -61,7 +58,7 @@ Fixed and floating offshore wind substructures, structural response, motion cont
 ::: {#offshore}
 :::
 
-## Digital Transformation & AI
+## Engineering AI & Digital Transformation
 
 Digital construction standards, machine-readable engineering knowledge, ontology, automatic compliance checking, BIM-linked applications, digital engineering examples, and AI-assisted engineering.
 
@@ -70,7 +67,7 @@ Digital construction standards, machine-readable engineering knowledge, ontology
 ::: {#digital}
 :::
 
-## Concrete & Materials
+## Concrete, Materials & Durability
 
 Concrete durability, coupled deterioration, reactive particles, industrial by-products, sustainable materials, and the mechanics connecting microstructure to engineering performance.
 
@@ -79,7 +76,7 @@ Concrete durability, coupled deterioration, reactive particles, industrial by-pr
 ::: {#concrete}
 :::
 
-## Computational Mechanics & Fracture
+## Structural & Computational Mechanics
 
 XFEM, XEFG, multiple cracks, alternative crack representations, multiscale fracture, and the broader lessons of enriched computational mechanics.
 

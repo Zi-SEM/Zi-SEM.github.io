@@ -4,7 +4,7 @@ subtitle: "Why physical systems, regulations and codes, and socio-knowledge syst
 author: "Goangseup Zi"
 date: "2026-10-26"
 categories:
-  - Digital Transformation & AI
+- Engineering AI & Digital Transformation
 keywords:
   - artificial intelligence in engineering
   - physical intelligence

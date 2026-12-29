@@ -5,7 +5,7 @@ author: 지광습
 date: '2026-12-06'
 lang: ko
 categories:
-  - 계산역학과 파괴
+- 구조역학과 계산역학
 description: "활성단층을 통과하는 터널의 대규모 모형실험을 통해 암반의 파괴와 분절 이음부가 하중 전달 경로를 어떻게 바꾸는지 살펴본다."
 image: Fig02.png
 keywords:

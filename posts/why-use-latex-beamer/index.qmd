@@ -4,11 +4,11 @@ subtitle: "A reusable presentation system for equations, figures, mechanics, and
 author: "Goangseup Zi"
 date: "2026-09-04"
 categories:
-  - Beyond Engineering
-  - LaTeX & Writing
-  - LaTeX
-  - Beamer
-  - Engineering Education
+- Beyond Engineering
+- LaTeX & Technical Writing
+- LaTeX
+- Beamer
+- Engineering Education
 image: Fig01.png
 description: "Why use LaTeX Beamer for engineering lectures? This article explains a reusable presentation workflow for equations, mechanics, TikZ figures, notation, and technical reasoning, and why persistent technical source is more valuable than isolated slides."
 keywords:

@@ -4,9 +4,9 @@ subtitle: "Why reliable engineering AI begins with restructuring the knowledge, 
 author: "Goangseup Zi"
 date: "2026-06-26"
 categories:
-  - Research & Innovation
-  - Digital Transformation & AI
-  - Digital Construction Standards
+- Research & Innovation
+- Engineering AI & Digital Transformation
+- Digital Construction Standards
 keywords:
   - "digital construction standards"
   - "construction standards"

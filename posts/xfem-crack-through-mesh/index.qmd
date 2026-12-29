@@ -4,10 +4,11 @@ subtitle: "The approximation space—not the element boundary—is given the inf
 author: "Goangseup Zi"
 date: "2026-09-04"
 categories:
-  - Research & Innovation
-  - Computational Mechanics & Fracture
-  - Computational Fracture
-  - XFEM
+- Research & Innovation
+- Structural & Computational Mechanics
+- Computational Fracture
+- XFEM
+- Fracture Mechanics
 keywords:
   - "XFEM"
   - "extended finite element method"

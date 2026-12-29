@@ -4,12 +4,13 @@ subtitle: "변위공간 확충에서부터  phantom node, cracking particle, per
 author: "지광습"
 date: "2026-09-04"
 categories:
-  - 연구와 기술
-  - 계산역학과 파괴
-  - Computational Fracture
-  - XFEM
-  - Phase Field
-  - Peridynamics
+- 연구와 기술
+- 구조역학과 계산역학
+- Computational Fracture
+- XFEM
+- Phase Field
+- Peridynamics
+- 파괴역학
 keywords:
   - "파괴역학"
   - "계산파괴역학"

@@ -4,11 +4,11 @@ subtitle: "수식, 그림, 역학적 추론을 재사용할 수 있는 기술 �
 author: "지광습"
 date: "2026-09-04"
 categories:
-  - LaTeX와 글쓰기
-  - 공학 밖의 이야기
-  - LaTeX
-  - Beamer
-  - Engineering Education
+- LaTeX와 기술 글쓰기
+- 공학 밖의 이야기
+- LaTeX
+- Beamer
+- Engineering Education
 image: Fig01.png
 description: "공학 강의에서 LaTeX Beamer를 계속 사용하는 이유는 예쁜 슬라이드 때문이 아니다. 수식, 기호, TikZ 그림, 역학적 유도와 참고문헌을 연구와 교육 사이에서 재사용할 수 있는 지속적인 기술문서 시스템을 만드는 방법을 설명한다."
 keywords:

@@ -4,12 +4,13 @@ subtitle: "요소의 확충에서 XEFG까지: 입자와 영향영역으로 근�
 author: "지광습"
 date: "2026-09-04"
 categories:
-  - 연구와 기술
-  - 계산역학과 파괴
-  - Computational Fracture
-  - XEFG
-  - XFEM
-  - Meshfree Methods
+- 연구와 기술
+- 구조역학과 계산역학
+- Computational Fracture
+- XEFG
+- XFEM
+- Meshfree Methods
+- 파괴역학
 keywords:
   - "확장무요소법"
   - "XEFG"

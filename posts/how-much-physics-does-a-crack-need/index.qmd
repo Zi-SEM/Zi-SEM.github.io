@@ -4,10 +4,11 @@ subtitle: "Why multiscale fracture should spend detailed physics only where frac
 author: "Goangseup Zi"
 date: 2026-09-04
 categories:
-  - Research & Innovation
-  - Computational Mechanics & Fracture
-  - Computational Fracture
-  - Multiscale Mechanics
+- Research & Innovation
+- Structural & Computational Mechanics
+- Computational Fracture
+- Multiscale Mechanics
+- Fracture Mechanics
 keywords:
   - "computational fracture mechanics"
   - "fracture mechanics"

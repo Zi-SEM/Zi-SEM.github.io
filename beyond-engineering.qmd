@@ -17,7 +17,7 @@ listing:
 
 People, tennis, academic writing, LaTeX, and the practical tools and experiences surrounding engineering.
 
-### LaTeX & Writing
+### LaTeX & Technical Writing
 
 [Browse the existing series](latex-writing.qmd)
 

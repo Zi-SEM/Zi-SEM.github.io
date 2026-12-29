@@ -4,7 +4,9 @@ subtitle: "Engineering design, flexible port use, and industrial infrastructure 
 author: "Goangseup Zi"
 date: "2026-12-08"
 lang: en
-categories: [Offshore Wind Energy]
+categories:
+- Offshore Wind & Ocean Engineering
+
 description: "Why offshore wind ports need differentiated heavy-load design, flexible terminal use, separate installation and maintenance functions, and a broader industrial infrastructure strategy, and early coordination of port use throughout project development to support viable private investment."
 image: Fig01.png
 keywords: [offshore wind ports, offshore wind marshalling ports, installation port infrastructure, port investment, heavy lift quay, quay bearing capacity, offshore wind installation logistics, wind turbine installation vessels, WTIV, staging area, SPMT, roll-on roll-off, offshore wind supply chain, offshore wind port planning, private infrastructure investment, offshore wind Korea, port risk allocation, offshore wind O&M ports, crane ground bearing pressure, localized quay reinforcement, port repurposing, multi-use terminals, offshore wind industrial clusters, offshore wind port procurement, project delivery chain, port capacity reservation, public port infrastructure, public private investment in ports, port benefit cost analysis, port use rights]

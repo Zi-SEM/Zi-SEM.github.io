@@ -4,9 +4,9 @@ subtitle: "더 좋은 프롬프트보다, 더 필요한 것은 건설기준 지�
 author: "지광습"
 date: "2026-06-26"
 categories:
-  - 연구와 기술
-  - 디지털전환과 AI
-  - Digital Construction Standards
+- 연구와 기술
+- 공학 AI와 디지털전환
+- Digital Construction Standards
 lang: ko
 keywords:
   - "디지털 건설기준"

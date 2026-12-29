@@ -4,12 +4,13 @@ subtitle: "어려운 것은 하나의 균열경로가 아니라 서로 상호작
 author: "지광습"
 date: "2026-09-04"
 categories:
-  - 연구와 기술
-  - 계산역학과 파괴
-  - Computational Fracture
-  - XFEM
-  - XEFG
-  - Fatigue
+- 연구와 기술
+- 구조역학과 계산역학
+- Computational Fracture
+- XFEM
+- XEFG
+- Fatigue
+- 파괴역학
 keywords:
   - "다중균열"
   - "다중균열 성장"

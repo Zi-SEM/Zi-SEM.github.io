@@ -1,15 +1,21 @@
 ---
-title: 콘크리트와 재료
+title: 콘크리트·재료와 내구성
+
 lang: ko
 toc: false
 listing:
   contents:
-    - "../posts/*/index-ko.qmd"
+  - ../posts/*/index-ko.qmd
   type: default
-  fields: [image, title, subtitle, description, author]
-  sort: "date desc"
+  fields:
+  - image
+  - title
+  - subtitle
+  - description
+  - author
+  sort: date desc
   include:
-    categories: "콘크리트와 재료"
+    categories: 콘크리트·재료와 내구성
   sort-ui: false
   filter-ui: false
 ---

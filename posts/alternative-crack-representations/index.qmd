@@ -4,12 +4,13 @@ subtitle: "From enriched approximation spaces to phantom nodes, cracking particl
 author: "Goangseup Zi"
 date: "2026-09-04"
 categories:
-  - Research & Innovation
-  - Computational Mechanics & Fracture
-  - Computational Fracture
-  - XFEM
-  - Phase Field
-  - Peridynamics
+- Research & Innovation
+- Structural & Computational Mechanics
+- Computational Fracture
+- XFEM
+- Phase Field
+- Peridynamics
+- Fracture Mechanics
 keywords:
   - "fracture mechanics"
   - "computational fracture mechanics"

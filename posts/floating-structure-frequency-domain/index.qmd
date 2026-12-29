@@ -4,11 +4,12 @@ subtitle: "Why the surrounding water becomes part of the dynamic system once the
 author: "Goangseup Zi"
 date: "2026-09-04"
 categories:
-  - Offshore & Ocean Engineering
-  - Engineering Mechanics
-  - Fluid-Structure Interaction
-  - Offshore Engineering
-  - Hydroelasticity
+- Offshore Wind & Ocean Engineering
+- Ocean Engineering
+- Engineering Mechanics
+- Fluid-Structure Interaction
+- Offshore Engineering
+- Hydroelasticity
 image: Fig01.png
 keywords:
   - floating structure frequency domain

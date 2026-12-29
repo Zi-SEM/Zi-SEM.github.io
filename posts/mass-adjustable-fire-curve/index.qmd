@@ -5,7 +5,10 @@ author: "Goangseup Zi"
 date: "2026-12-24"
 lang: en
 description: "When combustible masses differ from reference test conditions or exceed calorimeter capacity, an energy-constrained fire curve provides an alternative input for preliminary structural fire risk assessment."
-categories: ["Computational Mechanics & Fracture", "Concrete & Materials"]
+categories:
+- Structural & Computational Mechanics
+- Concrete, Materials & Durability
+
 image: Fig02.png
 keywords:
   - heat release rate

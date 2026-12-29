@@ -7,8 +7,8 @@ date: 2026-10-15
 date-modified: 2026-10-15
 lang: en
 categories:
-  - "Engineering Perspectives"
-  - "Offshore Wind Energy"
+- Engineering Education & Perspectives
+- Offshore Wind & Ocean Engineering
 keywords:
   - "offshore wind construction contracts"
   - "offshore wind installation vessel financing"

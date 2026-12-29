@@ -1,0 +1,18 @@
+---
+title: All posts
+lang: en
+listing:
+  contents: posts/*/index.qmd
+  type: default
+  sort: date desc
+  categories: true
+  sort-ui: true
+  filter-ui: true
+  page-size: 20
+---
+
+::: {.language-switch}
+**English** | [한글](contents-ko.qmd)
+:::
+
+Browse Zi-SEM's research, engineering and educational articles by topic, or use the listing search.

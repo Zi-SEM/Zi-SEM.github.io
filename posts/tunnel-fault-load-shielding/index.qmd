@@ -5,7 +5,7 @@ author: Goangseup Zi
 date: '2026-12-06'
 lang: en
 categories:
-  - Computational Mechanics & Fracture
+- Structural & Computational Mechanics
 description: "Large-scale fault rupture experiments reveal how rock fracturing and tunnel joints redirect loads, localize damage, and unload segments away from the slip surface."
 image: Fig02.png
 keywords:

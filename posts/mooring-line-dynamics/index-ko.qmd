@@ -4,11 +4,12 @@ subtitle: "시간영역에서 이해하는 계류선 동역학의 구조역학�
 author: "지광습"
 date: "2026-09-04"
 categories:
-  - 해양구조물과 해상풍력
-  - 공학역학
-  - Mooring
-  - Offshore Engineering
-  - Structural Dynamics
+- 해상풍력과 해양공학
+- 해양공학
+- 공학역학
+- Mooring
+- Offshore Engineering
+- Structural Dynamics
 image: Fig01.png
 keywords:
   - 계류선 동역학

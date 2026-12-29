@@ -4,12 +4,12 @@ subtitle: "Why correlated criteria can distort engineering decisions—and how f
 author: "Goangseup Zi"
 date: "2026-08-30"
 categories:
-  - Offshore & Ocean Engineering
-  - Research & Innovation
-  - Offshore Wind Energy
-  - Decision Making
-  - EFA
-  - AHP
+- Ocean Engineering
+- Research & Innovation
+- Offshore Wind & Ocean Engineering
+- Decision Making
+- EFA
+- AHP
 description: "A practical explanation of how correlated evaluation criteria can bias multicriteria engineering decisions, and how an integrated EFA–AHP framework can reduce redundancy and improve decision reliability."
 keywords:
   - multicriteria decision making

@@ -1,12 +1,13 @@
 ---
-title: "Concrete & Materials"
+title: Concrete, Materials & Durability
+
 listing:
   contents:
-    - "../posts/*/index.qmd"
+  - ../posts/*/index.qmd
   type: default
-  sort: "date desc"
+  sort: date desc
   include:
-    categories: "Concrete & Materials"
+    categories: Concrete, Materials & Durability
   sort-ui: false
   filter-ui: false
 toc: false

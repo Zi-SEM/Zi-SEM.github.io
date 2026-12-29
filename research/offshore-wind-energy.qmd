@@ -1,12 +1,13 @@
 ---
-title: "Offshore Wind Energy"
+title: Offshore Wind & Ocean Engineering
+
 listing:
   contents:
-    - "../posts/*/index.qmd"
+  - ../posts/*/index.qmd
   type: default
-  sort: "date desc"
+  sort: date desc
   include:
-    categories: "Offshore Wind Energy"
+    categories: Offshore Wind & Ocean Engineering
   sort-ui: false
   filter-ui: false
 toc: false
@@ -18,6 +19,6 @@ Fixed and floating offshore wind energy substructures are studied through struct
 
 The common question is not only whether an offshore system works, but **why its structural and physical behavior makes engineering sense**.
 
-Related: [Offshore & Ocean Engineering](offshore-ocean-engineering.qmd), including wave-energy research.
+Related: [Ocean Engineering](offshore-ocean-engineering.qmd), including wave-energy research.
 
 ## Articles in this category

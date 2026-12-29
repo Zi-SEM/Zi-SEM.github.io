@@ -5,8 +5,8 @@ author: Goangseup Zi
 date: '2026-11-30'
 lang: en
 categories:
-- Engineering Perspectives
-- Digital Transformation & AI
+- Engineering Education & Perspectives
+- Engineering AI & Digital Transformation
 description: Technological revolutions reorganize who does the work, how specialized knowledge is connected, and
   where value is created. AI offers new possibilities for reintegrating specialized capabilities.
 image: Fig01.png

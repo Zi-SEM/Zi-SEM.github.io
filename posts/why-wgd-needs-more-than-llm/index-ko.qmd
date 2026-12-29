@@ -4,8 +4,8 @@ subtitle: "LLM의 작동 원리에서 RuleUnit, Ontology, Knowledge Graph와 WGD
 author: "지광습"
 date: "2026-09-26"
 categories:
-  - 연구와 기술
-  - 디지털전환과 AI
+- 연구와 기술
+- 공학 AI와 디지털전환
 keywords:
   - "디지털 건설기준"
   - "건설기준 디지털화"

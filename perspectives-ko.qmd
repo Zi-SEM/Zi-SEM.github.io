@@ -1,15 +1,21 @@
 ---
-title: "공학 이야기"
+title: 공학교육과 공학 이야기
+
 lang: ko
 toc: false
 listing:
   contents:
-    - "posts/*/index-ko.qmd"
+  - posts/*/index-ko.qmd
   type: default
-  fields: [image, title, subtitle, description, author]
-  sort: "date desc"
+  fields:
+  - image
+  - title
+  - subtitle
+  - description
+  - author
+  sort: date desc
   include:
-    categories: "공학 이야기"
+    categories: 공학교육과 공학 이야기
   sort-ui: false
   filter-ui: false
 ---

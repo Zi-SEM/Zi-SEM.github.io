@@ -1,12 +1,13 @@
 ---
-title: "LaTeX & Writing"
+title: LaTeX & Technical Writing
+
 listing:
   contents:
-    - "posts/*/index.qmd"
+  - posts/*/index.qmd
   type: default
-  sort: "date desc"
+  sort: date desc
   include:
-    categories: "LaTeX & Writing"
+    categories: LaTeX & Technical Writing
   sort-ui: false
   filter-ui: false
 toc: false
