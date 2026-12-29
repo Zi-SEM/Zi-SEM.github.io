@@ -67,12 +67,16 @@ The mass-scaling relationships are empirical, however, and other combustible typ
 
 The engineering lesson is not that every detail of combustion must be simulated explicitly, but that an efficient model must retain the relevant physical constraints.
 
-The mathematical formulation, material-specific calibration, experimental comparisons and large-scale FDS results are presented in the forthcoming paper.
+The mathematical formulation, material-specific calibration, experimental comparisons and large-scale FDS results are presented in the paper, now in press.
+
+## Research presentation
+
+[Watch the English presentation on YouTube](https://youtu.be/hyNtfCNWdlM).
 
 ## Original research
 
-Lee, O., Lee, T., Lee, H., and Zi, G. (2027). “Mass-adjustable normalized fire curve based on heat conservation.” *Case Studies in Thermal Engineering* (Elsevier), forthcoming.
+Lee, O., Lee, T., Lee, H., and Zi, G. (2027). “[Mass-adjustable normalized fire curve based on heat conservation](https://doi.org/10.1016/j.csite.2026.108840).” *Case Studies in Thermal Engineering* (Elsevier), in press.
 
-The paper is currently in production. The figures are excerpted from the manuscript.
+DOI: [10.1016/j.csite.2026.108840](https://doi.org/10.1016/j.csite.2026.108840). The paper is currently in press. The figures are excerpted from the paper.
 
 Related reading: [How Much Physics Does a Crack Really Need?](../how-much-physics-does-a-crack-need/index.qmd)
