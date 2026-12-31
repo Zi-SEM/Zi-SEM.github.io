@@ -1,0 +1,130 @@
+---
+title: "The Mechanics of Love"
+subtitle: "How does a circle become a heart?"
+author: Goangseup Zi
+date: '2026-12-31'
+lang: en
+categories:
+- Beyond Engineering
+description: "A heart-shaped curve viewed through continuum mechanics: area-preserving deformation, symmetry, and a singular displacement gradient."
+image: IMG_3436.png
+keywords:
+- heart curve equation
+- circle to heart transformation
+- continuum mechanics
+- deformation gradient
+- area-preserving deformation
+- nonuniform shear
+- symmetry breaking
+- kinematic singularity
+toc: false
+---
+
+<div class="language-switch">**English** | [한글](index-ko.qmd)</div>
+
+Here is an interesting equation.
+
+$$
+x^2+\left(y-\sqrt[3]{x^2}\right)^2=1
+$$
+
+Plot it, and out comes the familiar heart shape. The same equation is listed in [Wolfram MathWorld](https://mathworld.wolfram.com/HeartCurve.html) and was already discussed online in 2013.
+
+Having spent much of my career studying mechanics, I find myself thinking about deformation even when looking at a heart. Perhaps it is an occupational habit.
+
+## From a circle to a heart
+
+Consider a unit disk with the boundary
+
+$$
+X^2+Y^2=1.
+$$
+
+Give every material point $(X,Y)$ in the disk the following displacement:
+
+$$
+u_x=0,\qquad u_y=|X|^{2/3}.
+$$
+
+Its new coordinates are $x=X$ and $y=Y+|X|^{2/3}$. This is a nonuniform shear: the points move vertically by an amount that depends on their horizontal position. To see how the heart develops, introduce a parameter $0\leq\lambda\leq1$ and write
+
+$$
+x=X,\qquad y=Y+\lambda|X|^{2/3}.
+$$
+
+Figure @fig-circle-heart shows the transformation from the original disk to the heart. Notice that vertical material lines remain vertical while horizontal lines bend.
+
+![From a circle to a heart by a prescribed shear deformation. The material grid distorts, but the area remains $\pi$ at every stage. The highlighted material cell also retains its area. The diagram is calculated directly from the mapping, not from a finite element analysis.](IMG_3436.png){#fig-circle-heart}
+
+The deformation gradient in continuum mechanics is $\mathbf F=\partial(x,y)/\partial(X,Y)$. At $\lambda=1$, for $X\ne0$, it becomes
+
+$$
+\mathbf F=
+\begin{bmatrix}
+1&0\\
+\dfrac{2}{3}\operatorname{sgn}(X)|X|^{-1/3}&1
+\end{bmatrix}.
+$$
+
+Interestingly, its determinant is unity wherever the gradient is defined:
+
+$$
+J=\det\mathbf F=1.
+$$
+
+The same holds for every intermediate value of $\lambda$ away from the centerline. In fact, the vertical distance between the upper and lower boundaries is unchanged at each $x$:
+
+$$
+A_\lambda=\int_{-1}^{1}2\sqrt{1-x^2}\,dx=\pi.
+$$
+
+The area is preserved even though the shape changes considerably. The direct integral also establishes this result despite the undefined gradient on the centerline for $\lambda>0$.
+
+People change a great deal after meeting someone and living together for many years. But changing and losing something of oneself seem to be rather different matters.
+
+## Symmetry and direction
+
+A circle looks the same after any rotation. It has no preferred direction.
+
+The heart is different. Reflection symmetry about its vertical axis is retained, but its rotational symmetry is lost. There is now a distinct top and bottom.
+
+The shape has acquired a preferred direction in exchange for some of its symmetry. Perhaps something similar happens when two people live together. Directions that would have mattered little when living alone begin to matter.
+
+## A singularity in the heart
+
+As someone who works in fracture mechanics, I am also drawn to the notch at the top and the sharp tip at the bottom of the heart.
+
+From the displacement field,
+
+$$
+\left|\frac{\partial u_y}{\partial X}\right|
+=\frac{2}{3}|X|^{-1/3},\qquad X\ne0.
+$$
+
+This quantity grows without bound as $X$ approaches zero. The singularity of the displacement gradient occurs along the entire centerline, not just at the two cusps on the boundary.
+
+The area remains unchanged, yet a local measure of deformation becomes arbitrarily large. In structural mechanics, global behavior alone is not enough to tell us what happens locally.
+
+Something similar seems to happen in human relationships. A remark that would mean little coming from a stranger can be surprisingly painful when it comes from someone close to us.
+
+The heart here is a prescribed geometric transformation, not a solution obtained from equilibrium and a material law. We cannot infer a stress singularity or fracture from this displacement field alone. In real materials, there are physical mechanisms that may relieve excessive local deformation. Perhaps consideration for one another plays a comparable role in human relationships.
+
+## Deformation and preservation
+
+In mechanics, what is preserved during a deformation can be just as important as how the body deforms.
+
+The circle and the heart are quite different geometrically. Yet the mapping is one-to-one, and the area remains exactly the same.
+
+When people live together for many years, there are things that need to change and things that need not change at all.
+
+If love is about building a new relationship while retaining one's individuality, rather than making the other person a copy of oneself, this geometric transformation seems a rather good analogy.
+
+On the last day of 2026, I found myself thinking about love through a mathematical equation.
+
+## Further reading
+
+- Eric W. Weisstein, [Heart Curve](https://mathworld.wolfram.com/HeartCurve.html), *Wolfram MathWorld*. The equation used here is Eq. (2). This is a reference for the curve, not proof of its original authorship.
+- itchyny (2013), [美しすぎるハートの数式](https://itchyny.hatenablog.com/entry/20130214/1360847516), February 14.
+- Bradley University Fall 2018 Calculus I, [A heart shaped curve and implicit differentiation](https://bradleyfallcalculus2018.wordpress.com/2018/09/25/a-heart-shaped-curve-and-implicit-differentiation/), September 25, 2018.
+- Allan F. Bower, *Applied Mechanics of Solids*, [Section 2.2: Mathematical Description of Shape Changes](https://solidmechanics.org/Text/Chapter2_2/Chapter2_2.htm).
+- Zi-SEM, [Engineering Mechanics](../../mechanics.qmd).
