@@ -471,23 +471,31 @@ And all three evolve together.
 The element external-force vector combines concentrated loads with gravity, buoyancy, and drag:
 
 $$
+\begin{aligned}
 \mathbf f_I^{e,\mathrm{ext}}
-=
-\mathbf I_{IK}\mathbf F_K
-+
+&=\mathbf I_{IK}\mathbf F_K\\
+&\quad+
 \frac{L_e}{2}
 \int_{-1}^{+1}
-N_I
+N_I(1+\varepsilon)
 \left(
-\mathbf f_g
-+
-\mathbf f_b
-+
-\mathbf f_{dn}
-+
-\mathbf f_{dt}
+\mathbf f_g+\mathbf f_b
++\mathbf f_{dn}+\mathbf f_{dt}
 \right)d\xi.
+\end{aligned}
 $$
+
+Here, $L_e$ denotes the reference element length. Since the
+distributed forces are defined per unit current length, the
+integration measure is given by
+
+$$
+dS^*=(1+\varepsilon)dS
+=(1+\varepsilon)\frac{L_e}{2}d\xi.
+$$
+
+The stretch factor therefore accounts for the change in the
+element length during deformation.
 
 For the two-node linear element used in the note, strain is constant within an element.
 
@@ -585,6 +593,842 @@ The important point for this article is not the particular integration scheme.
 It is what must be updated during integration.
 
 > **The dynamic state of the line must be reconstructed repeatedly because geometry, tension, and hydrodynamic loading depend on that state.**
+
+## Consistent linearization and Newton–Raphson iteration
+
+What happens if the corrected position changes the forces used to calculate it? The following extension enforces equilibrium at the end of the step. It does not establish which iteration KS-WIND or the examples below used.
+
+We take $\beta>0$, $\Delta t>0$ and a taut, linearly elastic line with positive stretch. We assume a differentiable water velocity field and differentiable strain-dependent drag coefficients. The displacement formulation below excludes the central-difference case.
+
+The governing equation of a mooring line is nonlinear for two
+principal reasons. The internal resistance depends on the
+current geometry, while hydrodynamic drag depends on both the
+current geometry and the relative velocity between the line
+and the surrounding water.
+
+An implicit time-integration scheme therefore requires the
+solution of a nonlinear system of algebraic equations at each
+time step.
+
+### Why do we need another stiffness matrix?
+
+Recall the element stiffness matrix introduced earlier:
+
+$$
+K_{IJ}^{e}
+=
+\int_{L_e}
+\frac{dN_I}{dS}
+EA\frac{\varepsilon}{1+\varepsilon}
+\frac{dN_J}{dS}\,dS.
+$$
+
+The corresponding internal-force vector is
+
+$$
+\mathbf f_I^{e,\mathrm{int}}
+=
+K_{IJ}^{e}\mathbf r_J.
+$$
+
+This expression correctly represents the internal force at
+the current configuration.
+
+However, the stiffness matrix itself depends on the current
+nodal positions through the axial strain.
+
+Consequently, its variation gives
+
+$$
+\delta\mathbf f_I^{e,\mathrm{int}}
+=
+K_{IJ}^{e}\delta\mathbf r_J
++
+\delta K_{IJ}^{e}\mathbf r_J.
+$$
+
+The second contribution represents the change in the
+configuration-dependent stiffness matrix.
+
+Both contributions must be included when constructing the
+consistent tangent stiffness matrix for Newton–Raphson iteration.
+
+### Consistent linearization of the internal force
+
+For convenience, introduce
+
+$$
+\mathbf a
+=
+\frac{\partial\mathbf r}{\partial S},
+\qquad
+\lambda=1+\varepsilon=\|\mathbf a\|.
+$$
+
+The unit tangent vector is
+
+$$
+\mathbf n_t=\frac{\mathbf a}{\lambda}.
+$$
+
+The axial force vector becomes
+
+$$
+\mathbf T
+=
+EA\varepsilon\mathbf n_t
+=
+EA\left(1-\frac{1}{\lambda}\right)\mathbf a.
+$$
+
+The variation of the stretch ratio is
+
+$$
+\delta\lambda
+=
+\mathbf n_t\cdot\delta\mathbf a.
+$$
+
+Similarly, the variation of the unit tangent vector is
+
+$$
+\delta\mathbf n_t
+=
+\frac{1}{\lambda}
+\left(
+\mathbf I-\mathbf n_t\otimes\mathbf n_t
+\right)
+\delta\mathbf a.
+$$
+
+Taking the variation of the axial force vector,
+
+$$
+\delta\mathbf T
+=
+EA\left(
+\delta\varepsilon\,\mathbf n_t
++
+\varepsilon\,\delta\mathbf n_t
+\right).
+$$
+
+Substitution gives
+
+$$
+\begin{aligned}
+\delta\mathbf T
+=
+EA\Bigg[
+&\mathbf n_t\otimes\mathbf n_t\\
+&+
+\frac{\varepsilon}{1+\varepsilon}
+\left(
+\mathbf I-\mathbf n_t\otimes\mathbf n_t
+\right)
+\Bigg]\delta\mathbf a.
+\end{aligned}
+$$
+
+Introducing the tangent constitutive tensor,
+
+$$
+\boxed{
+\mathbf D
+=
+\frac{EA}{1+\varepsilon}
+\left(
+\varepsilon\mathbf I+
+\mathbf n_t\otimes\mathbf n_t
+\right),
+}
+$$
+
+we obtain
+
+$$
+\delta\mathbf T
+=
+\mathbf D
+\frac{\partial\delta\mathbf r}{\partial S}.
+$$
+
+Since the element internal-force vector is
+
+$$
+\mathbf f_I^{e,\mathrm{int}}
+=
+\int_{L_e}
+\frac{dN_I}{dS}\mathbf T\,dS,
+$$
+
+its consistent linearization gives
+
+$$
+\delta\mathbf f_I^{e,\mathrm{int}}
+=
+\mathbf K_{T,IJ}^{e}\delta\mathbf r_J,
+$$
+
+where
+
+$$
+\boxed{
+\mathbf K_{T,IJ}^{e}
+=
+\int_{L_e}
+\frac{dN_I}{dS}
+\mathbf D
+\frac{dN_J}{dS}\,dS.
+}
+$$
+
+Alternatively, the consistent tangent stiffness matrix can be
+expressed directly in terms of the previously introduced
+stiffness matrix:
+
+$$
+\begin{aligned}
+\mathbf K_{T,IJ}^{e}
+={}&K_{IJ}^{e}\mathbf I\\
+&+\int_{L_e}
+\frac{dN_I}{dS}
+\frac{EA}{1+\varepsilon}
+(\mathbf n_t\otimes\mathbf n_t)
+\frac{dN_J}{dS}\,dS.
+\end{aligned}
+$$
+
+The second term is the additional contribution arising from
+the configuration dependence of the original stiffness matrix.
+
+For the two-node linear element with constant $EA$, the tangent stiffness matrix
+reduces to
+
+$$
+\boxed{
+\mathbf K_T^e
+=
+\frac{1}{L_e}
+\begin{bmatrix}
+\mathbf D&-\mathbf D\\
+-\mathbf D&\mathbf D
+\end{bmatrix}.
+}
+$$
+
+### Physical interpretation of the tangent stiffness
+
+The tangent constitutive tensor may also be decomposed as
+
+$$
+\mathbf D
+=
+\mathbf D_{\mathrm{mat}}
++
+\mathbf D_{\mathrm{geo}},
+$$
+
+where
+
+$$
+\mathbf D_{\mathrm{mat}}
+=
+EA\mathbf n_t\otimes\mathbf n_t,
+$$
+
+and
+
+$$
+\mathbf D_{\mathrm{geo}}
+=
+\frac{T}{1+\varepsilon}
+\left(
+\mathbf I-\mathbf n_t\otimes\mathbf n_t
+\right).
+$$
+
+Here, $T=EA\varepsilon$ denotes the magnitude of the tensile
+force in the taut regime.
+
+The first contribution represents resistance to axial
+extension. The second contribution represents resistance
+to transverse displacement generated by the existing tension.
+
+Consider a cable approaching its unstretched configuration
+from the tensile side:
+
+$$
+\varepsilon\rightarrow0^+.
+$$
+
+The original configuration-dependent stiffness matrix
+approaches zero:
+
+$$
+K_{IJ}^{e}\rightarrow0.
+$$
+
+However, the tangent constitutive tensor approaches
+
+$$
+\mathbf D
+\rightarrow
+EA\mathbf n_t\otimes\mathbf n_t.
+$$
+
+This result has a simple mechanical interpretation.
+
+An initially unstretched cable possesses axial stiffness
+against further elongation, while its first-order transverse
+stiffness vanishes in the absence of tension.
+
+This limiting case illustrates why the distinction between
+the internal-force representation and its consistent tangent
+is important.
+
+### Consistent linearization of hydrodynamic drag
+
+The hydrodynamic forces also contribute to the Jacobian
+matrix because they depend on the relative velocity and
+the orientation of the mooring line.
+
+Introduce the tangential and normal projection tensors:
+
+$$
+\mathbf P_t=\mathbf n_t\otimes\mathbf n_t,
+$$
+
+$$
+\mathbf P_n=\mathbf I-\mathbf P_t.
+$$
+
+The relative velocity is defined by
+
+$$
+\mathbf v_r
+=
+\dot{\mathbf r}-\mathbf v_w(\mathbf r,t).
+$$
+
+Its tangential and normal components are
+
+$$
+\mathbf v_{rt}=\mathbf P_t\mathbf v_r,
+\qquad
+\mathbf v_{rn}=\mathbf P_n\mathbf v_r.
+$$
+
+Using the drag coefficients introduced earlier, the drag
+force per unit reference length is
+
+$$
+\begin{aligned}
+\mathbf f_{0,d}
+&=(1+\varepsilon)
+(\mathbf f_{dn}+\mathbf f_{dt})\\
+&=-B_{wn}(\varepsilon)
+\|\mathbf v_{rn}\|\mathbf v_{rn}\\
+&\quad-B_{wt}(\varepsilon)
+\|\mathbf v_{rt}\|\mathbf v_{rt}.
+\end{aligned}
+$$
+
+For compactness, introduce
+
+$$
+\mathbf g(\mathbf v)=\|\mathbf v\|\mathbf v.
+$$
+
+Its derivative is
+
+$$
+\boxed{
+\mathbf H(\mathbf v)
+=
+\|\mathbf v\|\mathbf I+
+\frac{\mathbf v\otimes\mathbf v}{\|\mathbf v\|}
+}
+$$
+
+for $\|\mathbf v\|>0$, with
+
+$$
+\mathbf H(\mathbf 0)=\mathbf 0.
+$$
+
+The latter condition follows from the limiting derivative
+and avoids division by zero in numerical implementation.
+
+#### Velocity-dependent contribution
+
+Holding the current configuration fixed,
+
+$$
+\delta\mathbf v_{rn}
+=
+\mathbf P_n\delta\dot{\mathbf r},
+$$
+
+$$
+\delta\mathbf v_{rt}
+=
+\mathbf P_t\delta\dot{\mathbf r}.
+$$
+
+Therefore,
+
+$$
+\delta_{\dot{\mathbf r}}\mathbf f_{0,d}
+=
+-\mathbf C_d\delta\dot{\mathbf r},
+$$
+
+where
+
+$$
+\boxed{
+\begin{aligned}
+\mathbf C_d
+={}&B_{wn}\mathbf H(\mathbf v_{rn})\mathbf P_n\\
+&+B_{wt}\mathbf H(\mathbf v_{rt})\mathbf P_t.
+\end{aligned}
+}
+$$
+
+The corresponding element contribution is
+
+$$
+\boxed{
+\mathbf C_{d,IJ}^{e}
+=
+\int_{L_e}
+N_I\mathbf C_d N_J\,dS.
+}
+$$
+
+For nonnegative drag coefficients, this matrix is symmetric
+and positive semidefinite.
+
+This is consistent with the dissipative nature of hydrodynamic
+drag relative to the surrounding water.
+
+#### Configuration-dependent contribution
+
+The position dependence of the drag force originates from
+three mechanisms:
+
+1. The change in the local orientation of the mooring line.
+2. The spatial variation of the water velocity.
+3. The strain dependence of the drag coefficients.
+
+The variation of the projection tensors is
+
+$$
+\delta\mathbf P_t
+=
+\delta\mathbf n_t\otimes\mathbf n_t
++
+\mathbf n_t\otimes\delta\mathbf n_t,
+$$
+
+$$
+\delta\mathbf P_n=-\delta\mathbf P_t.
+$$
+
+At fixed structural velocity and time,
+
+$$
+\delta_{\mathbf r}\mathbf v_r
+=
+-(\nabla\mathbf v_w)\delta\mathbf r.
+$$
+
+Consequently,
+
+$$
+\begin{aligned}
+\delta_{\mathbf r}\mathbf v_{rn}
+={}&\delta\mathbf P_n\mathbf v_r\\
+&-\mathbf P_n(\nabla\mathbf v_w)
+\delta\mathbf r,
+\end{aligned}
+$$
+
+and
+
+$$
+\begin{aligned}
+\delta_{\mathbf r}\mathbf v_{rt}
+={}&\delta\mathbf P_t\mathbf v_r\\
+&-\mathbf P_t(\nabla\mathbf v_w)
+\delta\mathbf r.
+\end{aligned}
+$$
+
+The configuration-dependent variation of the distributed
+drag force is therefore
+
+$$
+\begin{aligned}
+\delta_{\mathbf r}\mathbf f_{0,d}
+={}&-B_{wn}'\delta\varepsilon
+\mathbf g(\mathbf v_{rn})\\
+&-B_{wt}'\delta\varepsilon
+\mathbf g(\mathbf v_{rt})\\
+&-B_{wn}\mathbf H(\mathbf v_{rn})
+\delta_{\mathbf r}\mathbf v_{rn}\\
+&-B_{wt}\mathbf H(\mathbf v_{rt})
+\delta_{\mathbf r}\mathbf v_{rt},
+\end{aligned}
+$$
+
+where
+
+$$
+B_{wn}'=\frac{dB_{wn}}{d\varepsilon},
+\qquad
+B_{wt}'=\frac{dB_{wt}}{d\varepsilon}.
+$$
+
+For finite-element implementation, substitute
+
+$$
+\delta\mathbf r=N_J\delta\mathbf r_J,
+$$
+
+$$
+\delta\varepsilon
+=
+\mathbf n_t\cdot
+\frac{dN_J}{dS}\delta\mathbf r_J,
+$$
+
+and
+
+$$
+\delta\mathbf n_t
+=
+\frac{\mathbf P_n}{1+\varepsilon}
+\frac{dN_J}{dS}\delta\mathbf r_J.
+$$
+
+The resulting element matrix is defined by
+
+$$
+\boxed{
+\mathbf K_{d,IJ}^{e}\delta\mathbf r_J
+=
+-\int_{L_e}
+N_I\delta_{\mathbf r}\mathbf f_{0,d}\,dS.
+}
+$$
+
+This matrix is generally nonsymmetric.
+
+If the water velocity is spatially uniform, its spatial
+gradient vanishes. Similarly, the derivatives of the drag
+coefficients vanish when the coefficients are independent
+of strain.
+
+The gravity and buoyancy force densities per unit reference
+length in the present formulation are independent of the
+configuration. They therefore make no contribution to the
+Jacobian under the stated assumptions.
+
+### Newton–Raphson iteration with the Newmark-beta method
+
+After spatial discretization, the governing equation is
+
+$$
+\mathbf M\ddot{\mathbf r}
++
+\mathbf f^{\mathrm{int}}(\mathbf r)
+-
+\mathbf f^{\mathrm{ext}}
+(\mathbf r,\dot{\mathbf r},t)
+=\mathbf0.
+$$
+
+The Newmark predictor equations are
+
+$$
+\widetilde{\mathbf r}_{k+1}
+=
+\mathbf r_k+\Delta t\dot{\mathbf r}_k
++
+\left(\frac12-\beta\right)
+\Delta t^2\ddot{\mathbf r}_k,
+$$
+
+$$
+\widetilde{\dot{\mathbf r}}_{k+1}
+=
+\dot{\mathbf r}_k+
+(1-\gamma)\Delta t\ddot{\mathbf r}_k.
+$$
+
+Introduce the two constants
+
+$$
+a_0=\frac{1}{\beta\Delta t^2},
+\qquad
+a_1=\frac{\gamma}{\beta\Delta t}.
+$$
+
+The acceleration and velocity at the end of the time step
+can then be expressed in terms of the unknown position:
+
+$$
+\ddot{\mathbf r}_{k+1}
+=
+a_0
+(\mathbf r_{k+1}-\widetilde{\mathbf r}_{k+1}),
+$$
+
+$$
+\dot{\mathbf r}_{k+1}
+=
+\widetilde{\dot{\mathbf r}}_{k+1}
++
+a_1
+(\mathbf r_{k+1}-\widetilde{\mathbf r}_{k+1}).
+$$
+
+The nonlinear residual is defined by
+
+$$
+\boxed{
+\mathbf R_{k+1}
+=
+\mathbf M\ddot{\mathbf r}_{k+1}
++
+\mathbf f_{k+1}^{\mathrm{int}}
+-
+\mathbf f_{k+1}^{\mathrm{ext}}.
+}
+$$
+
+The objective is to determine the nodal positions satisfying
+
+$$
+\mathbf R_{k+1}=\mathbf0.
+$$
+
+Linearization at the $i$th iteration gives
+
+$$
+\mathbf R^{(i)}
++
+\mathbf J^{(i)}\Delta\mathbf r^{(i)}
+\approx\mathbf0.
+$$
+
+Therefore, the Newton–Raphson correction is obtained from
+
+$$
+\boxed{
+\mathbf J^{(i)}\Delta\mathbf r^{(i)}
+=
+-\mathbf R^{(i)}.
+}
+$$
+
+The consistent Jacobian matrix is
+
+$$
+\boxed{
+\begin{aligned}
+\mathbf J
+={}&
+a_0\mathbf M+\mathbf K_T\\
+&-\frac{\partial\mathbf f^{\mathrm{ext}}}
+{\partial\mathbf r}\\
+&-a_1\frac{\partial\mathbf f^{\mathrm{ext}}}
+{\partial\dot{\mathbf r}}.
+\end{aligned}
+}
+$$
+
+For the present formulation, assuming prescribed concentrated
+loads, constant structural mass, and configuration-independent
+gravity and buoyancy per unit reference length, this becomes
+
+$$
+\boxed{
+\mathbf J
+=
+\frac{\mathbf M}{\beta\Delta t^2}
++
+\mathbf K_T
++
+\mathbf K_d
++
+\frac{\gamma}{\beta\Delta t}\mathbf C_d.
+}
+$$
+
+Each contribution has a distinct mechanical origin.
+
+| Contribution | Physical origin |
+|---|---|
+| $\mathbf M/(\beta\Delta t^2)$ | Structural inertia |
+| $\mathbf K_T$ | Material and geometric stiffness |
+| $\mathbf K_d$ | Configuration dependence of drag |
+| $\gamma\mathbf C_d/(\beta\Delta t)$ | Velocity dependence of drag |
+
+All four contributions have the same physical dimension
+of force per unit displacement.
+
+### Computational procedure
+
+At each time step, the nonlinear equilibrium equation can
+be solved using the following procedure.
+
+1. Calculate the Newmark predictors from the converged
+   solution at time $t_k$.
+
+2. Initialize the unknown nodal positions using
+
+   $$
+   \mathbf r_{k+1}^{(0)}
+   =
+   \widetilde{\mathbf r}_{k+1}.
+   $$
+
+3. Apply the prescribed boundary conditions at time
+   $t_{k+1}$.
+
+4. Calculate the current acceleration and velocity using
+   the Newmark relations.
+
+5. Update the element geometry, axial strain, tangent
+   direction and internal-force vector.
+
+6. Evaluate the water velocity, relative velocity and
+   hydrodynamic forces at the integration points.
+
+7. Assemble the residual vector and consistent Jacobian.
+
+8. Solve the linearized equilibrium equations for the
+   unconstrained degrees of freedom:
+
+   $$
+   \mathbf J^{(i)}\Delta\mathbf r^{(i)}
+   =
+   -\mathbf R^{(i)}.
+   $$
+
+9. Update the nodal positions:
+
+   $$
+   \mathbf r_{k+1}^{(i+1)}
+   =
+   \mathbf r_{k+1}^{(i)}
+   +
+   \Delta\mathbf r^{(i)}.
+   $$
+
+10. Recalculate the residual and check convergence of both
+    the force imbalance and the displacement correction.
+
+11. Repeat Steps 4–10 until convergence.
+
+12. Accept the converged position, velocity and acceleration
+    and proceed to the next time step.
+
+If convergence cannot be achieved within the specified
+maximum number of iterations, the time step should be
+rejected and repeated with a smaller time increment.
+
+The force convergence criterion should be evaluated on the
+unconstrained degrees of freedom because the residuals at
+prescribed degrees of freedom represent support reactions.
+
+### Is the consistent Jacobian always necessary?
+
+A simpler numerical procedure can be constructed by evaluating
+the nonlinear coefficients at the predicted configuration.
+
+It is also possible to retain the consistent structural
+tangent while neglecting selected derivatives of the
+hydrodynamic forces.
+
+| Solution procedure | Characteristics |
+|---|---|
+| Predictor-based single solve | Low computational cost but may leave a nonlinear equilibrium error |
+| Fixed-point iteration | Simple implementation with potentially slow convergence |
+| Approximate Newton iteration | Reduced cost of Jacobian construction |
+| Consistent Newton–Raphson iteration | Potentially quadratic local convergence for a smooth problem with a nonsingular Jacobian |
+
+An approximate Jacobian can still produce the correct
+discrete equilibrium solution if the complete nonlinear
+residual is updated and driven to convergence.
+
+The principal advantage of consistent linearization is
+the improvement in local convergence behavior.
+
+The additional computational cost must be assessed against
+the reduction in the number of nonlinear iterations.
+
+### Verification of the consistent Jacobian
+
+An analytical Jacobian can be verified independently using
+a directional finite-difference approximation.
+
+Let $\mathbf p$ be an arbitrary admissible displacement
+perturbation direction.
+
+The consistent Jacobian should satisfy
+
+$$
+\boxed{
+\mathbf J(\mathbf r)\mathbf p
+\approx
+\frac{
+\mathbf R(\mathbf r+h\mathbf p)
+-
+\mathbf R(\mathbf r-h\mathbf p)
+}{2h}.
+}
+$$
+
+The Newmark predictors must remain fixed during this test.
+The acceleration, velocity, geometry and hydrodynamic forces
+must be recalculated consistently for each perturbed position.
+
+For a smooth residual, the central finite-difference error
+decreases proportionally to $h^2$ until numerical round-off
+becomes significant.
+
+This verification should be conducted separately for
+
+- Structural inertia.
+- Internal elastic and geometric resistance.
+- Velocity-dependent hydrodynamic drag.
+- Configuration-dependent hydrodynamic drag.
+- The complete assembled residual.
+
+For the second-order difference test, avoid nonsmooth transitions and zero projected speeds, where quadratic drag lacks a continuous second derivative.
+
+### What changes physically?
+
+Consistent linearization does not introduce an additional
+physical resistance mechanism into the mooring line.
+
+The governing physical equations remain unchanged.
+
+It provides the local relationship between a change in the
+unknown nodal positions and the corresponding change in
+the dynamic equilibrium residual.
+
+This distinction is particularly important for a mooring
+line because its resistance evolves simultaneously with its
+geometry, axial strain, relative velocity and surrounding
+water motion.
+
+The nonlinear equilibrium solution must account for all
+these mechanisms within each time step.
 
 ## First verification: can the line find its static equilibrium?
 

@@ -482,23 +482,31 @@ $$
 요소 외력벡터에는 집중하중과 중력, 부력, 항력이 모두 들어간다.
 
 $$
+\begin{aligned}
 \mathbf f_I^{e,\mathrm{ext}}
-=
-\mathbf I_{IK}\mathbf F_K
-+
+&=\mathbf I_{IK}\mathbf F_K\\
+&\quad+
 \frac{L_e}{2}
 \int_{-1}^{+1}
-N_I
+N_I(1+\varepsilon)
 \left(
-\mathbf f_g
-+
-\mathbf f_b
-+
-\mathbf f_{dn}
-+
-\mathbf f_{dt}
+\mathbf f_g+\mathbf f_b
++\mathbf f_{dn}+\mathbf f_{dt}
 \right)d\xi.
+\end{aligned}
 $$
+
+여기서 $L_e$는 기준 형상에서의 요소 길이이다.
+분포력은 현재 형상의 단위 길이당 힘으로 정의되므로
+적분에 사용되는 길이 요소는 다음과 같다.
+
+$$
+dS^*=(1+\varepsilon)dS
+=(1+\varepsilon)\frac{L_e}{2}d\xi.
+$$
+
+따라서 신장비 $(1+\varepsilon)$는 변형에 따른
+요소 길이의 변화를 반영한다.
 
 이 글의 2절점 선형 요소에서는 한 요소 안의 변형률이 일정하다.
 
@@ -594,6 +602,768 @@ $$
 시간적분 과정에서 무엇을 반복해서 갱신해야 하는가가 중요하다.
 
 > **계류선의 형상, 장력, 유체력은 현재 상태에 의존하기 때문에 매 시간단계마다 동적 상태를 다시 구성해야 한다.**
+
+## 일관 선형화와 Newton–Raphson 반복
+
+예측한 위치에서 힘을 구하고 그 힘으로 위치를 보정했다. 그런데 보정한 위치에서 힘이 다시 달라지면 어떻게 할까? 여기서는 시간 단계 말의 평형을 만족시키도록 앞의 계산 절차를 확장해 본다. KS-WIND나 뒤의 검증 예제에서 실제로 이 반복법을 사용했는지는 확인되지 않았다.
+
+이하에서는 $\beta>0$, $\Delta t>0$으로 두고 신장비가 양수인 팽팽한 선형탄성 계류선을 다룬다. 물의 속도장과 변형률에 따른 항력계수는 미분 가능하다고 가정한다. 앞에서 언급한 중앙차분법에는 다음의 위치 기반 정식화를 적용할 수 없다.
+
+계류선의 절점 위치를 조금 바꾸면 장력의 크기와 방향이 함께 바뀐다. 항력도 달라진다. 계류선의 방향이 바뀌고, 물과 계류선 사이의 상대속도도 달라지기 때문이다.
+
+따라서 암시적 시간적분에서 각 시간 단계 말의 평형을 만족시키려면 비선형 연립방정식을 풀어야 한다.
+
+### 강성행렬이 이미 있는데 왜 또 필요한가?
+
+앞에서 구한 요소 강성행렬을 다시 보자.
+
+$$
+K_{IJ}^{e}
+=
+\int_{L_e}
+\frac{dN_I}{dS}
+EA\frac{\varepsilon}{1+\varepsilon}
+\frac{dN_J}{dS}\,dS.
+$$
+
+이 행렬에 현재 절점 위치를 곱하면 요소 내력이 된다.
+
+$$
+\mathbf f_I^{e,\mathrm{int}}
+=
+K_{IJ}^{e}\mathbf r_J.
+$$
+
+여기까지는 현재 형상에서의 내력을 정확히 나타낸다.
+
+문제는 그 다음이다. 절점이 움직이면 축변형률이 달라지고 강성행렬 자체도 변한다.
+
+따라서 내력의 변분을 구하면 두 항이 나온다.
+
+$$
+\delta\mathbf f_I^{e,\mathrm{int}}
+=
+K_{IJ}^{e}\delta\mathbf r_J
++
+\delta K_{IJ}^{e}\mathbf r_J.
+$$
+
+두 번째 항은 형상이 바뀌면서 강성행렬 자체가 변하는 효과다.
+
+Newton–Raphson 반복에 필요한 일관 접선강성행렬에는 두 항이 모두 들어가야 한다.
+
+### 내력의 일관 선형화
+
+기준 형상의 호 길이 $S$에 대한 위치벡터의 미분과 신장비를 다음과 같이 쓰자.
+
+$$
+\mathbf a
+=
+\frac{\partial\mathbf r}{\partial S},
+\qquad
+\lambda=1+\varepsilon=\|\mathbf a\|.
+$$
+
+현재 형상의 단위 접선벡터는
+
+$$
+\mathbf n_t=\frac{\mathbf a}{\lambda}.
+$$
+
+이다. 따라서 장력벡터는 다음과 같다.
+
+$$
+\mathbf T
+=
+EA\varepsilon\mathbf n_t
+=
+EA\left(1-\frac{1}{\lambda}\right)\mathbf a.
+$$
+
+신장비의 변분은
+
+$$
+\delta\lambda
+=
+\mathbf n_t\cdot\delta\mathbf a.
+$$
+
+이고, 단위 접선벡터의 변분은 다음과 같다.
+
+$$
+\delta\mathbf n_t
+=
+\frac{1}{\lambda}
+\left(
+\mathbf I-\mathbf n_t\otimes\mathbf n_t
+\right)
+\delta\mathbf a.
+$$
+
+장력벡터의 변분을 구하면 장력의 크기와 방향이 변하는 효과가 구분된다.
+
+$$
+\delta\mathbf T
+=
+EA\left(
+\delta\varepsilon\,\mathbf n_t
++
+\varepsilon\,\delta\mathbf n_t
+\right).
+$$
+
+앞의 두 변분을 대입하면 다음 식을 얻는다.
+
+$$
+\begin{aligned}
+\delta\mathbf T
+=
+EA\Bigg[
+&\mathbf n_t\otimes\mathbf n_t\\
+&+
+\frac{\varepsilon}{1+\varepsilon}
+\left(
+\mathbf I-\mathbf n_t\otimes\mathbf n_t
+\right)
+\Bigg]\delta\mathbf a.
+\end{aligned}
+$$
+
+대괄호 안의 항에 $EA$를 곱한 접선 구성텐서를 다음과 같이 정리할 수 있다.
+
+$$
+\boxed{
+\mathbf D
+=
+\frac{EA}{1+\varepsilon}
+\left(
+\varepsilon\mathbf I+
+\mathbf n_t\otimes\mathbf n_t
+\right),
+}
+$$
+
+그러면 장력벡터의 변분은 간단해진다.
+
+$$
+\delta\mathbf T
+=
+\mathbf D
+\frac{\partial\delta\mathbf r}{\partial S}.
+$$
+
+요소 내력은 장력벡터를 이용해 다음과 같이 쓸 수 있다.
+
+$$
+\mathbf f_I^{e,\mathrm{int}}
+=
+\int_{L_e}
+\frac{dN_I}{dS}\mathbf T\,dS,
+$$
+
+이를 일관되게 선형화하면
+
+$$
+\delta\mathbf f_I^{e,\mathrm{int}}
+=
+\mathbf K_{T,IJ}^{e}\delta\mathbf r_J,
+$$
+
+가 된다. 여기서 접선강성행렬의 각 블록은 다음과 같다.
+
+$$
+\boxed{
+\mathbf K_{T,IJ}^{e}
+=
+\int_{L_e}
+\frac{dN_I}{dS}
+\mathbf D
+\frac{dN_J}{dS}\,dS.
+}
+$$
+
+앞에서 구한 강성행렬과 직접 비교해 보자.
+
+$$
+\begin{aligned}
+\mathbf K_{T,IJ}^{e}
+={}&K_{IJ}^{e}\mathbf I\\
+&+\int_{L_e}
+\frac{dN_I}{dS}
+\frac{EA}{1+\varepsilon}
+(\mathbf n_t\otimes\mathbf n_t)
+\frac{dN_J}{dS}\,dS.
+\end{aligned}
+$$
+
+두 번째 항이 바로 기존 강성행렬의 형상 의존성에서 생기는 항이다.
+
+$EA$가 일정한 2절점 선형 요소에서는 다음과 같이 정리된다.
+
+$$
+\boxed{
+\mathbf K_T^e
+=
+\frac{1}{L_e}
+\begin{bmatrix}
+\mathbf D&-\mathbf D\\
+-\mathbf D&\mathbf D
+\end{bmatrix}.
+}
+$$
+
+### 접선강성의 물리적 의미
+
+접선 구성텐서를 재료강성과 기하강성으로 나누어 보자.
+
+$$
+\mathbf D
+=
+\mathbf D_{\mathrm{mat}}
++
+\mathbf D_{\mathrm{geo}},
+$$
+
+재료강성에 해당하는 항은
+
+$$
+\mathbf D_{\mathrm{mat}}
+=
+EA\mathbf n_t\otimes\mathbf n_t,
+$$
+
+이고, 기하강성에 해당하는 항은 다음과 같다.
+
+$$
+\mathbf D_{\mathrm{geo}}
+=
+\frac{T}{1+\varepsilon}
+\left(
+\mathbf I-\mathbf n_t\otimes\mathbf n_t
+\right).
+$$
+
+여기서 $T=EA\varepsilon$은 계류선이 팽팽할 때의 장력 크기다.
+
+첫 번째 항은 축방향으로 더 늘어날 때의 저항이다. 두 번째 항은 이미 걸려 있는 장력이 횡방향 변위에 저항하는 효과다.
+
+팽팽한 계류선의 장력을 조금씩 줄여 원래 길이에 가까워지는 경우를 생각해 보자.
+
+$$
+\varepsilon\rightarrow0^+.
+$$
+
+앞에서 내력을 나타낼 때 사용한 강성행렬은 0에 가까워진다.
+
+$$
+K_{IJ}^{e}\rightarrow0.
+$$
+
+그런데 접선 구성텐서에는 한 항이 남는다.
+
+$$
+\mathbf D
+\rightarrow
+EA\mathbf n_t\otimes\mathbf n_t.
+$$
+
+왜 그럴까?
+
+장력이 없는 줄도 축방향으로 당기면 곧바로 저항한다. 반면 횡방향으로 조금 움직이면 길이의 변화는 변위의 2차항부터 나타난다. 따라서 횡방향의 1차 강성은 0이다.
+
+현재 내력이 얼마인지와 여기서 조금 더 움직이면 내력이 얼마나 변하는지는 서로 다른 질문이다.
+
+### 유체 항력의 일관 선형화
+
+항력은 상대속도와 계류선의 방향에 따라 달라지므로 야코비안에도 기여한다.
+
+접선방향과 법선방향의 투영텐서를 각각 다음과 같이 정의하자.
+
+$$
+\mathbf P_t=\mathbf n_t\otimes\mathbf n_t,
+$$
+
+$$
+\mathbf P_n=\mathbf I-\mathbf P_t.
+$$
+
+상대속도는 앞에서와 같이 계류선의 속도에서 물의 속도를 뺀 값이다.
+
+$$
+\mathbf v_r
+=
+\dot{\mathbf r}-\mathbf v_w(\mathbf r,t).
+$$
+
+접선성분과 법선성분은 각각 다음과 같다.
+
+$$
+\mathbf v_{rt}=\mathbf P_t\mathbf v_r,
+\qquad
+\mathbf v_{rn}=\mathbf P_n\mathbf v_r.
+$$
+
+앞에서 정의한 항력계수를 사용하면 **기준 형상의 단위 길이당 항력**은 다음과 같다. 현재 길이에서 기준 길이로 환산할 때 신장비가 이미 약분된다.
+
+$$
+\begin{aligned}
+\mathbf f_{0,d}
+&=(1+\varepsilon)
+(\mathbf f_{dn}+\mathbf f_{dt})\\
+&=-B_{wn}(\varepsilon)
+\|\mathbf v_{rn}\|\mathbf v_{rn}\\
+&\quad-B_{wt}(\varepsilon)
+\|\mathbf v_{rt}\|\mathbf v_{rt}.
+\end{aligned}
+$$
+
+표기를 간단히 하기 위해 다음 함수를 정의하자.
+
+$$
+\mathbf g(\mathbf v)=\|\mathbf v\|\mathbf v.
+$$
+
+이 함수의 도함수는 다음과 같다.
+
+$$
+\boxed{
+\mathbf H(\mathbf v)
+=
+\|\mathbf v\|\mathbf I+
+\frac{\mathbf v\otimes\mathbf v}{\|\mathbf v\|}
+}
+$$
+
+위 식은 $\|\mathbf v\|>0$일 때 적용한다. 속도가 0이면
+
+$$
+\mathbf H(\mathbf 0)=\mathbf 0.
+$$
+
+으로 둔다. 이는 원점에서의 미분값이며, 계산할 때 0으로 나누는 문제도 피할 수 있다.
+
+#### 속도가 변할 때
+
+현재 형상을 고정하고 계류선의 속도만 바꾸면 다음 두 식을 얻는다.
+
+$$
+\delta\mathbf v_{rn}
+=
+\mathbf P_n\delta\dot{\mathbf r},
+$$
+
+$$
+\delta\mathbf v_{rt}
+=
+\mathbf P_t\delta\dot{\mathbf r}.
+$$
+
+따라서 속도에 의한 항력의 변분은
+
+$$
+\delta_{\dot{\mathbf r}}\mathbf f_{0,d}
+=
+-\mathbf C_d\delta\dot{\mathbf r},
+$$
+
+이며, 이때의 계수행렬은 다음과 같다.
+
+$$
+\boxed{
+\begin{aligned}
+\mathbf C_d
+={}&B_{wn}\mathbf H(\mathbf v_{rn})\mathbf P_n\\
+&+B_{wt}\mathbf H(\mathbf v_{rt})\mathbf P_t.
+\end{aligned}
+}
+$$
+
+요소 단위로 적분하면 다음과 같다.
+
+$$
+\boxed{
+\mathbf C_{d,IJ}^{e}
+=
+\int_{L_e}
+N_I\mathbf C_d N_J\,dS.
+}
+$$
+
+항력계수가 음이 아니면 이 행렬은 대칭이고 양의 준정부호다.
+
+물에 대한 상대운동의 에너지를 항력이 소산한다는 사실과도 일치한다.
+
+#### 형상이 변할 때
+
+절점 위치가 바뀌면 세 가지 이유로 항력이 달라진다.
+
+1. 계류선의 국부적인 방향이 바뀐다.
+2. 위치에 따라 물의 속도가 다를 수 있다.
+3. 축변형률에 따라 항력계수가 달라질 수 있다.
+
+먼저 투영텐서의 변분은 다음과 같다.
+
+$$
+\delta\mathbf P_t
+=
+\delta\mathbf n_t\otimes\mathbf n_t
++
+\mathbf n_t\otimes\delta\mathbf n_t,
+$$
+
+$$
+\delta\mathbf P_n=-\delta\mathbf P_t.
+$$
+
+계류선의 속도와 시간을 고정하면 상대속도의 변분은 물의 속도구배로 결정된다.
+
+$$
+\delta_{\mathbf r}\mathbf v_r
+=
+-(\nabla\mathbf v_w)\delta\mathbf r.
+$$
+
+따라서 법선성분의 변분은
+
+$$
+\begin{aligned}
+\delta_{\mathbf r}\mathbf v_{rn}
+={}&\delta\mathbf P_n\mathbf v_r\\
+&-\mathbf P_n(\nabla\mathbf v_w)
+\delta\mathbf r,
+\end{aligned}
+$$
+
+이고, 접선성분의 변분은 다음과 같다.
+
+$$
+\begin{aligned}
+\delta_{\mathbf r}\mathbf v_{rt}
+={}&\delta\mathbf P_t\mathbf v_r\\
+&-\mathbf P_t(\nabla\mathbf v_w)
+\delta\mathbf r.
+\end{aligned}
+$$
+
+이를 모으면 형상 변화에 따른 분포항력의 변분을 얻는다.
+
+$$
+\begin{aligned}
+\delta_{\mathbf r}\mathbf f_{0,d}
+={}&-B_{wn}'\delta\varepsilon
+\mathbf g(\mathbf v_{rn})\\
+&-B_{wt}'\delta\varepsilon
+\mathbf g(\mathbf v_{rt})\\
+&-B_{wn}\mathbf H(\mathbf v_{rn})
+\delta_{\mathbf r}\mathbf v_{rn}\\
+&-B_{wt}\mathbf H(\mathbf v_{rt})
+\delta_{\mathbf r}\mathbf v_{rt},
+\end{aligned}
+$$
+
+여기서 프라임은 축변형률에 대한 미분을 뜻한다.
+
+$$
+B_{wn}'=\frac{dB_{wn}}{d\varepsilon},
+\qquad
+B_{wt}'=\frac{dB_{wt}}{d\varepsilon}.
+$$
+
+유한요소 계산에서는 위치와 변형률의 변분에 다음 식을 대입한다.
+
+$$
+\delta\mathbf r=N_J\delta\mathbf r_J,
+$$
+
+$$
+\delta\varepsilon
+=
+\mathbf n_t\cdot
+\frac{dN_J}{dS}\delta\mathbf r_J,
+$$
+
+단위 접선벡터의 변분에는 다음 식을 사용한다.
+
+$$
+\delta\mathbf n_t
+=
+\frac{\mathbf P_n}{1+\varepsilon}
+\frac{dN_J}{dS}\delta\mathbf r_J.
+$$
+
+잔차에서 외력을 빼므로 요소행렬의 부호는 다음과 같이 정해진다.
+
+$$
+\boxed{
+\mathbf K_{d,IJ}^{e}\delta\mathbf r_J
+=
+-\int_{L_e}
+N_I\delta_{\mathbf r}\mathbf f_{0,d}\,dS.
+}
+$$
+
+이 행렬은 일반적으로 비대칭이다.
+
+물의 속도가 공간적으로 균일하면 속도구배가 사라진다. 항력계수가 변형률과 무관하면 계수의 미분항도 사라진다.
+
+이 글에서 가정한 기준 길이당 자중과 부력은 형상에 따라 변하지 않으므로 야코비안에 기여하지 않는다.
+
+### Newmark-$\beta$ 방법과 Newton–Raphson 반복
+
+공간을 이산화한 운동방정식은 다음과 같다.
+
+$$
+\mathbf M\ddot{\mathbf r}
++
+\mathbf f^{\mathrm{int}}(\mathbf r)
+-
+\mathbf f^{\mathrm{ext}}
+(\mathbf r,\dot{\mathbf r},t)
+=\mathbf0.
+$$
+
+앞에서 사용한 위치와 속도의 예측값을 다시 쓰면 다음과 같다.
+
+$$
+\widetilde{\mathbf r}_{k+1}
+=
+\mathbf r_k+\Delta t\dot{\mathbf r}_k
++
+\left(\frac12-\beta\right)
+\Delta t^2\ddot{\mathbf r}_k,
+$$
+
+$$
+\widetilde{\dot{\mathbf r}}_{k+1}
+=
+\dot{\mathbf r}_k+
+(1-\gamma)\Delta t\ddot{\mathbf r}_k.
+$$
+
+두 상수를 정의하자.
+
+$$
+a_0=\frac{1}{\beta\Delta t^2},
+\qquad
+a_1=\frac{\gamma}{\beta\Delta t}.
+$$
+
+시간 단계 말의 가속도와 속도를 미지수인 절점 위치로 나타낼 수 있다.
+
+$$
+\ddot{\mathbf r}_{k+1}
+=
+a_0
+(\mathbf r_{k+1}-\widetilde{\mathbf r}_{k+1}),
+$$
+
+$$
+\dot{\mathbf r}_{k+1}
+=
+\widetilde{\dot{\mathbf r}}_{k+1}
++
+a_1
+(\mathbf r_{k+1}-\widetilde{\mathbf r}_{k+1}).
+$$
+
+이제 동적 평형의 잔차를 정의하자.
+
+$$
+\boxed{
+\mathbf R_{k+1}
+=
+\mathbf M\ddot{\mathbf r}_{k+1}
++
+\mathbf f_{k+1}^{\mathrm{int}}
+-
+\mathbf f_{k+1}^{\mathrm{ext}}.
+}
+$$
+
+우리가 찾는 절점 위치는 다음 조건을 만족한다.
+
+$$
+\mathbf R_{k+1}=\mathbf0.
+$$
+
+시간 단계 $k+1$에서 $i$번째 반복을 기준으로 선형화하면 다음과 같다.
+
+$$
+\mathbf R^{(i)}
++
+\mathbf J^{(i)}\Delta\mathbf r^{(i)}
+\approx\mathbf0.
+$$
+
+따라서 Newton–Raphson 보정량은 다음 식을 풀어 구한다.
+
+$$
+\boxed{
+\mathbf J^{(i)}\Delta\mathbf r^{(i)}
+=
+-\mathbf R^{(i)}.
+}
+$$
+
+일관 야코비안은 다음과 같다.
+
+$$
+\boxed{
+\begin{aligned}
+\mathbf J
+={}&
+a_0\mathbf M+\mathbf K_T\\
+&-\frac{\partial\mathbf f^{\mathrm{ext}}}
+{\partial\mathbf r}\\
+&-a_1\frac{\partial\mathbf f^{\mathrm{ext}}}
+{\partial\dot{\mathbf r}}.
+\end{aligned}
+}
+$$
+
+집중하중이 미리 주어지고 구조 질량행렬이 일정하며 기준 길이당 자중과 부력이 형상에 무관하면 다음 식을 얻는다.
+
+$$
+\boxed{
+\mathbf J
+=
+\frac{\mathbf M}{\beta\Delta t^2}
++
+\mathbf K_T
++
+\mathbf K_d
++
+\frac{\gamma}{\beta\Delta t}\mathbf C_d.
+}
+$$
+
+네 항이 어디에서 왔는지 정리해 보자.
+
+| 항 | 물리적 의미 |
+|---|---|
+| $\mathbf M/(\beta\Delta t^2)$ | 구조물의 관성 |
+| $\mathbf K_T$ | 재료강성과 기하강성 |
+| $\mathbf K_d$ | 형상 변화에 따른 항력 변화 |
+| $\gamma\mathbf C_d/(\beta\Delta t)$ | 속도 변화에 따른 항력 변화 |
+
+네 항의 차원은 모두 단위 변위당 힘이다.
+
+### 계산 순서
+
+각 시간 단계에서 다음 순서로 평형을 구한다.
+
+1. 시간 $t_k$에서 수렴한 해로 Newmark 예측값을 계산한다.
+
+2. 절점 위치의 초깃값을 다음과 같이 둔다.
+
+   $$
+   \mathbf r_{k+1}^{(0)}
+   =
+   \widetilde{\mathbf r}_{k+1}.
+   $$
+
+3. 시간 $t_{k+1}$의 경계조건을 적용한다.
+
+4. Newmark 관계식으로 현재 가속도와 속도를 구한다.
+
+5. 요소 형상, 축변형률, 접선방향과 내력을 갱신한다.
+
+6. 각 적분점에서 물의 속도, 상대속도와 유체력을 계산한다.
+
+7. 잔차벡터와 일관 야코비안을 조립한다.
+
+8. 구속되지 않은 자유도에 대해 다음 선형방정식을 푼다.
+
+   $$
+   \mathbf J^{(i)}\Delta\mathbf r^{(i)}
+   =
+   -\mathbf R^{(i)}.
+   $$
+
+9. 절점 위치를 갱신한다.
+
+   $$
+   \mathbf r_{k+1}^{(i+1)}
+   =
+   \mathbf r_{k+1}^{(i)}
+   +
+   \Delta\mathbf r^{(i)}.
+   $$
+
+10. 갱신한 위치에서 운동 상태와 힘을 다시 계산하고 불평형력과 변위 보정량이 모두 수렴했는지 확인한다.
+
+11. 수렴할 때까지 4–10단계를 반복한다.
+
+12. 수렴한 위치, 속도와 가속도를 저장하고 다음 시간 단계로 넘어간다.
+
+정해진 최대 반복 횟수 안에 수렴하지 않으면 직전 수렴 상태로 돌아가 시간 간격을 줄여 다시 계산한다.
+
+힘의 수렴 여부는 구속되지 않은 자유도에서 판단한다. 변위가 주어진 자유도의 잔차는 지점반력이기 때문이다.
+
+### 일관 야코비안이 항상 필요한가?
+
+예측한 형상에서 비선형 계수를 한 번만 계산하면 계산 절차가 간단해진다.
+
+구조물의 접선강성은 그대로 두고 유체력의 미분항 일부를 생략할 수도 있다.
+
+| 계산 방법 | 특징 |
+|---|---|
+| 예측값으로 한 번만 계산 | 계산량이 작지만 비선형 평형 오차가 남을 수 있다. |
+| 고정점 반복 | 구현이 간단하지만 수렴이 느릴 수 있다. |
+| 근사 Newton 반복 | 야코비안 구성 비용을 줄일 수 있다. |
+| 일관 Newton–Raphson 반복 | 해 부근에서 잔차가 충분히 매끄럽고 야코비안이 비특이이면 2차 수렴을 기대할 수 있다. |
+
+근사 야코비안을 사용해도 매번 전체 비선형 잔차를 다시 계산하여 충분히 수렴시키면 이산화한 평형방정식의 해를 구할 수 있다.
+
+일관 선형화의 주된 장점은 해에 가까워졌을 때의 수렴 속도다.
+
+실제 계산에서는 반복 횟수를 줄여 절약한 시간과 야코비안을 구성하는 데 추가로 든 시간을 비교해야 한다.
+
+### 일관 야코비안은 어떻게 검증하는가?
+
+해석적으로 구한 야코비안을 방향 유한차분으로 독립적으로 확인할 수 있다.
+
+구속된 자유도에서 성분이 0인 임의의 변위 방향을 $\mathbf p$라 하자.
+
+야코비안과 이 방향벡터의 곱은 다음 중앙차분값과 일치해야 한다.
+
+$$
+\boxed{
+\mathbf J(\mathbf r)\mathbf p
+\approx
+\frac{
+\mathbf R(\mathbf r+h\mathbf p)
+-
+\mathbf R(\mathbf r-h\mathbf p)
+}{2h}.
+}
+$$
+
+두 계산에서 Newmark 예측값은 고정한다. 반면 가속도, 속도, 형상과 유체력은 각 위치에서 다시 계산해야 한다.
+
+잔차가 충분히 매끄러우면 반올림 오차가 두드러지기 전까지 중앙차분 오차는 $h^2$에 비례해 감소한다.
+
+다음 항을 각각 검사한 뒤 전체 잔차를 검사하는 것이 좋다.
+
+- 구조물의 관성
+- 재료강성과 기하강성에 따른 내력 변화
+- 속도 변화에 따른 항력 변화
+- 형상 변화에 따른 항력 변화
+- 전체 조립 잔차
+
+중앙차분의 2차 정확도를 확인할 때는 매끄럽지 않은 전이점과 각 투영속도가 0이 되는 점을 피한다. 후자에서는 2차 항력의 이계도함수가 연속이지 않다.
+
+### 물리적으로 무엇이 달라지는가?
+
+일관 선형화를 해도 계류선에 새로운 저항이 생기지는 않는다.
+
+운동방정식도 그대로다.
+
+야코비안은 절점 위치를 조금 바꾸었을 때 동적 평형의 잔차가 얼마나 변하는지를 알려 준다.
+
+계류선에서는 한 절점의 위치를 보정하는 순간 형상과 축변형률이 바뀐다. Newmark 관계식에 따라 속도도 바뀌고, 위치가 달라지면 그곳에서 물의 속도도 달라질 수 있다.
+
+결국 한 시간 단계의 계산은 이렇게 달라진 힘을 모두 반영하고도 평형이 맞을 때 끝난다.
 
 ## 첫 번째 검증: 정적 평형을 제대로 찾는가?
 
